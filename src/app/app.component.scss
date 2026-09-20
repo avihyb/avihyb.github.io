@@ -187,6 +187,33 @@
       color: var(--text);
     }
   }
+
+  /* GitHub and LinkedIn close the row. They are set to the cap height of the nav's
+     uppercase microtype, so they read as two more items in the line rather than buttons. */
+  .nav-rule {
+    width: 1px;
+    height: 13px;
+    margin: 0 7px;
+    background: var(--glass-border);
+  }
+
+  .nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 7px;
+    font-size: 12px;
+    line-height: 1;
+    color: rgba(241, 245, 249, 0.82);
+    border-radius: 8px;
+    transition: color 0.2s var(--ease-out);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--accent);
+    }
+  }
 }
 
 /* Hover menu under Projects. The item keeps the menu open while the pointer
@@ -216,21 +243,23 @@
   }
 }
 
-
+/* The Projects menu previews the work rather than listing it: each row carries the product's
+   mark, its name, and the one line that says what it is. It hangs from the right edge of the
+   item, so it stays inside the viewport however far right the nav sits. */
 .menu {
   position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  min-width: 188px;
-  padding: 6px;
+  top: calc(100% + 8px);
+  right: -6px;
+  width: 348px; /* wide enough that the longest tagline runs unbroken */
+  padding: 8px;
   display: flex;
   flex-direction: column;
-  background: rgba(17, 26, 46, 0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(17, 26, 46, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  border-radius: 14px;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px);
@@ -242,35 +271,139 @@
     position: absolute;
     left: 0;
     right: 0;
-    top: -8px;
-    height: 8px;
-  }
-
-  a {
-    display: flex;
-    align-items: center;
-    height: 36px;
-    padding: 0 12px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    color: var(--text-dim);
-    white-space: nowrap;
-    transition: color 0.15s var(--ease-out), background 0.15s var(--ease-out);
-
-    &:hover,
-    &:focus-visible {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.06);
-    }
+    top: -10px;
+    height: 10px;
   }
 
   .menu-rule {
     height: 1px;
-    margin: 6px 8px;
+    margin: 6px 10px;
     background: var(--glass-border);
   }
+}
+
+.menu-project {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  transition: background 0.18s var(--ease-out);
+
+  img {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    padding: 5px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.05);
+    object-fit: contain;
+    transition: background 0.18s var(--ease-out);
+  }
+
+  .menu-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .menu-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--text-dim);
+    transition: color 0.18s var(--ease-out);
+  }
+
+  /* one line, from the project's own tagline; it is cut rather than wrapped so every row
+     keeps the same height and the menu never changes shape */
+  .menu-tagline {
+    font-size: 11.5px;
+    line-height: 1.25;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* a gold edge marks the row under the pointer */
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 2px;
+    height: 0;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: translateY(-50%);
+    transition: height 0.22s var(--ease-out);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(255, 255, 255, 0.055);
+
+    &::after { height: 22px; }
+    img { background: rgba(255, 215, 0, 0.12); }
+    .menu-title { color: var(--text); }
+  }
+}
+
+/* The way out of the previews, set in the nav's own microtype so it reads as a utility row
+   rather than a fourth project. */
+.menu-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-family: 'Galiver Sans', 'Inter', sans-serif;
+  font-size: 10.4px;
+  font-weight: 400; /* the face ships in one weight; no synthetic bold */
+  font-synthesis: none;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.18s var(--ease-out), background 0.18s var(--ease-out);
+
+  i {
+    font-size: 9px;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.05);
+
+    i { opacity: 1; transform: translateX(0); }
+  }
+}
+
+/* The rows arrive just behind the panel, one after the next, so the menu unpacks. */
+.menu-project,
+.menu-more {
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: opacity 0.22s var(--ease-out), transform 0.22s var(--ease-out),
+              background 0.18s var(--ease-out), color 0.18s var(--ease-out);
+}
+
+.nav-item:hover .menu-project,
+.nav-item:hover .menu-more,
+.nav-item:has(:focus-visible) .menu-project,
+.nav-item:has(:focus-visible) .menu-more {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(60ms + var(--i, 3) * 45ms);
 }
 
 @media (max-width: 640px) {
@@ -292,6 +425,9 @@
     .nav-link {
       padding: 0 9px;
     }
+
+    .nav-rule { margin: 0 4px; }
+    .nav-icon { padding: 0 5px; }
   }
 
   .menu { display: none; }

@@ -31,15 +31,14 @@ interface Partner {
   params: { tab: string; project: string };
 }
 
-/** Ring radii, in percent of the halo box. The box itself is kept as close to square as the
-    screen and the name allow (see the stylesheet), so these two together read as a circle. */
-const RADIUS_X = 46;
-const RADIUS_Y = 42;
+/** Ring radius, in percent of the halo box. The box is square wherever the screen allows it
+    (see the stylesheet), so one radius drives both axes and the ring is a true circle. */
+const RADIUS = 44;
 /** One turn of the ring, in seconds. */
 const PERIOD = 190;
 /** How far a mark wanders off its point on the ring, in percent of the box. */
-const DRIFT_X = 0.7;
-const DRIFT_Y = 1.1;
+const DRIFT_X = 0.9;
+const DRIFT_Y = 0.9;
 
 /** Scrolling stirs the ring. These set how hard, and how it settles afterwards. */
 /** radians of roll per pixel scrolled, over the first screenful */
@@ -295,8 +294,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
         angle += (1 - eased) * node.swirl;
         el.style.opacity = `${clamp(p * 2, 0, 1)}`;
       }
-      const x = 50 + RADIUS_X * reach * Math.cos(angle) + swell * DRIFT_X * Math.sin(this.clock * 0.31 + node.phase);
-      const y = 50 + RADIUS_Y * reach * Math.sin(angle) + swell * DRIFT_Y * Math.sin(this.clock * 0.23 + node.phase * 1.7);
+      const x = 50 + RADIUS * reach * Math.cos(angle) + swell * DRIFT_X * Math.sin(this.clock * 0.31 + node.phase);
+      const y = 50 + RADIUS * reach * Math.sin(angle) + swell * DRIFT_Y * Math.sin(this.clock * 0.23 + node.phase * 1.7);
       xs.push(x);
       ys.push(y);
       el.style.transform = `translate3d(${((x / 100) * this.box.w).toFixed(1)}px, ${((y / 100) * this.box.h).toFixed(1)}px, 0)`;

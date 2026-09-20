@@ -15,15 +15,28 @@
       <div class="nav-item" [class.dismissed]="menuDismissed" (mouseleave)="menuDismissed = false" (click)="menuDismissed = true">
         <a class="nav-link" routerLink="/projects" routerLinkActive="active" aria-haspopup="true">Projects</a>
         <div class="menu" role="group" aria-label="Projects">
-          <a routerLink="/projects" [queryParams]="{tab: 'personal', project: 'bambi-marketplace'}">Bambi</a>
-          <a routerLink="/projects" [queryParams]="{tab: 'personal', project: 'filmingitall'}">Filming It All</a>
-          <a routerLink="/projects" [queryParams]="{tab: 'personal', project: 'climate-support'}">Climate Support</a>
+          @for (p of projectMenu; track p.title; let i = $index) {
+            <a class="menu-project" [style.--i]="i" routerLink="/projects" [queryParams]="p.params">
+              <img [src]="p.logo" alt="" width="34" height="34" loading="lazy">
+              <span class="menu-text">
+                <span class="menu-title">{{ p.title }}</span>
+                <span class="menu-tagline">{{ p.tagline }}</span>
+              </span>
+            </a>
+          }
           <span class="menu-rule" aria-hidden="true"></span>
-          <a routerLink="/projects" [queryParams]="{tab: 'academic'}">Academic work</a>
+          <a class="menu-more" routerLink="/projects" [queryParams]="{tab: 'academic'}">
+            <span>Academic work</span>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
 
       <a class="nav-link" routerLink="/contact" routerLinkActive="active">Contact</a>
+
+      <span class="nav-rule" aria-hidden="true"></span>
+      <a class="nav-icon" href="https://github.com/avihyb" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+      <a class="nav-icon" href="https://www.linkedin.com/in/avihyb" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
     </nav>
   </header>
 

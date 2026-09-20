@@ -2,6 +2,7 @@ import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { ReloadRouteReuseStrategy } from './shared/reload-route-reuse.strategy';
+import { PERSONAL_PROJECTS } from './projects/project-data';
 
 @Component({
   selector: 'app-root',
@@ -19,6 +20,15 @@ export class AppComponent implements OnInit, OnDestroy {
 
   /** Projects menu: a click closes it until the pointer leaves the item, so it never hangs over the page just opened. */
   menuDismissed = false;
+
+  /** The Projects menu previews the personal work, built from the same data as the pages,
+      so a new project appears in the header without touching it. */
+  readonly projectMenu = PERSONAL_PROJECTS.map(p => ({
+    title: p.title,
+    tagline: p.tagline,
+    logo: p.logo,
+    params: { tab: 'personal', project: p.id }
+  }));
 
   private static readonly MIN_LOADER_MS = 700;
   private loaderShownAt = 0;
