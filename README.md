@@ -1,6 +1,6 @@
 # avihyb.github.io
 
-Personal portfolio of Avichai Ben David, built with Angular 18 and deployed to GitHub Pages from the `docs` folder.
+Personal portfolio of Avihay Ben David, built with Angular 18 and deployed to GitHub Pages from the `docs` folder.
 
 ## Develop
 

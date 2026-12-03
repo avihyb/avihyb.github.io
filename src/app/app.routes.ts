@@ -7,10 +7,10 @@ import { PrivacyComponent } from './privacy/privacy.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
-  { path: 'home', component: HomeComponent, title: 'Avichai Ben David | Software Developer' },
-  { path: 'projects', component: ProjectsComponent, title: 'Projects | Avichai Ben David' },
-  { path: 'contact', component: ContactComponent, title: 'Contact | Avichai Ben David' },
-  { path: 'privacy', component: PrivacyComponent, title: 'Privacy | Avichai Ben David' },
+  { path: 'home', component: HomeComponent, title: 'Avihay Ben David | Software Developer' },
+  { path: 'projects', component: ProjectsComponent, title: 'Projects | Avihay Ben David' },
+  { path: 'contact', component: ContactComponent, title: 'Contact | Avihay Ben David' },
+  { path: 'privacy', component: PrivacyComponent, title: 'Privacy | Avihay Ben David' },
   { path: '**', redirectTo: 'home' }
 ];
 

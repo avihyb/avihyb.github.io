@@ -74,8 +74,8 @@
   .line {
     display: block;
     overflow: hidden;
-    padding-bottom: 0.06em; /* room for descenders under the clip */
-    margin-bottom: -0.06em;
+    padding-bottom: 0.22em; /* room for descenders (the y) under the clip */
+    margin-bottom: -0.22em;
   }
 
   /* Intro splash: each word is painted by its background, white with a solid gold disc.
@@ -85,6 +85,10 @@
      right-edge offset lands on the dot for both lines. */
   .word {
     display: block;
+    /* the text is painted by the background, which only covers the box: extend the box under
+       the baseline so descenders are painted, without moving the layout */
+    padding-bottom: 0.22em;
+    margin-bottom: -0.22em;
     color: transparent;
     --s: 14em;
     background-color: var(--text);
@@ -307,14 +311,15 @@
 }
 
 .partner {
-  /* each one lands after the box has opened, a beat apart */
-  animation: popIn 0.62s var(--ease-pop) both;
-  animation-delay: calc(1.55s + var(--i, 0) * 0.14s);
+  /* each one settles into place after the hero has opened: a soft rise out of a slight blur,
+     no scale and no overshoot, a short beat apart */
+  animation: settleIn 0.9s var(--ease-out) both;
+  animation-delay: calc(1.6s + var(--i, 0) * 0.1s);
 }
 
-@keyframes popIn {
-  from { opacity: 0; transform: scale(0.4) translateY(12px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
+@keyframes settleIn {
+  from { opacity: 0; transform: translateY(8px); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
 .partner a {
@@ -322,7 +327,7 @@
   align-items: center;
   gap: 11px;
   opacity: 0.55;
-  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+  transition: opacity 0.3s var(--ease-out);
 
   img {
     width: 30px;
@@ -344,7 +349,6 @@
 
   &:hover, &:focus-visible {
     opacity: 1;
-    transform: translateY(-2px);
 
     img { filter: grayscale(0); }
     .partner-name { color: var(--text); }

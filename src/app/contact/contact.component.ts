@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 
-const EMAIL = 'avihyb@gmail.com';
+const EMAIL = 'avihay.bdev@gmail.com';
 
 @Component({
   selector: 'app-contact',
