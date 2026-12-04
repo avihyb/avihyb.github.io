@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://avihyb.github.io/sitemap.xml
