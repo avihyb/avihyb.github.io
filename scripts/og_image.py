@@ -13,7 +13,6 @@ W, H = 1200, 630
 NAVY = (11, 16, 32)
 GOLD = (255, 215, 0)
 WHITE = (255, 255, 255)
-MUTED = (160, 170, 190)
 
 S = 2  # draw at 2x and downsample, for smooth hexagon edges and text
 img = Image.new("RGB", (W * S, H * S), NAVY)
@@ -26,7 +25,7 @@ def font(size, bold=True):
 
 
 # Gold hexagon, pointy-top, same proportions as .mark-face on the home page.
-hx, hy, hw, hh = 110, 150, 330, 380
+hx, hy, hw, hh = 80, 96, 380, 438
 hexagon = [(hx + hw * x, hy + hh * y) for x, y in ((.5, 0), (1, .25), (1, .75), (.5, 1), (0, .75), (0, .25))]
 d.polygon([(x * S, y * S) for x, y in hexagon], fill=GOLD)
 
@@ -45,16 +44,18 @@ alpha = Image.composite(layer.getchannel("A"), Image.new("L", img.size, 0), mask
 layer.putalpha(alpha)
 img.paste(layer, (0, 0), layer)
 
-# Name, two lines, gold full stop.
-tx = 510
-big = font(104)
-d.text((tx * S, 170 * S), "Avihay", font=big, fill=WHITE)
-d.text((tx * S, 285 * S), "Ben David", font=big, fill=WHITE)
+# Name, two lines, gold full stop. Sizes are large on purpose: LinkedIn and others re-encode the
+# card and show it around 550px wide, which turns anything small into mush. No URL line, since
+# every preview already prints the domain under the image.
+tx = 520
+big = font(122)
+d.text((tx * S, 130 * S), "Avihay", font=big, fill=WHITE)
+d.text((tx * S, 262 * S), "Ben David", font=big, fill=WHITE)
 dot_x = tx * S + d.textlength("Ben David", font=big)
-d.text((dot_x, 285 * S), ".", font=big, fill=GOLD)
+d.text((dot_x, 262 * S), ".", font=big, fill=GOLD)
 
-d.text((tx * S, 430 * S), "Software Developer", font=font(38), fill=WHITE)
-d.text((tx * S, 485 * S), "avihyb.github.io", font=font(30, bold=False), fill=MUTED)
+d.rectangle((tx * S, 425 * S, (tx + 64) * S, 431 * S), fill=GOLD)
+d.text((tx * S, 452 * S), "Software Developer", font=font(56), fill=WHITE)
 
 img.resize((W, H), Image.LANCZOS).save(OUT, optimize=True)
 print(f"wrote {OUT.relative_to(ROOT)}")
