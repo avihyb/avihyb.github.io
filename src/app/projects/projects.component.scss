@@ -700,26 +700,26 @@
 
 /* Body: one reading column, centered on the page, with the text set left for reading. */
 .chapters {
-  max-width: 640px;
+  max-width: 620px;
   margin: 0 auto;
   text-align: left;
 }
 
 .chapter {
-  padding-bottom: 44px;
+  padding-bottom: 56px;
 
-  /* the divider between chapters: a hairline by default, each product draws its own */
+  /* the divider between chapters: the same hairline on every product */
   & + &::before {
     content: '';
     display: block;
     height: 1px;
-    margin: 0 0 40px;
+    margin: 0 0 52px;
     background: var(--glass-border);
   }
 }
 
 .chapter-heading {
-  margin: 0 0 14px;
+  margin: 0 0 18px;
   font-size: clamp(26px, 3.2vw, 34px);
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -743,7 +743,7 @@
     flex-direction: row;
     align-items: center;
     gap: 28px;
-    margin-bottom: 8px;
+    margin-bottom: 20px;
 
     .chapter-lead { flex: 1; margin: 0; }
   }
@@ -752,19 +752,22 @@
 }
 
 .chapter-lead {
-  margin: 0 0 16px;
-  font-size: clamp(15px, 1.7vw, 17px);
+  margin: 0 0 20px;
+  font-size: clamp(18px, 2vw, 21px);
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.4;
   letter-spacing: -0.015em;
   color: var(--text);
 }
 
 .chapter-text {
-  margin: 0 0 14px;
-  font-size: 13px;
-  line-height: 1.65;
+  margin: 0 0 16px;
+  font-size: 15.5px;
+  line-height: 1.7;
   color: var(--text-dim);
+
+  /* a list that follows running text gets air above it */
+  & + .roadmap { margin-top: 24px; }
 }
 
 /* Spec rows: a small label and its value on one line, hairlines between. */
@@ -777,7 +780,7 @@
 
   dt, dd {
     margin: 0;
-    padding: 10px 0;
+    padding: 12px 0;
     border-bottom: 1px solid var(--glass-border);
   }
 
@@ -785,16 +788,16 @@
     font-family: 'Galiver Sans', 'Inter', sans-serif;
     font-weight: 400;
     font-synthesis: none;
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--text-dim);
-    line-height: 20px;
+    line-height: 22px;
   }
 
   dd {
-    font-size: 12px;
-    line-height: 20px;
+    font-size: 14px;
+    line-height: 22px;
     color: var(--text);
   }
 }
@@ -806,10 +809,10 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 
   li {
-    font-size: 12.5px;
+    font-size: 14.5px;
     line-height: 1.55;
     color: var(--text-dim);
 
@@ -828,7 +831,7 @@
 
     strong {
       display: block;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text);
     }
@@ -866,15 +869,7 @@
 }
 
 /* ─── Each product's own touch ─── */
-/* Bambi: the chapter dividers are barber-pole stripes. */
-.product[data-product='bambi-marketplace'] .chapter + .chapter::before {
-  width: 96px;
-  height: 3px;
-  border-radius: 2px;
-  background: repeating-linear-gradient(-45deg, var(--accent) 0 5px, transparent 5px 10px);
-}
-
-/* Filming It All: the brand's asterisk ends each heading and divides the chapters. */
+/* Filming It All: the brand's asterisk ends each heading. */
 .product[data-product='filmingitall'] {
   --asterisk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23000' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7'/%3E%3C/g%3E%3C/svg%3E");
 
@@ -890,25 +885,68 @@
 
     &::after { content: none; }
   }
-
-  .chapter + .chapter::before {
-    width: 16px;
-    height: 16px;
-    background: var(--accent);
-    -webkit-mask: var(--asterisk) center / contain no-repeat;
-    mask: var(--asterisk) center / contain no-repeat;
-  }
 }
 
-/* Climate Support: the small marks turn leaf green, and the dividers are short green rules. */
+/* Climate Support: the small marks turn leaf green. */
 .product[data-product='climate-support'] {
   --tint: #34d399;
+}
 
-  .chapter + .chapter::before {
-    width: 36px;
-    height: 2px;
-    border-radius: 1px;
-    background: var(--tint);
+/* ─── Stepping between products ───
+   The page swipes: on "next" the carousel lane slides one slot to the left, so the product that was
+   on the right lands in the middle, and the content follows in from the right. "Previous" mirrors
+   it. The two keyframe sets are identical; alternating between them restarts the animation on
+   every step, including two steps in the same direction. */
+@keyframes swipeA {
+  from { opacity: var(--swipe-fade, 0); transform: translateX(var(--swipe-from)); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes swipeB {
+  from { opacity: var(--swipe-fade, 0); transform: translateX(var(--swipe-from)); }
+  to { opacity: 1; transform: none; }
+}
+
+.product {
+  --lane-shift: 150px;
+  overflow-x: clip;
+}
+
+.switch-lane { overflow-x: clip; }
+
+.product.swipe-next { --swipe-dir: 1; }
+.product.swipe-prev { --swipe-dir: -1; }
+
+.product.swipe-next,
+.product.swipe-prev {
+  .switch-lane,
+  .product-head,
+  .chapters {
+    animation: swipeA 0.5s var(--ease-out) both;
+  }
+
+  .switch-lane {
+    --swipe-from: calc(var(--swipe-dir) * var(--lane-shift));
+    --swipe-fade: 0.35;
+    animation-duration: 0.45s;
+  }
+
+  .product-head,
+  .chapters {
+    --swipe-from: calc(var(--swipe-dir) * 64px);
+  }
+
+  .chapters { animation-delay: 0.06s; }
+
+  /* the lane carries the motion; the current item's own fade would fight it */
+  .switch-item.is-current { animation: none; }
+}
+
+.product.swipe-alt {
+  .switch-lane,
+  .product-head,
+  .chapters {
+    animation-name: swipeB;
   }
 }
 
@@ -964,6 +1002,7 @@
   }
 
   .product-switch { margin-bottom: 26px; }
+  .product { --lane-shift: 64px; }
   .switch-lane { gap: 10px; }
   .switch-item { height: 44px; padding: 0 4px; font-size: 12px; }
   .switch-item.is-current { font-size: 14px; }
@@ -979,6 +1018,7 @@
   .btn-visit { height: 40px; padding: 0 15px; font-size: 13px; }
   .chapter { padding-bottom: 40px; }
   .chapter + .chapter { padding-top: 36px; }
+  .chapter + .chapter::before { margin-bottom: 40px; }
   .chapter-text { font-size: 15px; }
   .facts { gap: 0 16px; }
   .chapter-art { width: min(100%, 250px); }

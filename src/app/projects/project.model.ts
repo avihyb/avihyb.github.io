@@ -30,6 +30,8 @@ export interface ProductImage {
 export interface ProductLink {
   label: string;
   url: string;
+  /** Button text that says what the link is, when the domain alone doesn't. Defaults to the label. */
+  text?: string;
 }
 
 export interface SocialLink extends ProductLink {

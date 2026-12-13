@@ -63,9 +63,12 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
     {
         id: 'bambi-marketplace',
         title: 'Bambi',
-        tagline: 'Book the right barber, anywhere.',
+        tagline: 'Book the right hair and beauty pro, anywhere.',
         logo: 'images/bambi.png',
-        links: [{ label: 'studiobambiapp.com', url: 'https://studiobambiapp.com' }],
+        links: [
+            { label: 'studiobambiapp.com', url: 'https://studiobambiapp.com', text: 'Company site' },
+            { label: 'app.studiobambiapp.com', url: 'https://app.studiobambiapp.com', text: 'Open the web app' }
+        ],
         socials: [
             { label: 'Instagram', url: 'https://www.instagram.com/studiobambi', icon: 'fab fa-instagram' },
             { label: 'LinkedIn', url: 'https://www.linkedin.com/company/bambi-studio/', icon: 'fab fa-linkedin-in' },
@@ -75,10 +78,15 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
             {
                 id: 'idea',
                 heading: 'The idea',
-                lead: 'Barbering is a loyal, appointment-driven trade that still runs on DMs and paper books. Bambi gives it one marketplace.',
+                lead: 'Hair and beauty are loyal, appointment-driven trades that still run on DMs and paper books. Bambi gives them one marketplace.',
                 body: [
-                    'Clients want a trusted barber nearby and a slot that fits. Barbers want a full chair without a suite of tools. Shop owners want to run their chairs like a business. Today that is stitched together from Instagram, WhatsApp, and a notebook.',
-                    'Bambi puts all three roles in one app: clients discover and book, barbers manage availability, owners run a storefront with every chair inside. Revenue comes from payments through the platform, with Stripe payouts and dynamic pricing next. A pre-seed MVP, built by one founder.'
+                    'Clients want a trusted pro nearby and a slot that fits. Pros want a full calendar without a suite of tools. Business owners want to run their team like a business. Today that is stitched together from Instagram, WhatsApp, and a notebook.',
+                    'Bambi puts all three roles in one app. It launched with barbers in Israel, and the rest of beauty opens next, category by category, inside the same marketplace.'
+                ],
+                items: [
+                    { title: 'Clients', text: 'Discover pros nearby and book a slot that fits.' },
+                    { title: 'Pros', text: 'Manage availability and keep a full calendar.' },
+                    { title: 'Owners', text: 'Run a storefront with the whole team inside.' }
                 ],
                 image: { src: 'images/bambi-example-2.webp', alt: 'A barber chair beside a phone running Bambi', side: 'right' }
             },
@@ -93,7 +101,9 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
                 facts: [
                     { label: 'Stack', text: 'Flutter' },
                     { label: 'Platforms', text: 'iOS, Android, web' },
-                    { label: 'Status', text: 'Pre-seed MVP, in development' }
+                    { label: 'Status', text: 'Live for barbers in Israel, beauty opening next' },
+                    { label: 'Revenue', text: 'In-app payments and paid plans for pros, planned' },
+                    { label: 'Stage', text: 'Pre-seed, built by one founder' }
                 ],
                 image: { src: 'images/bambi-example.webp', alt: 'Clippers beside a phone running Bambi', side: 'left' }
             },
@@ -103,11 +113,10 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
                 lead: 'The booking loop works. The next releases turn it into a business.',
                 body: [],
                 items: [
-                    { title: 'Stripe payouts', text: 'Paid through the platform, confirmed only against a verified payment.' },
-                    { title: 'Dynamic pricing', text: 'Prices that follow demand and the calendar.' },
-                    { title: 'Push notifications', text: 'Requests, confirmations, reminders.' },
-                    { title: 'Reviews', text: 'After every completed booking.' },
-                    { title: 'Analytics for owners', text: 'Chairs, bookings, and revenue in one view.' }
+                    { title: 'Beauty categories', text: 'The Beauty tab opens one category at a time, beside barbers.' },
+                    { title: 'In-app payments', text: 'Paid through the platform, confirmed only against a verified payment.' },
+                    { title: 'Pro plans', text: 'Paid tiers for pros who want more from their page.' },
+                    { title: 'Dynamic pricing', text: 'Prices that follow demand and the calendar.' }
                 ]
             }
         ]
@@ -129,8 +138,12 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
                 heading: 'The idea',
                 lead: 'A production studio should feel like a film, not a brochure. Filming It All is a faceless cinematic brand with a storefront built to sell three things.',
                 body: [
-                    'Businesses buy production tiers: Essential, Production, Retainer. Individuals buy private cinematic sessions. A shop for prints and merch is the third line, with the cart already built.',
                     'The brand is the product: one black frame, a handwritten wordmark, a yellow asterisk, and a portfolio filtered by category. Every path ends in a booking or an order.'
+                ],
+                items: [
+                    { title: 'Businesses', text: 'Production tiers: Essential, Production, Retainer.' },
+                    { title: 'Individuals', text: 'Private cinematic sessions.' },
+                    { title: 'Shop', text: 'Prints and merch, with the cart already built.' }
                 ]
             },
             {
@@ -166,8 +179,8 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
         tagline: 'Measured proof of quality.',
         logo: 'images/climate-support.png',
         links: [
-            { label: 'climate-support.org', url: 'https://climate-support.org' },
-            { label: 'app.climate-support.org', url: 'https://app.climate-support.org' }
+            { label: 'climate-support.org', url: 'https://climate-support.org', text: 'Company site' },
+            { label: 'app.climate-support.org', url: 'https://app.climate-support.org', text: 'Open the partner platform' }
         ],
         socials: [
             { label: 'Instagram', url: 'https://www.instagram.com/climate.support/', icon: 'fab fa-instagram' },
@@ -179,8 +192,13 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
                 heading: 'The idea',
                 lead: 'Food quality is claimed on the label and rarely proven. Climate Support makes it measurable, and turns the proof into a price.',
                 body: [
-                    'A harvest is sampled, a lab measures its nutrient density, and the result is sealed to a QR code on the package. Farmers earn a premium without organic certification. Shops source produce they can vouch for. Shoppers get proof instead of promises.',
+                    'A harvest is sampled, a lab measures its nutrient density, and the result is sealed to a QR code on the package.',
                     'Two connected products, both live: the landing site tells the story and routes each visitor to their path; the partner platform is where farms, labs, packagers, and retailers run the chain.'
+                ],
+                items: [
+                    { title: 'Farmers', text: 'Earn a premium without organic certification.' },
+                    { title: 'Shops', text: 'Source produce they can vouch for.' },
+                    { title: 'Shoppers', text: 'Get proof instead of promises.' }
                 ]
             },
             {

@@ -96,7 +96,8 @@
 
   <!-- ==================== PERSONAL: one product ==================== -->
   <div class="personal-view" *ngIf="activeTab === 'personal' && selectedPersonalProject as p">
-    <article class="product" [attr.data-product]="p.id">
+    <article class="product" [class.swipe-next]="swipe === 'next'" [class.swipe-prev]="swipe === 'prev'"
+      [class.swipe-alt]="swipeAlt" [attr.data-product]="p.id">
       <!-- Carousel: the open product in the middle, its neighbours either side, softly blurred. -->
       <nav class="product-switch" aria-label="Products">
         <button type="button" class="switch-arrow" (click)="stepProduct(-1)" aria-label="Previous product">
@@ -130,10 +131,10 @@
 
         <div class="product-links">
           <a [href]="p.links[0].url" target="_blank" rel="noopener" class="btn-visit">
-            Visit {{ p.links[0].label }}<i class="fas fa-arrow-right out" aria-hidden="true"></i>
+            {{ p.links[0].text || 'Visit ' + p.links[0].label }}<i class="fas fa-arrow-right out" aria-hidden="true"></i>
           </a>
           <a *ngFor="let link of p.links.slice(1)" [href]="link.url" target="_blank" rel="noopener" class="side-link">
-            {{ link.label }}<i class="fas fa-arrow-right out" aria-hidden="true"></i>
+            {{ link.text || link.label }}<i class="fas fa-arrow-right out" aria-hidden="true"></i>
           </a>
           <span class="links-rule" aria-hidden="true"></span>
           <a *ngFor="let social of p.socials" [href]="social.url" target="_blank" rel="noopener" class="social-link">

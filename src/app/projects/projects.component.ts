@@ -30,6 +30,10 @@ export class ProjectsComponent implements OnInit, OnDestroy {
   // Personal
   personalProjects: PersonalProject[] = PERSONAL_PROJECTS;
   selectedPersonalProject: PersonalProject | null = null;
+  /** Which way the page swipes when the open product changes; null when a product is opened from the list. */
+  swipe: 'next' | 'prev' | null = null;
+  /** Flips on every step so the swipe restarts even when two steps go the same way. */
+  swipeAlt = false;
 
   private paramsSub?: Subscription;
 
@@ -46,8 +50,18 @@ export class ProjectsComponent implements OnInit, OnDestroy {
     this.paramsSub = this.route.queryParams.subscribe(params => {
       this.activeTab = params['tab'] === 'academic' ? 'academic' : 'personal';
       const id = params['project'];
-      this.selectedPersonalProject = id ? (this.personalProjects.find(p => p.id === id) ?? null) : null;
-
+      const previous = this.selectedPersonalProject;
+      const next = id ? (this.personalProjects.find(p => p.id === id) ?? null) : null;
+      if (!previous || !next) {
+        this.swipe = null;
+      } else if (previous.id !== next.id) {
+        // Derived from the two positions, so the browser's Back and Forward swipe the right way too.
+        const count = this.personalProjects.length;
+        const steps = (this.personalProjects.indexOf(next) - this.personalProjects.indexOf(previous) + count) % count;
+        this.swipe = steps <= count / 2 ? 'next' : 'prev';
+        this.swipeAlt = !this.swipeAlt;
+      }
+      this.selectedPersonalProject = next;
     });
   }
 
