@@ -1,0 +1,101 @@
+<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" [attr.class]="'art ' + art"
+  [attr.role]="label ? 'img' : null" [attr.aria-label]="label || null" [attr.aria-hidden]="label ? null : true">
+  @switch (art) {
+
+    <!-- Bambi: the pole turns, and the free slots in the week fill up one by one. -->
+    @case ('bambi') {
+      <defs><clipPath id="pole"><rect x="76" y="76" width="80" height="248" /></clipPath></defs>
+      <rect width="640" height="400" fill="#ffd60a" />
+      <rect x="76" y="76" width="80" height="248" fill="#fff" />
+      <g clip-path="url(#pole)"><g class="stripes">
+        @for (y of stripes; track y) {
+          <path [attr.d]="'M76 ' + (y + 106) + 'l80 -52v30l-80 52z'" fill="#0b0b0b" />
+        }
+      </g></g>
+      <path d="M64 76a52 34 0 0 1 104 0zM64 324a52 34 0 0 0 104 0z" fill="#0b0b0b" />
+      <circle cx="116" cy="36" r="11" fill="#0b0b0b" />
+
+      @for (s of slots; track $index) {
+        <rect [attr.x]="s.x" [attr.y]="s.y" width="80" height="48" rx="10" [attr.fill]="s.booked ? '#0b0b0b' : 'rgba(11,11,11,.13)'" />
+      }
+      @for (b of bookings; track b.n) {
+        <g [attr.transform]="'translate(' + b.x + ' ' + b.y + ')'">
+          <rect width="80" height="48" rx="10" fill="rgba(11,11,11,.13)" />
+          <g [attr.class]="'book b' + b.n">
+            <rect width="80" height="48" rx="10" fill="#0b0b0b" />
+            <path class="tick" pathLength="1" d="M29 25l8 8 15-17" fill="none" stroke="#ffd60a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        </g>
+      }
+      <g class="finger"><circle r="17" fill="#fff" stroke="#0b0b0b" stroke-width="5" /></g>
+    }
+
+    <!-- Filming It All: one shot across three frames, from first light to dark, with the brand's
+         asterisk as the sun and a playhead running underneath. -->
+    @case ('filming') {
+      <defs>
+        <clipPath id="frames"><path d="M40 62h180v246H40zM230 62h180v246H230zM420 62h180v246H420z" /></clipPath>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#27406b" /><stop offset=".5" stop-color="#b9654a" /><stop offset=".8" stop-color="#f0a04b" />
+        </linearGradient>
+      </defs>
+      <rect width="640" height="400" fill="#000" />
+      <g clip-path="url(#frames)">
+        <rect x="40" y="62" width="560" height="246" fill="url(#sky)" />
+        <g class="sun-x"><g class="sun-y">
+          <path class="sun" d="M0 -30V30M-26 -15L26 15M-26 15L26 -15" stroke="#ffd21a" stroke-width="15" stroke-linecap="round" />
+        </g></g>
+        <g class="hills far"><path id="far" d="M0 250C70 190 130 190 200 228S330 178 410 206 530 250 600 250V320H0z" fill="#6d3a45" /><use href="#far" x="600" /><use href="#far" x="1200" /></g>
+        <g class="hills near"><path id="near" d="M0 276C90 246 150 250 240 270S420 238 490 254 560 276 600 276V320H0z" fill="#2c1a2c" /><use href="#near" x="600" /><use href="#near" x="1200" /></g>
+        <rect x="40" y="288" width="560" height="22" fill="#120b14" />
+        <g class="poles"><path id="poles" d="M60 290V150M38 164H82M44 178H76M360 290V150M338 164H382M344 178H376" fill="none" stroke="#120b14" stroke-width="5" /><use href="#poles" x="600" /><use href="#poles" x="1200" /></g>
+        <g class="van">
+          <path d="M248 284V238q0-8 8-8h74q8 0 13 7l16 22h14q7 0 7 7v18z" fill="#f4efe6" />
+          <path d="M328 238h6q4 0 7 4l12 17h-25zM258 238h28v19h-28zM293 238h28v19h-28z" fill="#22304a" />
+          <path d="M248 264h132v7H248z" fill="#ffd21a" />
+          <circle cx="278" cy="285" r="12" fill="#0b0b0b" /><circle cx="352" cy="285" r="12" fill="#0b0b0b" />
+          <circle cx="278" cy="285" r="5" fill="#8b8b8b" /><circle cx="352" cy="285" r="5" fill="#8b8b8b" />
+        </g>
+        <rect class="night" x="40" y="62" width="560" height="246" fill="#050a1c" />
+      </g>
+      <path d="M40 342H600" stroke="#3a3a3a" stroke-width="3" />
+      <g class="playhead"><path d="M40 330V354" stroke="#ffd21a" stroke-width="5" stroke-linecap="round" /></g>
+    }
+
+    <!-- Climate Support: the fruit is measured, and the result becomes the code on its label. -->
+    @case ('climate') {
+      <defs>
+        <path id="avocado" d="M0 -122C42 -122 54 -62 76 -12C104 56 62 116 0 116S-104 56 -76 -12C-54 -62 -42 -122 0 -122Z" />
+        <clipPath id="fruit"><use href="#avocado" /></clipPath>
+      </defs>
+      <rect width="640" height="400" fill="#eceed6" />
+      <g fill="none" stroke="#c6cc93" stroke-width="13">
+        <path d="M-20 392C140 300 300 402 660 268M-20 426C150 334 320 436 660 302M-20 358C130 266 280 368 660 234" />
+      </g>
+      <g transform="translate(205 198)">
+        <circle r="152" fill="#eceed6" />
+        <circle r="152" fill="none" stroke="#c6cc93" stroke-width="5" />
+        <circle class="dial" r="152" pathLength="1" fill="none" stroke="#6f7f2c" stroke-width="5" stroke-linecap="round" transform="rotate(-90)" />
+        <use href="#avocado" fill="#2f4724" />
+        <use href="#avocado" fill="#b8c65c" transform="translate(0 -1) scale(.9)" />
+        <use href="#avocado" fill="#e6e69a" transform="translate(0 2) scale(.77)" />
+        <circle cy="40" r="39" fill="#7b4a28" /><path d="M-24 32a25 25 0 0 1 20 -17" fill="none" stroke="#b98257" stroke-width="7" stroke-linecap="round" />
+        <g clip-path="url(#fruit)"><g class="scan"><rect x="-120" y="-60" width="240" height="60" fill="#fff" opacity=".28" /><path d="M-120 0H120" stroke="#fff" stroke-width="4" /></g></g>
+      </g>
+      <path class="thread" pathLength="1" d="M357 198H420" fill="none" stroke="#6f7f2c" stroke-width="5" stroke-linecap="round" />
+      <g class="label">
+        <rect x="420" y="106" width="176" height="184" rx="14" fill="#fff" />
+        <g transform="translate(442 132)" fill="#26351c">
+          <path fill-rule="evenodd" d="M0 0h44v44H0zM8 8v28h28V8zM15 15h14v14H15zM88 0h44v44H88zM96 8v28h28V8zM103 15h14v14h-14zM0 88h44v44H0zM8 96v28h28V96zM15 103h14v14H15z" />
+          @for (cell of cells; track $index) {
+            <rect class="cell" [attr.x]="cell.x" [attr.y]="cell.y" width="12" height="12" [style.animation-delay]="cell.delay" />
+          }
+        </g>
+      </g>
+      <g transform="translate(592 290)"><g class="seal">
+        <circle r="27" fill="#6f7f2c" stroke="#eceed6" stroke-width="6" />
+        <path d="M-11 1l8 8 14-17" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+      </g></g>
+    }
+  }
+</svg>

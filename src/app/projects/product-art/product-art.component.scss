@@ -1,0 +1,75 @@
+/* Every piece rests in its finished state: without motion (or with it turned off) you see the week
+   booked, the shot at midday, the fruit labelled. The keyframes only describe getting there. */
+:host { display: block; width: 100%; height: 100%; }
+
+.art { display: block; width: 100%; height: 100%; }
+
+/* ─── Bambi ─── */
+.stripes { animation: pole 3.2s linear infinite; }
+@keyframes pole { to { transform: translateY(60px); } }
+
+.book, .tick, .finger { animation-duration: 9s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+.book { transform-box: fill-box; transform-origin: center; }
+.b1 { animation-name: book1; .tick { animation-name: tick1; } }
+.b2 { animation-name: book2; .tick { animation-name: tick2; } }
+.b3 { animation-name: book3; .tick { animation-name: tick3; } }
+.tick { stroke-dasharray: 1; }
+
+@keyframes book1 { 0%, 15% { opacity: 0; transform: scale(0.7); } 20%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes book2 { 0%, 38% { opacity: 0; transform: scale(0.7); } 43%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes book3 { 0%, 61% { opacity: 0; transform: scale(0.7); } 66%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes tick1 { 0%, 18% { stroke-dashoffset: 1; } 25%, 100% { stroke-dashoffset: 0; } }
+@keyframes tick2 { 0%, 41% { stroke-dashoffset: 1; } 48%, 100% { stroke-dashoffset: 0; } }
+@keyframes tick3 { 0%, 64% { stroke-dashoffset: 1; } 71%, 100% { stroke-dashoffset: 0; } }
+
+/* the touch: travels to a free slot, presses, moves on */
+.finger { transform: translate(606px, 362px); animation-name: finger; }
+@keyframes finger {
+  0% { transform: translate(606px, 362px); }
+  12% { transform: translate(376px, 150px); }
+  15% { transform: translate(376px, 150px) scale(0.72); }
+  19%, 23% { transform: translate(376px, 150px); }
+  35% { transform: translate(560px, 210px); }
+  38% { transform: translate(560px, 210px) scale(0.72); }
+  42%, 46% { transform: translate(560px, 210px); }
+  58% { transform: translate(376px, 330px); }
+  61% { transform: translate(376px, 330px) scale(0.72); }
+  65%, 70% { transform: translate(376px, 330px); }
+  82%, 100% { transform: translate(606px, 362px); }
+}
+
+/* ─── Filming It All ─── one 16s day; everything shares the clock so the loop is seamless */
+.sun-x { transform: translateX(320px); animation: sunX 16s linear infinite; }
+.sun-y { transform: translateY(116px); animation: sunY 8s cubic-bezier(0.33, 0, 0.67, 1) infinite alternate-reverse; }
+.sun { animation: spin 16s linear infinite; }
+.far { animation: pan 48s linear infinite; }
+.near { animation: pan 24s linear infinite; }
+.poles { animation: pan 8s linear infinite; }
+.van { animation: road 0.9s ease-in-out infinite alternate; }
+.night { opacity: 0; animation: night 16s linear infinite; }
+.playhead { transform: translateX(280px); animation: play 16s linear infinite; }
+
+@keyframes sunX { from { transform: translateX(20px); } to { transform: translateX(620px); } }
+@keyframes sunY { from { transform: translateY(112px); } to { transform: translateY(300px); } }
+@keyframes spin { to { transform: rotate(180deg); } }
+@keyframes pan { to { transform: translateX(-600px); } }
+@keyframes road { to { transform: translateY(-2.5px); } }
+@keyframes night { 0%, 100% { opacity: 0.78; } 22%, 78% { opacity: 0; } }
+@keyframes play { from { transform: translateX(0); } to { transform: translateX(560px); } }
+
+/* ─── Climate Support ─── */
+.dial, .scan, .thread, .label, .cell, .seal { animation-duration: 9s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+.dial, .thread { stroke-dasharray: 1; }
+.dial { animation-name: dial; animation-timing-function: linear; }
+.scan { transform: translateY(-200px); animation-name: scan; animation-timing-function: ease-in-out; }
+.thread { animation-name: thread; }
+.label { animation-name: label; }
+.cell { transform-box: fill-box; transform-origin: center; animation-name: cell; }
+.seal { animation-name: seal; }
+
+@keyframes scan { 0%, 4% { transform: translateY(-130px); } 18% { transform: translateY(180px); } 19% { transform: translateY(180px); } 33%, 100% { transform: translateY(-130px); } }
+@keyframes dial { 0%, 4% { stroke-dashoffset: 1; opacity: 1; } 34%, 92% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes thread { 0%, 33% { stroke-dashoffset: 1; opacity: 0; } 34% { opacity: 1; } 40%, 92% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes label { 0%, 36% { opacity: 0; transform: translateX(18px); } 43%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes cell { 0%, 43% { opacity: 0; transform: scale(0); } 47%, 100% { opacity: 1; transform: none; } }
+@keyframes seal { 0%, 57% { opacity: 0; transform: scale(1.7) rotate(-14deg); } 62%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }

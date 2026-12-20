@@ -1,175 +1,117 @@
-<div class="projects-page" [class.is-detail]="!!selectedPersonalProject">
+<div class="projects-page">
 
-  <!-- The headline is the tab switcher: "Here's what I've" and then the two Galiver words.
-       The gold word is the open group, the outlined word is the other one. -->
-  <header class="page-head" *ngIf="!selectedPersonalProject">
-    <h1 class="headline">
-      <span class="lead">Here's what I've</span>
-      <span class="sr-only">{{ activeTab === 'personal' ? 'shipped.' : 'studied.' }}</span>
-    </h1>
-
-    <div class="switch" role="group" aria-label="Project groups">
-      <button type="button" class="word" [class.active]="activeTab === 'personal'"
-        [attr.aria-pressed]="activeTab === 'personal'" (click)="switchTab('personal')">
-        <span class="word-text" aria-hidden="true">shipped.</span>
-        <span class="word-count">{{ personalCount | number:'2.0' }} products</span>
-        <span class="sr-only">Personal products</span>
-      </button>
-      <button type="button" class="word" [class.active]="activeTab === 'academic'"
-        [attr.aria-pressed]="activeTab === 'academic'" (click)="switchTab('academic')">
-        <span class="word-text" aria-hidden="true">studied.</span>
-        <span class="word-count">{{ academicCount | number:'2.0' }} projects</span>
-        <span class="sr-only">Academic projects</span>
-      </button>
-    </div>
-
-    <p class="page-subtitle" *ngIf="activeTab === 'academic'">Coursework, seminars, and final projects from my degree.</p>
+  <header class="page-head" *ngIf="activeTab === 'academic' || !selectedPersonalProject">
+    <h1 class="page-title"><span>Projects</span></h1>
+    <nav class="tabs" aria-label="Project groups">
+      <a routerLink="/projects" [queryParams]="{ tab: 'personal' }" [class.active]="activeTab === 'personal'"
+        [attr.aria-current]="activeTab === 'personal' ? 'page' : null">Products<span class="tab-rule" *ngIf="activeTab === 'personal'"></span></a>
+      <a routerLink="/projects" [queryParams]="{ tab: 'academic' }" [class.active]="activeTab === 'academic'"
+        [attr.aria-current]="activeTab === 'academic' ? 'page' : null">Coursework<span class="tab-rule" *ngIf="activeTab === 'academic'"></span></a>
+    </nav>
   </header>
 
-  <!-- ==================== PERSONAL: the index ==================== -->
-  <section class="personal-view" *ngIf="activeTab === 'personal' && !selectedPersonalProject" aria-label="Products">
-    <ul class="index">
-      <li *ngFor="let p of personalProjects; let i = index; trackBy: trackById" class="index-item" [appReveal]="i + 1">
-        <button type="button" class="entry" (click)="selectPersonalProject(p)">
-          <img class="entry-mark" [src]="p.logo" alt="" width="52" height="52">
-          <span class="entry-name">{{ p.title }}</span>
-          <span class="entry-go" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
-        </button>
-      </li>
-    </ul>
-  </section>
-
-  <!-- ==================== ACADEMIC: finder + open grid ==================== -->
-  <section class="academic-view" *ngIf="activeTab === 'academic'" aria-label="Academic projects">
-    <div class="finder">
-      <label class="search">
-        <i class="fas fa-search" aria-hidden="true"></i>
-        <input type="search" [(ngModel)]="searchQuery" (ngModelChange)="onSearchChange()"
-          placeholder="Search" aria-label="Search academic projects" autocomplete="off">
-      </label>
-
-      <div class="facet" role="group" aria-label="Project type">
-        <button *ngFor="let type of availableTypes" type="button" class="token"
-          [class.active]="selectedType === type" [attr.aria-pressed]="selectedType === type"
-          (click)="onTypeSelect(type)">{{ type }}</button>
+  <!-- ==================== The products: what each one is, with its illustration beside it ==================== -->
+  <ul class="works" *ngIf="activeTab === 'personal' && !selectedPersonalProject" aria-label="Products">
+    <li *ngFor="let p of personalProjects; let i = index; trackBy: trackById" class="work" [style.--i]="i">
+      <div class="work-words">
+        <h2 class="work-name">
+          <img [src]="p.logo" alt="" width="40" height="40" [style.view-transition-name]="'logo-' + p.id">
+          <a routerLink="/projects" [queryParams]="{ tab: 'personal', project: p.id }"><span [style.view-transition-name]="'name-' + p.id">{{ p.title }}</span></a>
+        </h2>
+        <p class="work-lead">{{ p.chapters[0].lead }}</p>
+        <p class="work-links">
+          <span class="work-more" aria-hidden="true">Read more</span>
+          <a [href]="p.links[0].url" target="_blank" rel="noopener" class="side-link">{{ p.links[0].label }}</a>
+        </p>
       </div>
+      <div class="visual" [style.view-transition-name]="'cover-' + p.id"><app-product-art [art]="p.art" /></div>
+    </li>
+  </ul>
 
-      <div class="facet" role="group" aria-label="Language">
-        <button *ngFor="let lang of availableLanguages" type="button" class="token"
-          [class.active]="selectedLanguage === lang" [attr.aria-pressed]="selectedLanguage === lang"
-          (click)="onLanguageSelect(lang)">{{ lang }}</button>
+  <!-- ==================== Coursework: a list to scan ==================== -->
+  <section *ngIf="activeTab === 'academic'" aria-label="Academic projects">
+    <div class="study-intro">
+      <p>Coursework, seminars, and final projects from my degree.</p>
+      <div class="filters" role="group" aria-label="Filter by tag">
+        <button *ngFor="let tag of filters" type="button" class="filter" [class.active]="selectedTag === tag"
+          [attr.aria-pressed]="selectedTag === tag" (click)="onTagSelect(tag)">{{ tag }}</button>
       </div>
-
-      <p class="finder-status" role="status" aria-live="polite" *ngIf="hasActiveFilters">
-        {{ filteredProjects.length }} of {{ academicCount }}
-        <button type="button" class="text-link" (click)="clearFilters()">Clear <i class="fas fa-times" aria-hidden="true"></i></button>
-      </p>
     </div>
 
-    <ul class="study-grid" *ngIf="filteredProjects.length > 0">
-      <li *ngFor="let project of filteredProjects; let i = index" class="study" [appReveal]="i + 1">
-        <a [href]="project.url" target="_blank" rel="noopener" class="study-link">
-          <span class="study-figure">
-            <img [src]="project.image" alt="" loading="lazy" width="640" height="400" onerror="this.src='images/websiteintro.jpeg'">
+    <ul class="studies">
+      <li *ngFor="let project of filteredProjects; let i = index; trackBy: trackByTitle" [style.--i]="i"
+        [style.view-transition-name]="filtering ? 'study-' + projects.indexOf(project) : null">
+        <a class="study" [href]="project.url" target="_blank" rel="noopener">
+          <img class="study-image" [src]="project.image" alt="" loading="lazy" width="320" height="200">
+          <span class="study-words">
+            <span class="study-title">{{ project.title }}</span>
+            <span class="study-desc">{{ project.description }}</span>
           </span>
-          <span class="study-title">
-            {{ project.title }}<i class="fas fa-arrow-right out" aria-hidden="true"></i>
-          </span>
-          <span class="study-desc">{{ project.description }}</span>
-          <span class="study-tags">
-            <span *ngFor="let tag of project.languages" class="tag">
-              <i [class]="getLanguageIconClass(tag)" aria-hidden="true"></i>{{ tag }}
-            </span>
-          </span>
+          <span class="study-tags">{{ project.languages.join(', ') }}</span>
         </a>
       </li>
     </ul>
-
-    <div class="no-results" *ngIf="filteredProjects.length === 0">
-      <p class="no-results-title">Nothing matches <span class="highlight">yet.</span></p>
-      <p>Try another word, or clear the filters and start over.</p>
-      <button type="button" class="text-link big" (click)="clearFilters()">
-        Clear search and filters <i class="fas fa-arrow-right" aria-hidden="true"></i>
-      </button>
-    </div>
   </section>
 
-  <!-- ==================== PERSONAL: one product ==================== -->
-  <div class="personal-view" *ngIf="activeTab === 'personal' && selectedPersonalProject as p">
-    <article class="product" [class.swipe-next]="swipe === 'next'" [class.swipe-prev]="swipe === 'prev'"
-      [class.swipe-alt]="swipeAlt" [attr.data-product]="p.id">
-      <!-- Carousel: the open product in the middle, its neighbours either side, softly blurred. -->
-      <nav class="product-switch" aria-label="Products">
-        <button type="button" class="switch-arrow" (click)="stepProduct(-1)" aria-label="Previous product">
-          <i class="fas fa-chevron-left" aria-hidden="true"></i>
-        </button>
-        <div class="switch-lane">
-          <button type="button" class="switch-item is-side" (click)="stepProduct(-1)">
-            <img [src]="neighbour(-1).logo" alt="" width="28" height="28"><span class="switch-name">{{ neighbour(-1).title }}</span>
-          </button>
-          <span class="switch-item is-current" aria-current="page">
-            <img [src]="p.logo" alt="" width="28" height="28"><span class="switch-name">{{ p.title }}</span>
-          </span>
-          <button type="button" class="switch-item is-side" (click)="stepProduct(1)">
-            <img [src]="neighbour(1).logo" alt="" width="28" height="28"><span class="switch-name">{{ neighbour(1).title }}</span>
-          </button>
-        </div>
-        <button type="button" class="switch-arrow" (click)="stepProduct(1)" aria-label="Next product">
-          <i class="fas fa-chevron-right" aria-hidden="true"></i>
-        </button>
-      </nav>
+  <!-- ==================== One product ==================== -->
+  <ng-container *ngIf="activeTab === 'personal' && selectedPersonalProject as p">
+    <article class="product">
+      <a class="back" routerLink="/projects" [queryParams]="{ tab: 'personal' }">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i>Projects
+      </a>
 
-      <!-- Mark and name on one line, the tagline under the name, the live link first. -->
-      <header class="product-head slide-in-top">
-        <div class="product-identity">
-          <img class="product-mark" [src]="p.logo" alt="" width="64" height="64">
-          <div class="product-words">
-            <h1 class="product-name">{{ p.title }}</h1>
-            <p class="product-tagline">{{ p.tagline }}</p>
+      <header class="product-head">
+        <div>
+          <h1 class="product-name"><span [style.view-transition-name]="'name-' + p.id">{{ p.title }}</span></h1>
+          <p class="product-tagline">{{ p.tagline }}</p>
+          <div class="product-links">
+            <a [href]="p.links[0].url" target="_blank" rel="noopener" class="btn-visit">{{ p.links[0].text || 'Visit ' + p.links[0].label }}</a>
+            <a *ngFor="let link of p.links.slice(1)" [href]="link.url" target="_blank" rel="noopener" class="side-link">{{ link.text || link.label }}</a>
           </div>
         </div>
-
-        <div class="product-links">
-          <a [href]="p.links[0].url" target="_blank" rel="noopener" class="btn-visit">
-            {{ p.links[0].text || 'Visit ' + p.links[0].label }}<i class="fas fa-arrow-right out" aria-hidden="true"></i>
-          </a>
-          <a *ngFor="let link of p.links.slice(1)" [href]="link.url" target="_blank" rel="noopener" class="side-link">
-            {{ link.text || link.label }}<i class="fas fa-arrow-right out" aria-hidden="true"></i>
-          </a>
-          <span class="links-rule" aria-hidden="true"></span>
-          <a *ngFor="let social of p.socials" [href]="social.url" target="_blank" rel="noopener" class="social-link">
-            <i [class]="social.icon" aria-hidden="true"></i>{{ social.label }}<i class="fas fa-arrow-right out" aria-hidden="true"></i>
-          </a>
-        </div>
+        <div class="visual" [style.view-transition-name]="'cover-' + p.id"><app-product-art [art]="p.art" /></div>
       </header>
 
-      <div class="chapters">
-        <section *ngFor="let chapter of p.chapters; trackBy: trackByChapter" class="chapter" [id]="'chapter-' + chapter.id">
-          <h2 class="chapter-heading">{{ chapter.heading }}<span class="chapter-mark" aria-hidden="true"></span></h2>
-          <div class="chapter-open" [class.has-art]="chapter.image" [class.art-right]="chapter.image?.side === 'right'">
-            <figure class="chapter-art" *ngIf="chapter.image">
-              <img [src]="chapter.image.src" [alt]="chapter.image.alt" loading="lazy" width="1080" height="1440">
-            </figure>
-            <p class="chapter-lead">{{ chapter.lead }}</p>
-          </div>
-          <p class="chapter-text" *ngFor="let paragraph of chapter.body">{{ paragraph }}</p>
-
-          <dl class="facts" *ngIf="chapter.facts">
-            <ng-container *ngFor="let fact of chapter.facts">
+      <div class="product-body">
+        <aside class="about" aria-label="At a glance">
+          <dl class="facts">
+            <div *ngFor="let fact of factsOf(p)">
               <dt>{{ fact.label }}</dt>
               <dd>{{ fact.text }}</dd>
-            </ng-container>
+            </div>
+            <div>
+              <dt>Follow</dt>
+              <dd class="socials">
+                <a *ngFor="let social of p.socials" [href]="social.url" target="_blank" rel="noopener">{{ social.label }}</a>
+              </dd>
+            </div>
           </dl>
+        </aside>
 
-          <ul class="roadmap" *ngIf="chapter.items">
-            <li *ngFor="let item of chapter.items">
-              <strong>{{ item.title }}</strong>
-              <span>{{ item.text }}</span>
-            </li>
-          </ul>
-
-        </section>
+        <div class="chapters">
+          <ng-container *ngFor="let chapter of p.chapters; trackBy: trackById">
+            <section class="chapter" appReveal [id]="'chapter-' + chapter.id">
+              <h2>{{ chapter.heading }}</h2>
+              <p class="lead">{{ chapter.lead }}</p>
+              <p *ngFor="let paragraph of chapter.body">{{ paragraph }}</p>
+              <dl class="points" *ngIf="chapter.items">
+                <div *ngFor="let item of chapter.items">
+                  <dt>{{ item.title }}</dt>
+                  <dd>{{ item.text }}</dd>
+                </div>
+              </dl>
+            </section>
+          </ng-container>
+        </div>
       </div>
+
+      <a *ngIf="after(p) as next" class="next" routerLink="/projects" [queryParams]="{ tab: 'personal', project: next.id }">
+        <span class="next-words">
+          <span class="next-label">Next product</span>
+          <span class="next-name"><span [style.view-transition-name]="'name-' + next.id">{{ next.title }}</span></span>
+        </span>
+        <span class="visual" [style.view-transition-name]="'cover-' + next.id"><app-product-art [art]="next.art" /></span>
+      </a>
     </article>
-  </div>
+  </ng-container>
 </div>

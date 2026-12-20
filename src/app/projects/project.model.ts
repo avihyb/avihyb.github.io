@@ -9,7 +9,6 @@ export interface Project {
 /** One chapter of a product page: a heading, a lead sentence, prose, and optional structured content. */
 export interface Chapter {
   id: 'idea' | 'build' | 'next';
-  /** Short heading, without the trailing period (the template adds a gold one). */
   heading: string;
   lead: string;
   body: string[];
@@ -17,15 +16,10 @@ export interface Chapter {
   facts?: { label: string; text: string }[];
   /** Roadmap entries for the next chapter. */
   items?: { title: string; text: string }[];
-  image?: ProductImage;
 }
 
-/** A transparent cut-out that sits inside the chapter's text, on one side, with the prose wrapping around it. */
-export interface ProductImage {
-  src: string;
-  alt: string;
-  side: 'left' | 'right';
-}
+/** Which drawn, animated illustration a product is shown with (see product-art). */
+export type ProductArt = 'bambi' | 'filming' | 'climate';
 
 export interface ProductLink {
   label: string;
@@ -45,6 +39,8 @@ export interface PersonalProject {
   /** One line under the name, in the product's own voice. */
   tagline: string;
   logo: string;
+  /** Sits beside the text in the project list and at the top of the product page. */
+  art: ProductArt;
   /** The first link is the live product and gets the gold button. */
   links: ProductLink[];
   socials: SocialLink[];

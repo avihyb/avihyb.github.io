@@ -180,8 +180,7 @@
 
 
 /* ───────────────── The halo ─────────────────
-   One flat ring of tool marks around the whole hero, wired to its neighbours with a few chords
-   across the web. The component places the marks and redraws the edges every frame; this file
+   One flat ring of tool marks around the whole hero, wired to its neighbours. The component places the marks and redraws the edges every frame; this file
    owns the box they live in and how a mark looks. It sits behind the statement and the portrait. */
 .halo {
   position: absolute;
@@ -215,11 +214,6 @@
   line {
     stroke: rgba(148, 163, 184, 0.16);
     stroke-width: 1;
-  }
-
-  /* the chords that reach across the ring stay fainter, and gold, so they read as signal */
-  line.far {
-    stroke: rgba(255, 215, 0, 0.11);
   }
 }
 
@@ -292,8 +286,7 @@
 }
 
 /* ───────────────── Act two: the product band ─────────────────
-   The three products in one quiet monochrome row under the hero, the way a company sets the
-   logos it works with: each one grey until it is pointed at, then its own colour. */
+   The three products in one row under the hero, in their own colours: they are the way in. */
 .strip {
   width: min(1180px, 100% - 10vw);
   margin: 0 auto;
@@ -326,32 +319,27 @@
   display: inline-flex;
   align-items: center;
   gap: 11px;
-  opacity: 0.55;
-  transition: opacity 0.3s var(--ease-out);
 
   img {
     width: 30px;
     height: 30px;
     border-radius: 8px;
     object-fit: cover;
-    filter: grayscale(100%);
-    transition: filter 0.3s var(--ease-out);
+    transition: transform 0.35s var(--ease-out);
   }
 
   .partner-name {
     font-size: 16px;
     font-weight: 600;
     letter-spacing: -0.01em;
-    color: var(--text-dim);
+    color: var(--text);
     white-space: nowrap;
     transition: color 0.3s var(--ease-out);
   }
 
   &:hover, &:focus-visible {
-    opacity: 1;
-
-    img { filter: grayscale(0); }
-    .partner-name { color: var(--text); }
+    img { transform: translateY(-3px); }
+    .partner-name { color: var(--accent); }
   }
 }
 

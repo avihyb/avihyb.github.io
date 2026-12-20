@@ -21,11 +21,11 @@ interface OrbitNode extends Tool {
 interface OrbitLink {
   a: number;
   b: number;
-  far: boolean;
 }
 
 /** One product in the band under the hero: its mark and its wordmark. */
 interface Partner {
+  id: string;
   name: string;
   logo: string;
   params: { tab: string; project: string };
@@ -111,8 +111,9 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
   readonly links: OrbitLink[] = this.buildLinks();
 
-  /** The products, shown the way a company shows the logos it works with. */
+  /** The products, linked from the band under the hero. */
   readonly partners: Partner[] = PERSONAL_PROJECTS.map(p => ({
+    id: p.id,
     name: p.title,
     logo: p.logo,
     params: { tab: 'personal', project: p.id }
@@ -201,13 +202,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     const count = this.nodes.length;
     const links: OrbitLink[] = [];
     for (let i = 0; i < count; i++) {
-      links.push({ a: i, b: (i + 1) % count, far: false });
-      if (i % 3 === 0) {
-        links.push({ a: i, b: (i + 4) % count, far: true });
-      }
-      if (i % 4 === 0) {
-        links.push({ a: i, b: (i + 7) % count, far: true });
-      }
+      links.push({ a: i, b: (i + 1) % count });
     }
     return links;
   }

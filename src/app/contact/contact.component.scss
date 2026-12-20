@@ -1,100 +1,26 @@
-/* Centered in the space under the fixed header. */
+/* The address is the page: a plain title, then the email large enough to be the point of it. */
 .contact-page {
   min-height: calc(100vh - 96px);
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 0 20px 40px;
-  animation: fadeIn 0.6s var(--ease-out) forwards;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  padding: 0 24px 40px;
 }
 
 .contact-content {
-  text-align: center;
-  max-width: 720px;
+  max-width: 1072px;
   width: 100%;
-}
-
-.headline {
-  font-size: 52px;
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--text);
-  margin: 0;
-  letter-spacing: -1px;
-
-  /* Galiver Sans, one regular weight, on its own line at twice the headline size, capped by
-     the viewport so it never overflows on phones. */
-  .highlight {
-    display: block;
-    width: fit-content;
-    /* wider than the column, so it is pinned to the column's midpoint rather than auto-margined:
-       an overflowing block cannot center itself with auto margins */
-    position: relative;
-    left: 50%;
-    translate: -50% 0;
-    margin: 0.05em 0 0;
-    color: var(--accent);
-    font-family: 'Galiver Sans', 'Inter', sans-serif;
-    font-weight: 400;
-    font-synthesis: none;
-    font-size: min(2.16em, 12.5vw);
-    line-height: 1;
-    letter-spacing: 0;
-    white-space: nowrap;
-  }
+  margin: 0 auto;
 }
 
 /* ─── Ways to reach me ─── */
 .reach {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 22px;
-  margin-top: 64px;
+  align-items: flex-start;
+  gap: 28px;
+  margin-top: 40px;
 }
 
-/* A gold arrow pointing at the address: the stem draws down once, then the whole arrow drifts. */
-.reach-arrow {
-  width: 12px;
-  height: 32px;
-  margin-bottom: 18px; /* on top of the row gap, so the arrow floats clear of the address */
-  overflow: visible;
-  animation: arrowDrift 1.6s ease-in-out 1.2s infinite alternate;
-
-  path {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .stem {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: drawStem 0.7s var(--ease-out) 0.3s forwards;
-  }
-
-  .head {
-    opacity: 0;
-    animation: headIn 0.3s var(--ease-out) 0.85s forwards;
-  }
-}
-
-@keyframes drawStem { to { stroke-dashoffset: 0; } }
-@keyframes headIn { to { opacity: 1; } }
-@keyframes arrowDrift {
-  from { transform: translateY(0); }
-  to { transform: translateY(5px); }
-}
-
-/* The address itself is what gets centered under the arrow; the copy icon hangs off its right
-   edge without taking part in the centering. */
 .email-row {
   position: relative;
   display: inline-flex;
@@ -102,38 +28,38 @@
 }
 
 .email-link {
-  font-size: clamp(8.6px, 1.22vw, 12.2px);
+  font-size: clamp(19px, 3.4vw, 36px);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text);
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 215, 0, 0.35);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  transition: text-decoration-color 0.25s var(--ease-out), color 0.25s var(--ease-out);
+  padding-bottom: 8px;
+  /* the rule draws itself in under the address, and turns solid gold on hover */
+  background: linear-gradient(var(--rule, rgba(255, 215, 0, 0.45)) 0 0) 0 100% / 100% 2px no-repeat;
+  animation: drawRule 0.9s var(--ease-out) 0.35s backwards;
+  transition: color 0.25s var(--ease-out);
 
   &:hover {
     color: var(--accent);
-    text-decoration-color: var(--accent);
+    --rule: var(--accent);
   }
 }
 
+@keyframes drawRule { from { background-size: 0 2px; } }
+
 /* A quiet icon beside the address; "Copied" appears above it for a moment. */
 .copy-btn {
-  position: absolute;
-  left: 100%;
-  top: 50%;
-  translate: 6px -50%;
+  position: relative;
+  margin-left: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: var(--text-muted);
-  font-size: 15px;
+  color: var(--text-dim);
+  font-size: 17px;
   cursor: pointer;
   transition: color 0.2s var(--ease-out), background 0.2s var(--ease-out);
 
@@ -170,7 +96,6 @@
 
 .social-links {
   display: flex;
-  justify-content: center;
   gap: 28px;
 }
 
@@ -178,7 +103,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  padding: 10px 0;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--text-dim);
@@ -186,22 +112,12 @@
 
   .fab { font-size: 15px; }
 
-  .out {
-    font-size: 10px;
-    transform: rotate(-45deg);
-    transition: transform 0.25s var(--ease-out);
-  }
-
   &:hover {
     color: var(--text);
-    .out { transform: rotate(-45deg) translateX(3px); }
   }
 }
 
 @media (max-width: 768px) {
-  .contact-page { min-height: calc(100vh - 80px); }
-  .headline { font-size: 36px; }
-  .reach { margin-top: 48px; gap: 18px; }
-  .reach-arrow { margin-bottom: 12px; }
-  .social-links { gap: 20px; }
+  .contact-page { min-height: calc(100vh - 80px); padding: 0 16px 40px; }
+  .reach { margin-top: 40px; gap: 20px; }
 }

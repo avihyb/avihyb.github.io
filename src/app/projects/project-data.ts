@@ -3,7 +3,7 @@ import { Project, PersonalProject } from './project.model';
 export const PROJECTS: Project[] = [
     {
         title: 'Radio Programming Final Project',
-        description: 'A deep dive into the Meshtastic LoRa device and its routing algorithms, followed by a controlled range experiment.',
+        description: 'A study of the Meshtastic LoRa device and its routing algorithms, followed by a controlled range experiment.',
         image: 'images/lora.png',
         url: 'https://github.com/avihyb/meshstatic-project',
         languages: ['Research', 'Experiment']
@@ -25,7 +25,7 @@ export const PROJECTS: Project[] = [
     {
         title: 'Personal Website & Portfolio',
         description: 'This site. An Angular app with routed pages, data-driven project and timeline content, and a hand-built design system, deployed to GitHub Pages.',
-        image: 'images/mu.jpg',
+        image: 'images/portfolio.webp',
         url: 'https://github.com/avihyb/avihyb.github.io',
         languages: ['Angular', 'TypeScript', 'HTML', 'CSS']
     },
@@ -38,14 +38,14 @@ export const PROJECTS: Project[] = [
     },
     {
         title: 'Viking Chess Game',
-        description: 'A digital version of the ancient game Hnefatafl, also known as Viking Chess. Graphic User Interface (GUI) implemented using JavaFX. The game is played on a 11x11 board with two players: the attackers and the defenders. The attackers win by capturing the king, while the defenders win by moving the king to one of the four corner squares. The game features a custom board design, piece movement, and game logic. The game also includes a custom AI that can play against the player. The AI uses a minimax algorithm with alpha-beta pruning to determine the best move. The game also includes a custom game mode that allows the player to play against another player on the same computer',
+        description: 'Hnefatafl, also known as Viking Chess, for two players on an 11x11 board. The attackers win by capturing the king, and the defenders win by getting the king to a corner.',
         image: 'images/viking.png',
         url: 'https://github.com/avihyb/VikingChess',
         languages: ['Java', 'JavaFX', 'Game']
     },
     {
         title: 'Geometric Shapes Simulator',
-        description: 'The GeoShapes Java Project is a comprehensive application that demonstrates object-oriented programming (OOP) principles, simple algorithms, and graphical user interface (GUI) implementation while focusing on geometric shapes and calculations.',
+        description: 'Draw circles, rectangles, triangles, segments and polygons with the mouse, then move, rotate or scale them, and sort them by area or perimeter.',
         image: 'images/geo.png',
         url: 'https://github.com/avihyb/GeoShapes-Java-Project',
         languages: ['Java']
@@ -65,6 +65,7 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
         title: 'Bambi',
         tagline: 'Book the right hair and beauty pro, anywhere.',
         logo: 'images/bambi.png',
+        art: 'bambi',
         links: [
             { label: 'studiobambiapp.com', url: 'https://studiobambiapp.com', text: 'Company site' },
             { label: 'app.studiobambiapp.com', url: 'https://app.studiobambiapp.com', text: 'Open the web app' }
@@ -80,23 +81,21 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
                 heading: 'The idea',
                 lead: 'Hair and beauty are loyal, appointment-driven trades that still run on DMs and paper books. Bambi gives them one marketplace.',
                 body: [
-                    'Clients want a trusted pro nearby and a slot that fits. Pros want a full calendar without a suite of tools. Business owners want to run their team like a business. Today that is stitched together from Instagram, WhatsApp, and a notebook.',
-                    'Bambi puts all three roles in one app. It launched with barbers in Israel, and the rest of beauty opens next, category by category, inside the same marketplace.'
+                    'Clients, pros and shop owners all use the same app. It launched with barbers in Israel, and the other beauty categories open next, one at a time.'
                 ],
                 items: [
                     { title: 'Clients', text: 'Discover pros nearby and book a slot that fits.' },
                     { title: 'Pros', text: 'Manage availability and keep a full calendar.' },
                     { title: 'Owners', text: 'Run a storefront with the whole team inside.' }
-                ],
-                image: { src: 'images/bambi-example-2.webp', alt: 'A barber chair beside a phone running Bambi', side: 'right' }
+                ]
             },
             {
                 id: 'build',
                 heading: 'How it\'s built',
-                lead: 'Three roles, one codebase, one account model.',
+                lead: 'Clients, pros and owners share one codebase and one type of account.',
                 body: [
-                    'The app is multi-tenant: many shops share one system. Each shop is isolated at the data layer, not in the interface, so access rules hold no matter which client sends the request.',
-                    'Bookings are a state machine with idempotent transitions, so a retried or duplicated event lands on a single valid outcome. Roles are permissions on one account rather than separate apps, which keeps a single release process for three user types on iOS, Android and web.'
+                    'Many shops share one system. Access rules are enforced at the data layer, so a shop\'s records stay separate whichever client sends the request.',
+                    'A booking can only move between defined states, and repeating an event has no extra effect, so retried or duplicated requests are safe. Roles are permissions on one account, so there is a single app to release for iOS, Android and web.'
                 ],
                 facts: [
                     { label: 'Stack', text: 'Flutter' },
@@ -104,19 +103,18 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
                     { label: 'Status', text: 'Live for barbers in Israel, beauty opening next' },
                     { label: 'Revenue', text: 'In-app payments and paid plans for pros, planned' },
                     { label: 'Stage', text: 'Pre-seed, built by one founder' }
-                ],
-                image: { src: 'images/bambi-example.webp', alt: 'Clippers beside a phone running Bambi', side: 'left' }
+                ]
             },
             {
                 id: 'next',
                 heading: 'What\'s next',
-                lead: 'The booking loop works. The next releases turn it into a business.',
+                lead: 'Clients can already book. The next releases add payments and more beauty categories.',
                 body: [],
                 items: [
                     { title: 'Beauty categories', text: 'The Beauty tab opens one category at a time, beside barbers.' },
                     { title: 'In-app payments', text: 'Paid through the platform, confirmed only against a verified payment.' },
-                    { title: 'Pro plans', text: 'Paid tiers for pros who want more from their page.' },
-                    { title: 'Dynamic pricing', text: 'Prices that follow demand and the calendar.' }
+                    { title: 'Pro plans', text: 'Paid tiers with extra features for a pro\'s page.' },
+                    { title: 'Dynamic pricing', text: 'Slot prices that change with demand and date.' }
                 ]
             }
         ]
@@ -124,8 +122,9 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
     {
         id: 'filmingitall',
         title: 'Filming It All',
-        tagline: 'Turning daily life into pure cinematic moments.',
+        tagline: 'Cinematic video for businesses and individuals.',
         logo: 'images/filmingitall.png',
+        art: 'filming',
         links: [{ label: 'filmingitall.com', url: 'https://www.filmingitall.com' }],
         socials: [
             { label: 'Instagram', url: 'https://instagram.com/imfilmingitall', icon: 'fab fa-instagram' },
@@ -136,9 +135,9 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
             {
                 id: 'idea',
                 heading: 'The idea',
-                lead: 'A production studio should feel like a film, not a brochure. Filming It All is a faceless cinematic brand with a storefront built to sell three things.',
+                lead: 'Filming It All is a faceless cinematic brand. Its storefront covers production work, private sessions and, soon, prints and merch.',
                 body: [
-                    'The brand is the product: one black frame, a handwritten wordmark, a yellow asterisk, and a portfolio filtered by category. Every path ends in a booking or an order.'
+                    'Every page keeps the same black frame, handwritten wordmark and yellow asterisk. The portfolio is filtered by category, and each path through the site leads to a booking or an order.'
                 ],
                 items: [
                     { title: 'Businesses', text: 'Production tiers: Essential, Production, Retainer.' },
@@ -149,7 +148,7 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
             {
                 id: 'build',
                 heading: 'How it\'s built',
-                lead: 'A statically generated storefront with exactly one piece of client state.',
+                lead: 'A static storefront built with Next.js.',
                 body: [
                     'Every page is rendered at build time, so no server work runs on each request. The cart is the only client state. It lives in one store outside the component tree, so it survives navigation without extra wrappers.',
                     'Transitions live in the shared layout, so the frame stays on screen across routes instead of reloading with each page.'
@@ -162,7 +161,7 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
             {
                 id: 'next',
                 heading: 'What\'s next',
-                lead: 'The storefront is built. The next releases open the shop and let people book without sending a message.',
+                lead: 'The shop opens next, along with booking directly from the page.',
                 body: [],
                 items: [
                     { title: 'Prints and merch shop', text: 'The third revenue line, from the same storefront.' },
@@ -176,8 +175,9 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
     {
         id: 'climate-support',
         title: 'Climate Support',
-        tagline: 'Measured proof of quality.',
+        tagline: 'Lab-tested produce, with the result on the package.',
         logo: 'images/climate-support.png',
+        art: 'climate',
         links: [
             { label: 'climate-support.org', url: 'https://climate-support.org', text: 'Company site' },
             { label: 'app.climate-support.org', url: 'https://app.climate-support.org', text: 'Open the partner platform' }
@@ -190,23 +190,23 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
             {
                 id: 'idea',
                 heading: 'The idea',
-                lead: 'Food quality is claimed on the label and rarely proven. Climate Support makes it measurable, and turns the proof into a price.',
+                lead: 'Climate Support measures how nutritious a harvest is, so farmers can charge more for better produce and shoppers can check what they are buying.',
                 body: [
                     'A harvest is sampled, a lab measures its nutrient density, and the result is sealed to a QR code on the package.',
-                    'Two connected products, both live: the landing site tells the story and routes each visitor to their path; the partner platform is where farms, labs, packagers, and retailers run the chain.'
+                    'There are two products, both live. The landing site explains the system to each kind of visitor, and the partner platform is where farms, labs, packagers and retailers do their part of the work.'
                 ],
                 items: [
                     { title: 'Farmers', text: 'Earn a premium without organic certification.' },
                     { title: 'Shops', text: 'Source produce they can vouch for.' },
-                    { title: 'Shoppers', text: 'Get proof instead of promises.' }
+                    { title: 'Shoppers', text: 'Scan the package and see the lab result.' }
                 ]
             },
             {
                 id: 'build',
                 heading: 'How it\'s built',
-                lead: 'A chain of custody across four kinds of organization, modeled as one record and four permissions.',
+                lead: 'Farms, labs, packagers and retailers work on the same batch record, each with their own permissions.',
                 body: [
-                    'A batch moves through four states: harvested, graded, sealed, on shelf. Each transition belongs to exactly one role, and each role can read only the records at its own step. Isolation is enforced below the application, so the same rules hold for every client.',
+                    'A batch moves through four states: harvested, graded, sealed, on shelf. Each transition belongs to exactly one role, and each role can read only the records at its own step.',
                     'Scanning the QR code on a package fetches the stored record at that moment, so a label can\'t claim a result the record doesn\'t hold. The public site and the partner platform deploy separately against the same backend.'
                 ],
                 facts: [
@@ -218,13 +218,13 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
             {
                 id: 'next',
                 heading: 'What\'s next',
-                lead: 'The chain is running. The next releases make it faster, wider, and visible.',
+                lead: 'Grading still has a manual step. Automating it is on the list, along with a marketplace for shops.',
                 body: [],
                 items: [
                     { title: 'Automated grading', text: 'Results scored without a manual step.' },
                     { title: 'Retail marketplace', text: 'Verified batches listed for shops.' },
-                    { title: 'Impact numbers', text: 'What the chain has verified, made public.' },
-                    { title: 'Export batches', text: 'Verified batches prepared for export.' }
+                    { title: 'Impact numbers', text: 'Public totals of what has been verified.' },
+                    { title: 'Export batches', text: 'Verified batches for buyers abroad.' }
                 ]
             }
         ]
