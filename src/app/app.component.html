@@ -8,6 +8,7 @@
 
       <div class="nav-item" [class.dismissed]="menuDismissed" (mouseleave)="menuDismissed = false" (click)="menuDismissed = true">
         <a class="nav-link" routerLink="/projects" routerLinkActive="active" aria-haspopup="true">Projects</a>
+        @if (firstLanding) { <app-work-note [class.away]="scrolled" /> }
         <div class="menu" role="group" aria-label="Projects">
           @for (p of projectMenu; track p.title; let i = $index) {
             <a class="menu-project" [style.--i]="i" routerLink="/projects" [queryParams]="p.params">
@@ -20,7 +21,7 @@
           }
           <span class="menu-rule" aria-hidden="true"></span>
           <a class="menu-more" routerLink="/projects" [queryParams]="{tab: 'academic'}">
-            <span>Academic work</span>
+            <span>Coursework</span>
             <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </a>
         </div>

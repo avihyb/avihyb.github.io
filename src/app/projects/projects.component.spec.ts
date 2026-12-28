@@ -1,23 +1,63 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, RouterModule, provideRouter } from '@angular/router';
+import { BehaviorSubject } from 'rxjs';
 
+import { ProductArtComponent } from './product-art/product-art.component';
 import { ProjectsComponent } from './projects.component';
 
 describe('ProjectsComponent', () => {
-  let component: ProjectsComponent;
   let fixture: ComponentFixture<ProjectsComponent>;
+  let page: HTMLElement;
+  let params: BehaviorSubject<Record<string, string>>;
 
   beforeEach(async () => {
+    params = new BehaviorSubject<Record<string, string>>({});
     await TestBed.configureTestingModule({
-      imports: [ProjectsComponent]
+      declarations: [ProjectsComponent],
+      imports: [RouterModule, ProductArtComponent],
+      providers: [provideRouter([]), { provide: ActivatedRoute, useValue: { queryParams: params } }]
     })
     .compileComponents();
 
     fixture = TestBed.createComponent(ProjectsComponent);
-    component = fixture.componentInstance;
+    page = fixture.nativeElement;
     fixture.detectChanges();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  const go = (to: Record<string, string>) => { params.next(to); fixture.detectChanges(); };
+
+  it('lists every product with its stack', () => {
+    expect(page.querySelectorAll('.work').length).toBe(3);
+    page.querySelectorAll('.work-stack').forEach(stack => expect(stack.textContent?.trim()).toBeTruthy());
+  });
+
+  it('lists the coursework on its own tab', () => {
+    go({ tab: 'academic' });
+    expect(page.querySelectorAll('.study').length).toBe(8);
+    expect(page.querySelector('.work')).toBeNull();
+  });
+
+  it('links every product from an open one', () => {
+    go({ tab: 'personal', project: 'filmingitall' });
+    expect(page.querySelectorAll('.switcher .tabs a').length).toBe(3);
+    expect(page.querySelector('.switcher [aria-current]')?.textContent).toContain('Filming It All');
+  });
+
+  it('shows one chapter at a time, and starts over on the next product', () => {
+    go({ tab: 'personal', project: 'bambi-marketplace' });
+    page.querySelectorAll<HTMLElement>('[role="tab"]')[1].click();
+    fixture.detectChanges();
+    expect(page.querySelectorAll('.chapter.open').length).toBe(1);
+    expect(page.querySelector('.chapter.open')?.id).toBe('chapter-build');
+
+    go({ tab: 'personal', project: 'climate-support' });
+    expect(page.querySelector('.chapter.open')?.id).toBe('chapter-idea');
+  });
+
+  it('walks the chapters with the arrow keys', () => {
+    go({ tab: 'personal', project: 'bambi-marketplace' });
+    page.querySelector('[role="tablist"]')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp' }));
+    fixture.detectChanges();
+    expect(page.querySelector('.chapter.open')?.id).toBe('chapter-next');
   });
 });

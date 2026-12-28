@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { ProductArt } from '../project.model';
 
-interface Slot { x: number; y: number; booked: boolean; }
+interface Slot { x: number; y: number; free: boolean; }
 interface Cell { x: number; y: number; delay: string; }
 
 /** A drawn, looping illustration of what a product does. Each one is set in that product's own
@@ -17,21 +17,19 @@ export class ProductArtComponent {
   /** Leave empty when the art sits beside text that already says it. */
   @Input() label = '';
 
-  /** Bambi: a week of slots. '#' is taken; a digit is one that gets booked, in that order. */
+  /** Bambi: a week of slots; 'o' is free. The one that gets booked is drawn over its free slot. */
   readonly slots: Slot[] = [];
-  readonly bookings: (Slot & { n: string })[] = [];
-  /** The barber pole's stripes; one extra above and below so the loop has no seam. */
-  readonly stripes = [-1, 0, 1, 2, 3, 4, 5, 6].map(i => i * 60);
+  /** Bambi: the pros nearby who are not the one chosen. */
+  readonly others = ['translate(140 150) scale(.7)', 'translate(262 330) scale(.7)', 'translate(560 300) scale(.7)', 'translate(96 330) scale(.7)', 'translate(300 100) scale(.7)'];
+  /** The barber pole's stripes; extra ones outside its window so the loop has no seam. */
+  readonly stripes = [-4, -3, -2, -1, 0, 1].map(i => i * 14 - 14);
 
   /** Climate Support: the code on the label. A pattern, not a scannable code. */
   readonly cells: Cell[] = [];
 
   constructor() {
-    ['#..#', '.1#.', '#..2', '.#..', '#3.#'].forEach((row, r) => [...row].forEach((mark, c) => {
-      const slot = { x: 222 + c * 92, y: 53 + r * 60, booked: mark === '#' };
-      /\d/.test(mark) ? this.bookings.push({ ...slot, n: mark }) : this.slots.push(slot);
-    }));
-    this.bookings.sort((a, b) => a.n.localeCompare(b.n));
+    ['o..o', '.o..', '..oo', 'o...', '.o.o'].forEach((row, r) => [...row].forEach((mark, c) =>
+      this.slots.push({ x: 222 + c * 92, y: 53 + r * 60, free: mark === 'o' })));
 
     [
       '....#.#....', '....##.....', '.....#.....', '....#.#....',

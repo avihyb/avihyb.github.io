@@ -1,14 +1,15 @@
-/* Two acts: the statement, then the rail. */
+/* One screen: the statement beside the portrait and its honeycomb. */
 .home {
-  /* One set of measures drives the hero and the strip below it, so the strip can be sized
-     as a fixed proportion of the hero: portrait + gap + the name's width (about 4.9em). */
-  --portrait: 160px;
+  /* One cell of the honeycomb sets the scale. The portrait is three cells wide, less the seam
+     that separates every hexagon from its neighbours. */
+  --cell: clamp(58px, min(5.4vw, 9vh), 78px);
+  --seam: 6px;
+  --portrait: calc(var(--cell) * 3 - var(--seam));
   --hero-gap: 44px;
   --display: clamp(45px, 6.9vw, 99px);
-  --hero-w: calc(var(--portrait) + var(--hero-gap) + 4.9 * var(--display));
   width: 100%;
   overflow-x: clip;
-  /* the hero and the strip sit as one block, centered in the space under the header */
+  /* centered in the space under the header */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -16,17 +17,14 @@
   padding-bottom: 40px;
 }
 
-/* ───────────────── Act one: the statement ───────────────── */
+/* ───────────────── The statement ───────────────── */
 .stage {
-  position: relative;
   display: grid;
   justify-content: center;
   align-content: center;
   width: min(1180px, 100% - 10vw);
-  /* room for the halo to come round above and below the statement without reaching the band */
-  min-height: clamp(440px, 72vh, 820px);
   margin: 0 auto;
-  padding: 0 0 72px;
+  padding: 16px 0;
   /* the depth the two faces swing through on landing */
   perspective: 1500px;
 }
@@ -34,10 +32,6 @@
 /* The box. Its two faces are hinged along the seam between the portrait and the statement:
    they start edge-on, folded toward the viewer, and swing open into one flat plane. */
 .fold {
-  position: relative;
-  /* preserve-3d makes this a stacking context, so the faces inside it cannot lift themselves
-     above the halo on their own: the whole box has to sit in front of the web. */
-  z-index: 2;
   display: flex;
   align-items: center;
   gap: var(--hero-gap);
@@ -45,8 +39,6 @@
 }
 
 .statement {
-  position: relative;
-  z-index: 2;
   transform-origin: left center;
   animation: unfoldRight 1.05s var(--ease-unfold) 0.4s both;
 }
@@ -124,24 +116,57 @@
 }
 
 
-/* Portrait: a solid gold hexagon with the subject standing in front of it.
-   The head rises past the top vertex and the lower edges clip the shoulders, so the mark and
-   the person read as one object. The two layers sit at different depths for the pointer tilt.
-   Geometry: hex height = 1.1547w; the figure is 1.55w wide, bottom-anchored to the hex's bottom
-   vertex, which puts the top of the head 0.10w above the hex. */
-.portrait {
+/* Sized from the name, so the line is exactly as wide as "Avihay" at every screen size.
+   The left margin makes up for the space built into the letters, which grows with the type: it
+   puts the stem of the F under the stem of the B. */
+.role {
+  margin: 0.65em 0 0 0.086em;
+  font-size: calc(var(--display) * 0.34);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-dim);
+}
+
+/* ───────────────── The honeycomb ─────────────────
+   The portrait hexagon in the middle, tools tiled around it in the same shape. */
+.comb {
   position: relative;
+  /* comes after the name in the markup, sits before it on screen; its notes open over the name */
   order: -1;
+  z-index: 3;
   flex: none;
+  width: calc(var(--cell) * 6);
+  height: calc(var(--cell) * 6.35);
+}
+
+/* A solid gold hexagon with the subject standing in front of it. The head rises past the top
+   vertex, into the gap the honeycomb leaves there, and the lower edges clip the shoulders.
+   The figure is 1.55 hexagons wide, bottom-anchored to the hexagon's bottom vertex. */
+.portrait {
+  position: absolute;
+  left: calc(50% - var(--portrait) / 2);
+  top: calc(50% - var(--portrait) * 0.57735);
   width: var(--portrait);
-  aspect-ratio: 1 / 1.26;
-  /* the marks come after the portrait in the tab order, so the figure is held in front by hand */
+  aspect-ratio: 1 / 1.1547;
+  /* the head stands in front of the cells beside it */
   z-index: 2;
   transform-origin: right center;
   animation: unfoldLeft 1.05s var(--ease-unfold) 0.25s both;
 }
 
 .mark,
+.figure {
+  position: absolute;
+  inset: 0;
+}
+
+.mark {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  /* brand gold where the light lands, settling into the photo's own mustard at the foot */
+  background: linear-gradient(160deg, #ffd700 0%, #f5c012 48%, #d99a10 100%);
+}
+
 .figure {
   position: absolute;
   left: 0;
@@ -179,213 +204,114 @@
 }
 
 
-/* ───────────────── The halo ─────────────────
-   One flat ring of tool marks around the whole hero, wired to its neighbours. The component places the marks and redraws the edges every frame; this file
-   owns the box they live in and how a mark looks. It sits behind the statement and the portrait. */
-.halo {
-  position: absolute;
-  left: 50%;
-  /* the stage carries 72px of bottom padding: lift the ring to the optical centre of the hero */
-  top: calc(50% - 36px);
-  /* A square box, so one radius draws both axes and the ring is a circle. The side follows the
-     hero's HEIGHT, not its width: a wide screen has far more room across than down, and sizing
-     on the width is what flattened the ring into an ellipse. The 112% buys the circle enough
-     radius to pass outside the name; min-width holds that clearance on screens too short to
-     give it, and max-width keeps a mark from being sliced by the viewport edge. */
-  height: 112%;
-  max-height: calc(100vh - 180px); /* on a short window the circle shrinks rather than running under the header */
-  aspect-ratio: 1;
-  width: auto;
-  min-width: calc(var(--hero-w) * 1.24);
-  max-width: calc(100vw - 96px);
-  translate: -50% -50%;
-  pointer-events: none;
-  z-index: 0;
-  transition: transform 0.9s var(--ease-out);
-}
-
-.halo-web {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-
-  line {
-    stroke: rgba(148, 163, 184, 0.16);
-    stroke-width: 1;
-  }
-}
-
-.halo-nodes {
+.cells {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.node {
+.cell {
+  --face: #16203a;
+  --ink: #b6c1d2;
   position: absolute;
-  left: 0;
-  top: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  /* the component writes transform: the mark's point on the ring; this centres it on that point */
+  left: calc(50% + var(--x) * var(--cell));
+  top: calc(50% + var(--y) * var(--cell));
+  width: calc(var(--cell) - var(--seam));
+  aspect-ratio: 1 / 1.1547;
   translate: -50% -50%;
-  pointer-events: auto;
+  display: grid;
+  place-items: center;
   cursor: default;
+  /* once the portrait has opened, the cells close in around it, the inner ring first */
+  animation: cellIn 0.6s var(--ease-out) both;
+  animation-delay: calc(1s + var(--i) * 0.035s);
 
-  /* the soft cell the mark lights up inside on hover */
   &::before {
     content: '';
     position: absolute;
-    inset: -5px;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--accent-soft), transparent 70%);
-    opacity: 0;
-    transition: opacity 0.3s var(--ease-out);
+    inset: 0;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: var(--face);
+    transition: background 0.25s var(--ease-out);
   }
+
+  &.core { --face: #22304f; --ink: var(--text); }
 }
 
-.node-logo {
-  width: 22px;
-  height: 22px;
-  background: var(--text-dim);
-  opacity: 0.5;
+@keyframes cellIn {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: none; }
+}
+
+.cell-logo {
+  position: relative;
+  width: 38%;
+  aspect-ratio: 1;
+  background: var(--ink);
   -webkit-mask: var(--logo) center / contain no-repeat;
   mask: var(--logo) center / contain no-repeat;
-  transition: background 0.3s var(--ease-out), opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+  transition: background 0.25s var(--ease-out);
 }
 
-.node-name {
+/* What the tool is and where it was used. It leans toward the middle of the comb, so the notes
+   on the outer cells stay on a phone screen. */
+.cell-note {
   position: absolute;
-  top: calc(100% + 2px);
+  top: calc(100% + 4px);
   left: 50%;
-  translate: -50% 0;
-  padding: 5px 10px;
+  width: max-content;
+  max-width: 210px;
+  text-wrap: balance;
+  translate: calc(-50% - var(--x) * 11%) 0;
+  padding: 6px 10px;
   border-radius: 8px;
   background: #1a2238;
-  color: var(--text);
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(3, 6, 18, 0.5);
+  text-align: center;
+  line-height: 1.4;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+  transition: opacity 0.2s var(--ease-out);
 }
 
-.node:hover, .node:focus-visible {
-  z-index: 5;
+.cell-name,
+.cell-used { display: block; }
 
-  &::before { opacity: 1; }
-  .node-logo { background: var(--accent); opacity: 1; transform: scale(1.18); }
-  .node-name { opacity: 1; transform: translateY(0); }
-}
+.cell-name { font-size: 12px; font-weight: 600; color: var(--text); }
+.cell-used { font-size: 11px; color: var(--text-dim); }
 
-/* ───────────────── Act two: the product band ─────────────────
-   The three products in one row under the hero, in their own colours: they are the way in. */
-.strip {
-  width: min(1180px, 100% - 10vw);
-  margin: 0 auto;
-}
+/* :focus as well as :focus-visible, so a tap opens the note on a phone */
+.cell:hover,
+.cell:focus {
+  --face: var(--accent);
+  --ink: var(--bg);
+  z-index: 4;
+  outline: none; /* the whole hexagon turns gold instead */
 
-.band {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 16px 64px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.partner {
-  /* each one settles into place after the hero has opened: a soft rise out of a slight blur,
-     no scale and no overshoot, a short beat apart */
-  animation: settleIn 0.9s var(--ease-out) both;
-  animation-delay: calc(1.6s + var(--i, 0) * 0.1s);
-}
-
-@keyframes settleIn {
-  from { opacity: 0; transform: translateY(8px); filter: blur(6px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
-}
-
-.partner a {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-
-  img {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    object-fit: cover;
-    transition: transform 0.35s var(--ease-out);
-  }
-
-  .partner-name {
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--text);
-    white-space: nowrap;
-    transition: color 0.3s var(--ease-out);
-  }
-
-  &:hover, &:focus-visible {
-    img { transform: translateY(-3px); }
-    .partner-name { color: var(--accent); }
-  }
+  .cell-note { opacity: 1; }
 }
 
 /* ───────────────── Responsive ─────────────────
-   The hero keeps its desktop arrangement (portrait beside the statement, centered) at every
-   width; only the sizes step down. */
+   The portrait and its honeycomb stay beside the name while both fit, then stack above it. */
 @media (max-width: 992px) {
   .home {
-    --portrait: 120px;
     --hero-gap: 32px;
     --display: clamp(32px, 7.2vw, 70px);
   }
-
-  .stage { padding: 0 0 56px; }
-
-  .halo { min-width: calc(var(--hero-w) * 1.22); max-width: calc(100vw - 40px); }
-  .node-logo { width: 19px; height: 19px; opacity: 0.42; }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 760px) {
   .home {
     min-height: calc(100vh - 80px);
     padding-bottom: 32px;
-    --portrait: 84px;
-    --hero-gap: 18px;
-    --display: clamp(27px, 8.4vw, 45px);
+    --cell: min(57px, 15.4vw);
+    --hero-gap: 20px;
+    --display: clamp(40px, 14vw, 58px);
   }
 
-  .stage { width: calc(100% - 32px); min-height: clamp(400px, 56vh, 560px); }
-
-  /* a narrower, quieter halo: at this size it is texture behind the name, not a row of marks,
-     and the screen is too narrow for a circle, so the box goes back to filling the hero */
-  .halo {
-    width: calc(100vw - 20px);
-    height: 100%;
-    aspect-ratio: auto;
-    min-width: 0;
-    max-width: none;
-  }
-  .node { width: 26px; height: 26px; }
-  .node-logo { width: 16px; height: 16px; opacity: 0.34; }
-  .node-name { display: none; }
-
-  .strip { width: calc(100% - 32px); }
-  .band { gap: 14px 28px; }
-  .partner a { gap: 9px; }
-  .partner a .partner-name { font-size: 14px; }
-  .partner a img { width: 26px; height: 26px; }
+  .stage { width: calc(100% - 32px); padding: 0; }
+  .fold { flex-direction: column; }
+  .statement { text-align: center; }
+  .role { margin-left: 0; }
+  .cell-note { max-width: 150px; }
 }

@@ -8,6 +8,7 @@ const EMAIL = 'avihay.bdev@gmail.com';
   styleUrls: ['./contact.component.scss']
 })
 export class ContactComponent {
+  readonly email = EMAIL;
   copied = false;
   private copiedTimer?: ReturnType<typeof setTimeout>;
 

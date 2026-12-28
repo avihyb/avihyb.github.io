@@ -98,10 +98,9 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
                     'A booking can only move between defined states, and repeating an event has no extra effect, so retried or duplicated requests are safe. Roles are permissions on one account, so there is a single app to release for iOS, Android and web.'
                 ],
                 facts: [
-                    { label: 'Stack', text: 'Flutter' },
+                    { label: 'Stack', text: 'Flutter, Supabase, PostgreSQL' },
                     { label: 'Platforms', text: 'iOS, Android, web' },
                     { label: 'Status', text: 'Live for barbers in Israel, beauty opening next' },
-                    { label: 'Revenue', text: 'In-app payments and paid plans for pros, planned' },
                     { label: 'Stage', text: 'Pre-seed, built by one founder' }
                 ]
             },
@@ -210,7 +209,7 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
                     'Scanning the QR code on a package fetches the stored record at that moment, so a label can\'t claim a result the record doesn\'t hold. The public site and the partner platform deploy separately against the same backend.'
                 ],
                 facts: [
-                    { label: 'Stack', text: 'Next.js, TypeScript' },
+                    { label: 'Stack', text: 'Next.js, TypeScript, Supabase, PostgreSQL' },
                     { label: 'Roles', text: 'Farmer, lab, packager, retailer' },
                     { label: 'Status', text: 'Both applications live' }
                 ]

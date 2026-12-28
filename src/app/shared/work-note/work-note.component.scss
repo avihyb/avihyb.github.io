@@ -1,0 +1,40 @@
+/* Hangs from the Projects link with the arrow's tip on the middle of the word. --u is one unit of
+   the drawing, so the tip stays put at every size. */
+:host {
+  --u: clamp(0.78px, 0.24vw, 0.95px);
+  position: absolute;
+  top: calc(100% - 4px);
+  left: calc(50% - 151 * var(--u));
+  width: calc(165 * var(--u));
+  pointer-events: none;
+}
+
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+path {
+  fill: none;
+  stroke: #ff4d4a;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* word by word while the name is opening, then the arrow */
+.word { animation: land 0.18s var(--ease-out) calc(0.5s + var(--i) * 0.13s) backwards; }
+
+.arrow {
+  stroke-dasharray: 1 2;
+  animation: draw 0.22s linear calc(1.2s + var(--i) * 0.2s) backwards;
+}
+
+@keyframes land { from { opacity: 0; transform: translateY(3px); } }
+
+@keyframes draw {
+  from { stroke-dashoffset: 1.02; opacity: 0; }
+  1% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@media (min-width: 761px) {
+  :host { --u: 1.15px; }
+}

@@ -1,26 +1,31 @@
-<div class="contact-page">
-  <div class="contact-content">
-    <h1 class="page-title"><span>Contact</span></h1>
+<section class="contact">
+  <div class="talk">
+    <h1 class="headline">Let’s talk<span class="dot">.</span></h1>
+    <p class="lead">Write to me about a role, a project or an idea. I’m based in Israel, and Hebrew or English both work.</p>
 
-    <!-- The ways to reach me, set as open typography rather than a card. -->
-    <div class="reach">
-      <div class="email-row">
-        <a href="mailto:avihay.bdev@gmail.com" class="email-link">avihay.bdev&#64;gmail.com</a>
-        <button type="button" class="copy-btn" (click)="copyEmail()" [class.done]="copied"
-          [attr.aria-label]="copied ? 'Email address copied' : 'Copy email address'">
-          <i class="fas" [class.fa-copy]="!copied" [class.fa-check]="copied" aria-hidden="true"></i>
-          <span class="copy-tip" aria-hidden="true">Copied</span>
-        </button>
-      </div>
-
-      <nav class="social-links" aria-label="Profiles">
-        <a href="https://www.linkedin.com/in/avihyb" target="_blank" rel="noopener" class="social-link">
-          <i class="fab fa-linkedin-in" aria-hidden="true"></i>LinkedIn
-        </a>
-        <a href="https://github.com/avihyb" target="_blank" rel="noopener" class="social-link">
-          <i class="fab fa-github" aria-hidden="true"></i>GitHub
-        </a>
-      </nav>
-    </div>
+    <!-- The address in plain sight. Pressing it copies it; the gold hexagon opens the mail client. -->
+    <button type="button" class="address" (click)="copyEmail()" [class.done]="copied">
+      <span class="address-text">{{ email }}</span>
+      <span class="address-action">
+        <i class="fas" [class.fa-copy]="!copied" [class.fa-check]="copied" aria-hidden="true"></i>
+        <span aria-live="polite">{{ copied ? 'Copied' : 'Copy' }}</span>
+      </span>
+    </button>
   </div>
-</div>
+
+  <!-- Three cells of the home page honeycomb, grown large enough to press. -->
+  <nav class="ways" aria-label="Ways to reach me">
+    <a class="way primary" [href]="'mailto:' + email">
+      <i class="fas fa-envelope" aria-hidden="true"></i>
+      <span>Email me</span>
+    </a>
+    <a class="way" href="https://www.linkedin.com/in/avihyb" target="_blank" rel="noopener">
+      <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+      <span>LinkedIn</span>
+    </a>
+    <a class="way" href="https://github.com/avihyb" target="_blank" rel="noopener">
+      <i class="fab fa-github" aria-hidden="true"></i>
+      <span>GitHub</span>
+    </a>
+  </nav>
+</section>

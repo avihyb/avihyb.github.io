@@ -1,5 +1,5 @@
 import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
-import { ActivationEnd, Router } from '@angular/router';
+import { ActivationEnd, NavigationEnd, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { ReloadRouteReuseStrategy } from './shared/reload-route-reuse.strategy';
 import { PERSONAL_PROJECTS } from './projects/project-data';
@@ -27,6 +27,11 @@ export class AppComponent implements OnInit, OnDestroy {
     params: { tab: 'personal', project: p.id }
   }));
 
+  /** True while the visitor is still on the home page they arrived at: the pencil note shows then,
+      and never again on this visit. */
+  firstLanding = false;
+  private arrived = false;
+
   private routerSub?: Subscription;
 
   constructor(private router: Router, private reuse: ReloadRouteReuseStrategy) {}
@@ -37,6 +42,10 @@ export class AppComponent implements OnInit, OnDestroy {
     this.routerSub = this.router.events.subscribe(event => {
       if (event instanceof ActivationEnd) {
         window.scrollTo(0, 0);
+      }
+      if (event instanceof NavigationEnd) {
+        this.firstLanding = !this.arrived && event.urlAfterRedirects.split(/[?#]/)[0] === '/home';
+        this.arrived = true;
       }
     });
   }

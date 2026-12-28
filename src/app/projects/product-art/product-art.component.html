@@ -2,32 +2,68 @@
   [attr.role]="label ? 'img' : null" [attr.aria-label]="label || null" [attr.aria-hidden]="label ? null : true">
   @switch (art) {
 
-    <!-- Bambi: the pole turns, and the free slots in the week fill up one by one. -->
+    <!-- Bambi: look anywhere in the world, find the pro, book the time that suits. The chosen pin is
+         one piece throughout: found on the map, then standing beside its week. -->
     @case ('bambi') {
-      <defs><clipPath id="pole"><rect x="76" y="76" width="80" height="248" /></clipPath></defs>
+      <defs>
+        <clipPath id="globe"><circle cx="320" cy="200" r="150" /></clipPath>
+        <clipPath id="pole"><rect x="-9" y="-65" width="18" height="30" /></clipPath>
+        <path id="pin" d="M0 0C-7 -17 -34 -26 -34 -50a34 34 0 0 1 68 0C34 -26 7 -17 0 0z" />
+      </defs>
       <rect width="640" height="400" fill="#ffd60a" />
-      <rect x="76" y="76" width="80" height="248" fill="#fff" />
-      <g clip-path="url(#pole)"><g class="stripes">
-        @for (y of stripes; track y) {
-          <path [attr.d]="'M76 ' + (y + 106) + 'l80 -52v30l-80 52z'" fill="#0b0b0b" />
-        }
-      </g></g>
-      <path d="M64 76a52 34 0 0 1 104 0zM64 324a52 34 0 0 0 104 0z" fill="#0b0b0b" />
-      <circle cx="116" cy="36" r="11" fill="#0b0b0b" />
 
-      @for (s of slots; track $index) {
-        <rect [attr.x]="s.x" [attr.y]="s.y" width="80" height="48" rx="10" [attr.fill]="s.booked ? '#0b0b0b' : 'rgba(11,11,11,.13)'" />
-      }
-      @for (b of bookings; track b.n) {
-        <g [attr.transform]="'translate(' + b.x + ' ' + b.y + ')'">
-          <rect width="80" height="48" rx="10" fill="rgba(11,11,11,.13)" />
-          <g [attr.class]="'book b' + b.n">
-            <rect width="80" height="48" rx="10" fill="#0b0b0b" />
-            <path class="tick" pathLength="1" d="M29 25l8 8 15-17" fill="none" stroke="#ffd60a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-          </g>
+      <!-- 1. the search -->
+      <g class="globe">
+        <circle cx="320" cy="200" r="150" fill="#0b0b0b" />
+        <g clip-path="url(#globe)"><g class="land" fill="#ffd60a" stroke="#ffd60a" stroke-width="5" stroke-linejoin="round">
+          <path id="land" d="M23 90L40 82L87 83L142 80L163 87L170 97L193 100L207 113L190 125L175 137L165 148L165 158L150 150L138 157L140 170L153 165L160 183L147 177L125 167L110 150L93 133L92 118L67 102L33 105zM208 63L258 63L263 80L228 100L210 83zM170 185L197 182L217 197L242 210L233 235L217 248L203 263L190 277L185 290L177 283L182 250L182 228L165 208zM283 138L285 128L298 127L293 120L313 110L315 103L308 100L323 88L345 82L370 88L413 83L467 72L533 78L597 85L597 93L570 103L560 115L537 103L527 110L533 122L513 135L503 137L502 150L482 167L478 183L468 195L463 175L450 163L433 177L428 187L420 167L402 158L393 155L383 150L397 167L373 180L358 153L358 140L345 138L338 138L330 132L327 137L315 127L298 138zM290 142L317 138L333 148L353 148L362 167L372 182L385 182L367 207L367 227L355 245L345 257L330 257L320 228L315 197L288 192L272 177L273 160zM490 237L518 220L528 222L537 218L555 243L550 262L533 263L518 253L492 257zM460 192L475 210L492 213L497 197L482 197zM518 202L550 217L533 213zM292 117L302 113L295 103L290 107zM518 147L535 140L537 127L530 138zM373 240L382 222L380 242z" /><use href="#land" x="600" />
+        </g></g>
+        <circle cx="320" cy="200" r="150" fill="none" stroke="#0b0b0b" stroke-width="9" />
+        <g class="aim" fill="none" stroke="#0b0b0b" stroke-width="17" stroke-linecap="round">
+          <path id="aim" d="M0 -34a34 34 0 1 0 .1 0zM0 -34V-52M0 34V52M-34 0H-52M34 0H52" />
+          <use href="#aim" stroke="#fff" stroke-width="8" />
         </g>
-      }
-      <g class="finger"><circle r="17" fill="#fff" stroke="#0b0b0b" stroke-width="5" /></g>
+        <circle class="fix" cx="320" cy="148" r="12" fill="#fff" stroke="#0b0b0b" stroke-width="5" />
+      </g>
+
+      <!-- 2. the find -->
+      <g class="map">
+        <g transform="rotate(-10 320 200)">
+          <rect x="-100" y="-100" width="840" height="600" fill="rgba(11,11,11,.13)" />
+          <path d="M-100 84H740M-100 200H740M-100 316H740M60 -100V500M190 -100V500M320 -100V500M470 -100V500M600 -100V500M-60 470L420 -100" fill="none" stroke="#ffd60a" stroke-width="18" />
+          <path class="route" pathLength="1" d="M320 200H470V150" fill="none" stroke="#0b0b0b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <circle class="radar" cx="320" cy="200" r="260" fill="none" stroke="#fff" stroke-width="10" />
+        <g fill="#0b0b0b">
+          @for (at of others; track at) {
+            <g [attr.transform]="at"><g class="other"><use href="#pin" /><circle cy="-50" r="12" fill="#ffd60a" /></g></g>
+          }
+        </g>
+        <circle cx="320" cy="200" r="17" fill="#fff" stroke="#0b0b0b" stroke-width="6" />
+      </g>
+
+      <!-- 3. the booking: white is free, faint is taken, black is yours -->
+      <g class="week">
+        @for (s of slots; track $index) {
+          <rect [attr.x]="s.x" [attr.y]="s.y" width="80" height="48" rx="10" [attr.fill]="s.free ? '#fff' : 'rgba(11,11,11,.13)'" />
+        }
+        <g class="book">
+          <rect x="406" y="173" width="80" height="48" rx="10" fill="#0b0b0b" />
+          <path class="tick" pathLength="1" d="M435 198l8 8 15-17" fill="none" stroke="#ffd60a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <g class="finger"><circle r="17" fill="#fff" stroke="#0b0b0b" stroke-width="5" /></g>
+      </g>
+
+      <g class="pick">
+        <use href="#pin" fill="#0b0b0b" />
+        <rect x="-9" y="-65" width="18" height="30" fill="#fff" />
+        <g clip-path="url(#pole)"><g class="stripes">
+          @for (y of stripes; track y) {
+            <path [attr.d]="'M-9 ' + y + 'l18 -11v7l-18 11z'" fill="#0b0b0b" />
+          }
+        </g></g>
+        <path d="M-12 -65a12 9 0 0 1 24 0zM-12 -35a12 9 0 0 0 24 0z" fill="#ffd60a" />
+      </g>
     }
 
     <!-- Filming It All: one shot across three frames, from first light to dark, with the brand's

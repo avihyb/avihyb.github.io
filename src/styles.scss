@@ -117,36 +117,12 @@ input, textarea, select {
   font-size: 16px;
 }
 
-/* ─── Page titles ─── */
-/* One plain title style. The word rises out of its own baseline as the page arrives. */
-.page-title {
-  margin: 0;
-  overflow: hidden;
-  padding-bottom: 0.12em; /* room for descenders under the clip */
-  font-size: clamp(34px, 5vw, 52px);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  color: var(--text);
-
-  span {
-    display: block;
-    animation: titleRise 0.8s var(--ease-out) 0.05s backwards;
-  }
-}
-
-@keyframes titleRise { from { transform: translateY(110%); } }
-
 /* ─── Between pages ───
    The router swaps views inside a view transition. The header holds still, the old page lifts away
    and the new one comes up under it. Anything with the same name on both pages (a product's mark,
-   name and illustration, the rule under the tabs) travels from one place to the other instead. */
+   name and illustration) travels from one place to the other instead. */
 ::view-transition-old(root) { animation: pageOut 0.22s cubic-bezier(0.4, 0, 1, 1) both; }
 ::view-transition-new(root) { animation: pageIn 0.5s var(--ease-out) 0.1s both; }
-/* a change inside the page (filtering a list): only the named rows move */
-.in-place::view-transition-old(root),
-.in-place::view-transition-new(root) { animation: none; }
-.in-place::view-transition-old(root) { display: none; }
 ::view-transition-group(*) {
   animation-duration: 0.55s;
   animation-timing-function: var(--ease-out);

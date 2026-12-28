@@ -1,6 +1,6 @@
 <section class="home">
-  <!-- Act one: the statement, inside a slowly turning halo of the tools it was made with -->
-  <div class="stage" (mousemove)="onStageMove($event)" (mouseleave)="onStageLeave()">
+  <!-- The statement, beside the portrait and the honeycomb of tools built around it -->
+  <div class="stage">
 
     <!-- The two faces of the box: the statement and the portrait, hinged at the seam between
          them. On landing they swing open from edge-on into one flat plane. -->
@@ -10,54 +10,34 @@
           <span class="line"><span class="word">Avihay</span></span>
           <span class="line"><span class="word">Ben David<span class="dot">.</span></span></span>
         </h1>
+        <p class="role">Full Stack Developer</p>
       </div>
 
-      <!-- Portrait: the subject stands in front of the gold hexagon and rises past its top,
-           so the mark reads as something he steps out of rather than a window he sits behind. -->
-      <div class="portrait">
-        <div class="mark" aria-hidden="true"><span class="mark-face"></span></div>
-        <div class="figure">
-          <img src="images/portrait.webp" alt="Avihay Ben David" width="800" height="800" fetchpriority="high">
+      <div class="comb">
+        <!-- Portrait: the subject stands in front of the gold hexagon and rises past its top,
+             so the mark reads as something he steps out of rather than a window he sits behind. -->
+        <div class="portrait">
+          <div class="mark" aria-hidden="true"></div>
+          <div class="figure">
+            <img src="images/portrait.webp" alt="Avihay Ben David" width="800" height="800" fetchpriority="high">
+          </div>
         </div>
+
+        <!-- The tools, in hexagons of the same shape as the portrait. Each one says where it was used. -->
+        <ul class="cells" aria-label="Stack and tools">
+          @for (cell of cells; track cell.icon) {
+            <li class="cell" [class.core]="cell.core" tabindex="0"
+              [style.--x]="cell.x" [style.--y]="cell.y" [style.--i]="$index">
+              <span class="cell-logo" [style.--logo]="'url(images/tools/' + cell.icon + '.svg)'" aria-hidden="true"></span>
+              <span class="cell-note">
+                <span class="cell-name">{{ cell.name }}</span>
+                <span class="cell-used">{{ cell.usedIn }}</span>
+              </span>
+            </li>
+          }
+        </ul>
       </div>
     </div>
 
-    <!-- The halo: one flat ring of tool marks circling the whole hero, each wired to its
-         neighbours. The marks travel the ring once every three minutes
-         and drift off it on their own clocks, so the web breathes instead of spinning as a wheel.
-         It sits behind the statement and the portrait, and holds still while a mark is read. -->
-    <div class="halo" #halo [style.transform]="haloTransform"
-      (mouseover)="pauseHalo()" (mouseout)="resumeHalo()"
-      (focusin)="pauseHalo()" (focusout)="resumeHalo()">
-      <svg class="halo-web" #web viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        @for (link of links; track $index) {
-          <line #lineEl vector-effect="non-scaling-stroke" />
-        }
-      </svg>
-      <ul class="halo-nodes" aria-label="Stack and tools">
-        @for (node of nodes; track node.icon) {
-          <li class="node" #nodeEl tabindex="0">
-            <span class="node-logo" [style.--logo]="'url(images/tools/' + node.icon + '.svg)'" role="img"
-              [attr.aria-label]="node.name"></span>
-            <span class="node-name" aria-hidden="true">{{ node.name }}</span>
-          </li>
-        }
-      </ul>
-    </div>
-
-  </div>
-
-  <!-- Act two: the products, in their own colours -->
-  <div id="work" class="strip">
-    <ul class="band" aria-label="Projects">
-      @for (partner of partners; track partner.name) {
-        <li class="partner" [style.--i]="$index">
-          <a routerLink="/projects" [queryParams]="partner.params">
-            <img [src]="partner.logo" alt="" width="30" height="30" [style.view-transition-name]="'logo-' + partner.id">
-            <span class="partner-name" [style.view-transition-name]="'name-' + partner.id">{{ partner.name }}</span>
-          </a>
-        </li>
-      }
-    </ul>
   </div>
 </section>

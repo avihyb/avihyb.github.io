@@ -181,6 +181,13 @@
   }
 }
 
+/* The pencil note gives way to the menu, and to the page once it scrolls. */
+app-work-note { transition: opacity 0.2s var(--ease-out); }
+
+app-work-note.away,
+.nav-item:hover app-work-note,
+.nav-item:has(:focus-visible) app-work-note { opacity: 0; }
+
 /* The Projects menu previews the work rather than listing it: each row carries the product's
    mark, its name, and the one line that says what it is. It hangs from the right edge of the
    item, so it stays inside the viewport however far right the nav sits. */

@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { PROJECTS, PERSONAL_PROJECTS } from './project-data';
@@ -12,29 +12,24 @@ import { Chapter, Project, PersonalProject } from './project.model';
 export class ProjectsComponent implements OnInit, OnDestroy {
   activeTab: 'academic' | 'personal' = 'personal';
 
-  // Academic
   readonly projects: Project[] = PROJECTS;
-  filteredProjects: Project[] = PROJECTS;
-  /** Only tags shared by two or more projects: a filter that returns one row is just a link to it. */
-  readonly filters: string[] = this.sharedTags();
-  selectedTag: string | null = null;
-  /** Names the rows while a filter runs, so each one glides to its new place. */
-  filtering = false;
-
-  // Personal
   readonly personalProjects: PersonalProject[] = PERSONAL_PROJECTS;
   selectedPersonalProject: PersonalProject | null = null;
+  /** Which chapter of the open product is showing. */
+  openChapter = 0;
 
-  private filterRun?: Promise<void>;
   private paramsSub?: Subscription;
 
-  constructor(private route: ActivatedRoute, private cdr: ChangeDetectorRef) {}
+  constructor(private route: ActivatedRoute) {}
 
   ngOnInit(): void {
     // The URL is the source of truth for the tab and the open project, so Back and sharing work.
     this.paramsSub = this.route.queryParams.subscribe(params => {
       this.activeTab = params['tab'] === 'academic' ? 'academic' : 'personal';
-      this.selectedPersonalProject = this.personalProjects.find(p => p.id === params['project']) ?? null;
+      this.selectedPersonalProject = this.activeTab === 'personal'
+        ? this.personalProjects.find(p => p.id === params['project']) ?? null
+        : null;
+      this.openChapter = 0;
     });
   }
 
@@ -50,45 +45,24 @@ export class ProjectsComponent implements OnInit, OnDestroy {
     return project.title;
   }
 
-  /** The spec rows of the open product, shown beside the text. */
+  /** The spec rows of a product, shown as one strip under its header. */
   factsOf(product: PersonalProject): { label: string; text: string }[] {
     return product.chapters.flatMap(chapter => chapter.facts ?? []);
   }
 
-  /** The product after this one, wrapping at the end. */
-  after(product: PersonalProject): PersonalProject {
-    return this.personalProjects[(this.personalProjects.indexOf(product) + 1) % this.personalProjects.length];
+  stackOf(product: PersonalProject): string {
+    return this.factsOf(product).find(fact => fact.label === 'Stack')?.text ?? '';
   }
 
-  /** Picking the active tag again clears it. */
-  onTagSelect(tag: string): void {
-    const apply = () => {
-      this.selectedTag = this.selectedTag === tag ? null : tag;
-      this.filteredProjects = this.projects.filter(p => !this.selectedTag || p.languages.includes(this.selectedTag));
-      this.cdr.detectChanges();
-    };
-    const doc = document as Document & { startViewTransition?: (update: () => void) => { ready: Promise<void>; finished: Promise<void> } };
-    if (!doc.startViewTransition) {
-      apply();
+  /** The arrow keys walk the chapters, as in any set of tabs. */
+  onChapterKey(event: KeyboardEvent): void {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+    if (!step) {
       return;
     }
-    this.filtering = true;
-    document.documentElement.classList.add('in-place');
-    this.cdr.detectChanges();
-    const run = doc.startViewTransition(apply);
-    run.ready.catch(() => {}); // rejects when the next click skips this run
-    // a second click skips the first run; only the last one to finish clears the names
-    this.filterRun = run.finished;
-    run.finished.finally(() => {
-      if (this.filterRun === run.finished) {
-        this.filtering = false;
-        document.documentElement.classList.remove('in-place');
-      }
-    });
-  }
-
-  private sharedTags(): string[] {
-    const tags = PROJECTS.flatMap(p => p.languages);
-    return Array.from(new Set(tags)).filter(tag => tags.filter(t => t === tag).length > 1).sort();
+    event.preventDefault();
+    const tabs = (event.currentTarget as HTMLElement).querySelectorAll<HTMLElement>('[role="tab"]');
+    this.openChapter = (this.openChapter + step + tabs.length) % tabs.length;
+    tabs[this.openChapter].focus();
   }
 }

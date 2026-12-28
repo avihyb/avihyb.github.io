@@ -1,123 +1,151 @@
-/* The address is the page: a plain title, then the email large enough to be the point of it. */
-.contact-page {
-  min-height: calc(100vh - 96px);
+/* Two halves: what to write about, and three large hexagons to press. */
+.contact {
+  --way: clamp(168px, 16vw, 224px);
+  --seam: 8px;
   display: flex;
   align-items: center;
-  padding: 0 24px 40px;
-}
-
-.contact-content {
-  max-width: 1072px;
-  width: 100%;
+  justify-content: space-between;
+  gap: 56px;
+  width: min(1072px, 100% - 10vw);
+  min-height: calc(100vh - 96px);
   margin: 0 auto;
+  padding-bottom: 40px;
 }
 
-/* ─── Ways to reach me ─── */
-.reach {
+/* ─── What to write about ─── */
+.talk { min-width: 0; }
+
+.headline {
+  /* takes back the space built into the L, so its stem starts the column */
+  margin: 0 0 0 -0.057em;
+  font-size: clamp(52px, 7.2vw, 96px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--text);
+  animation: riseIn 0.8s var(--ease-out) backwards;
+
+  .dot { color: var(--accent); }
+}
+
+.lead {
+  max-width: 25em;
+  margin: 24px 0 0;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.55;
+  color: var(--text-dim);
+  text-wrap: pretty;
+  animation: riseIn 0.8s var(--ease-out) 0.08s backwards;
+}
+
+.address {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 100%;
+  min-height: 56px;
+  margin-top: 36px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease-out);
+  animation: riseIn 0.8s var(--ease-out) 0.16s backwards;
+
+  &:hover { border-color: var(--accent); }
+  &:hover .address-action,
+  &.done .address-action { color: var(--accent); }
+}
+
+.address-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  /* wide enough for "Copied", so the button holds its size when the word changes */
+  min-width: 72px;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--text-dim);
+  transition: color 0.25s var(--ease-out);
+}
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(16px); } }
+
+/* ─── The hexagons ─── */
+.ways {
+  position: relative;
+  flex: none;
+  width: calc(var(--way) * 2);
+  /* one hexagon, plus the three quarters of the next row that show below it */
+  height: calc(var(--way) * 2.0207);
+}
+
+.way {
+  position: absolute;
+  left: 0;
+  bottom: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 28px;
-  margin-top: 40px;
-}
-
-.email-row {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-
-.email-link {
-  font-size: clamp(19px, 3.4vw, 36px);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text);
-  padding-bottom: 8px;
-  /* the rule draws itself in under the address, and turns solid gold on hover */
-  background: linear-gradient(var(--rule, rgba(255, 215, 0, 0.45)) 0 0) 0 100% / 100% 2px no-repeat;
-  animation: drawRule 0.9s var(--ease-out) 0.35s backwards;
-  transition: color 0.25s var(--ease-out);
-
-  &:hover {
-    color: var(--accent);
-    --rule: var(--accent);
-  }
-}
-
-@keyframes drawRule { from { background-size: 0 2px; } }
-
-/* A quiet icon beside the address; "Copied" appears above it for a moment. */
-.copy-btn {
-  position: relative;
-  margin-left: 8px;
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--text-dim);
-  font-size: 17px;
-  cursor: pointer;
-  transition: color 0.2s var(--ease-out), background 0.2s var(--ease-out);
-
-  &:hover {
-    color: var(--text);
-    background: rgba(255, 255, 255, 0.06);
-  }
-
-  &.done { color: var(--accent); }
-
-  .copy-tip {
-    position: absolute;
-    bottom: calc(100% + 6px);
-    left: 50%;
-    translate: -50% 0;
-    padding: 4px 8px;
-    border-radius: 6px;
-    background: #1a2238;
-    color: var(--text);
-    font-size: 11px;
-    font-weight: 600;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translateY(4px);
-    transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
-    pointer-events: none;
-  }
-
-  &.done .copy-tip {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.social-links {
-  display: flex;
-  gap: 28px;
-}
-
-.social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 0;
-  font-size: 16px;
+  gap: 14px;
+  width: calc(var(--way) - var(--seam));
+  aspect-ratio: 1 / 1.1547;
+  margin: 0 calc(var(--seam) / 2);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: #1b2744;
+  color: var(--text);
+  font-size: clamp(16px, 1.4vw, 19px);
   font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--text-dim);
-  transition: color 0.2s var(--ease-out);
+  letter-spacing: -0.01em;
+  transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out);
+  animation: wayIn 0.7s var(--ease-out) 0.38s backwards;
 
-  .fab { font-size: 15px; }
+  i { font-size: 2em; }
 
-  &:hover {
-    color: var(--text);
-  }
+  &:nth-child(2) { animation-delay: 0.3s; }
+  &:nth-child(3) { left: 50%; }
+
+  &:hover, &:focus-visible { background: #2a3a62; }
+  /* the outline would be cut off by the hexagon, so focus is marked inside it */
+  &:focus-visible span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 }
 
-@media (max-width: 768px) {
-  .contact-page { min-height: calc(100vh - 80px); padding: 0 16px 40px; }
-  .reach { margin-top: 40px; gap: 20px; }
+.primary {
+  left: 25%;
+  bottom: auto;
+  top: 0;
+  background: linear-gradient(160deg, #ffd700 0%, #f5c012 48%, #d99a10 100%);
+  color: var(--bg);
+  animation-delay: 0.2s;
+
+  &:hover, &:focus-visible { background: #ffe03d; }
+}
+
+@keyframes wayIn { from { opacity: 0; transform: scale(0.8); } }
+
+/* ─── Responsive ─── */
+@media (max-width: 860px) {
+  .contact {
+    --way: min(168px, 44vw);
+    --seam: 6px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 44px;
+    width: calc(100% - 40px);
+    min-height: calc(100vh - 80px);
+    padding: 24px 0 40px;
+  }
+
+  .lead { margin-top: 18px; }
+  .address { margin-top: 28px; padding: 0 16px; font-size: min(16px, 4.2vw); gap: 10px; }
+  .ways { align-self: center; }
 }
