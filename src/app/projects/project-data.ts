@@ -129,7 +129,7 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
     {
         id: 'filmingitall',
         title: 'Filming It All',
-        tagline: 'Cinematic video for businesses and individuals.',
+        tagline: 'For everything you filmed and never watched.',
         logo: 'images/filmingitall.png',
         art: 'filming',
         links: [{ label: 'filmingitall.com', url: 'https://www.filmingitall.com' }],
@@ -142,39 +142,41 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
             {
                 id: 'idea',
                 heading: 'The idea',
-                lead: 'Filming It All is a faceless cinematic brand. Its storefront covers production work, private sessions and, soon, prints and merch.',
+                lead: 'Filming It All turns a folder of footage into short films you would actually watch.',
                 body: [
-                    'Every page keeps the same black frame, handwritten wordmark and yellow asterisk. The portfolio is filtered by category, and each path through the site leads to a booking or an order.'
+                    'Most footage is filmed once and never opened again. You give it a trip. It watches everything, picks the moments, and hands back finished edits with a reason for every shot.',
+                    'It only uses what you filmed.'
                 ],
                 items: [
-                    { title: 'Businesses', text: 'Production tiers: Essential, Production, Retainer.' },
-                    { title: 'Individuals', text: 'Private cinematic sessions.' },
-                    { title: 'Shop', text: 'Prints and merch, with the cart already built.' }
+                    { title: 'The whole trip', text: 'Start to finish, fast.' },
+                    { title: 'One day', text: 'A single day, in depth.' },
+                    { title: 'One moment', text: 'The event you keep talking about.' }
                 ]
             },
             {
                 id: 'build',
                 heading: 'How it\'s built',
-                lead: 'A static storefront built with Next.js.',
+                lead: 'A React app, an Express API and a worker for the heavy work.',
                 body: [
-                    'Every page is rendered at build time, so no server work runs on each request. The cart is the only client state. It lives in one store outside the component tree, so it survives navigation without extra wrappers.',
-                    'Transitions live in the shared layout, so the frame stays on screen across routes instead of reloading with each page.'
+                    'The browser scans the folder itself, so the originals stay on your computer. Only small frames and the chosen seconds are uploaded.',
+                    'One Claude model describes each moment. A second plans the edit and returns it as structured data, which is checked against a schema before anything renders. FFmpeg cuts the result in a background queue, and progress streams back to the page.',
+                    'Each edit is scored against a baseline that uses no AI, to check that the AI earns its cost.'
                 ],
                 facts: [
-                    { label: 'Stack', text: 'Next.js, React, Tailwind CSS' },
-                    { label: 'Status', text: 'Live' }
+                    { label: 'Stack', text: 'React, TypeScript, Node.js, Express, PostgreSQL' },
+                    { label: 'AI', text: 'Claude API: vision, structured output, tool use' },
+                    { label: 'Infrastructure', text: 'Redis, BullMQ, FFmpeg, S3, Docker, GitHub Actions' }
                 ]
             },
             {
                 id: 'next',
                 heading: 'What\'s next',
-                lead: 'The shop opens next, along with booking directly from the page.',
+                lead: 'Search across everything you ever filmed.',
                 body: [],
                 items: [
-                    { title: 'Prints and merch shop', text: 'The third revenue line, from the same storefront.' },
-                    { title: 'Cart checkout', text: 'Payment on the cart that already holds the order.' },
-                    { title: 'Video portfolio player', text: 'Reels playing inside the portfolio.' },
-                    { title: 'Online booking', text: 'Sessions and tiers booked from the page.' }
+                    { title: 'Search by what happened', text: 'Find a shot by describing it.' },
+                    { title: 'Names that mean something', text: 'Files renamed by what is in them.' },
+                    { title: 'Music', text: 'Edits cut to a licensed track.' }
                 ]
             }
         ]
