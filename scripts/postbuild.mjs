@@ -20,8 +20,8 @@ const ROUTES = [
     path: 'home',
     // Same page as "/", so point search engines at the root rather than count it twice.
     canonical: `${SITE}/`,
-    title: 'Avihay Ben David | Software Developer',
-    description: 'Software developer. Building Bambi, a booking marketplace for hair and beauty, plus Filming It All and Climate Support. Projects, story, and contact.',
+    title: 'Avihay Ben David | Full Stack Developer',
+    description: 'Full stack developer. Building Bambi, a booking marketplace for hair and beauty, plus Filming It All and Climate Support. Projects, story, and contact.',
   },
   {
     path: 'projects',

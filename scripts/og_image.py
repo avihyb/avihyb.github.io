@@ -55,7 +55,7 @@ dot_x = tx * S + d.textlength("Ben David", font=big)
 d.text((dot_x, 262 * S), ".", font=big, fill=GOLD)
 
 d.rectangle((tx * S, 425 * S, (tx + 64) * S, 431 * S), fill=GOLD)
-d.text((tx * S, 452 * S), "Software Developer", font=font(56), fill=WHITE)
+d.text((tx * S, 452 * S), "Full Stack Developer", font=font(56), fill=WHITE)
 
 img.resize((W, H), Image.LANCZOS).save(OUT, optimize=True)
 print(f"wrote {OUT.relative_to(ROOT)}")

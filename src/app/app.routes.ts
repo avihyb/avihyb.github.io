@@ -7,7 +7,7 @@ import { PrivacyComponent } from './privacy/privacy.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
-  { path: 'home', component: HomeComponent, title: 'Avihay Ben David | Software Developer' },
+  { path: 'home', component: HomeComponent, title: 'Avihay Ben David | Full Stack Developer' },
   { path: 'projects', component: ProjectsComponent, title: 'Projects | Avihay Ben David' },
   { path: 'contact', component: ContactComponent, title: 'Contact | Avihay Ben David' },
   { path: 'privacy', component: PrivacyComponent, title: 'Privacy | Avihay Ben David' },
