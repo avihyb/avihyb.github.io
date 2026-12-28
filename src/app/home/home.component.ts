@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
+import { SpotlightDirective } from '../shared/spotlight.directive';
 
-/** A tool in the stack, and where it was used. */
+/** A tool in the stack. */
 interface Tool {
   name: string;
   icon: string;
-  usedIn: string;
 }
 
 /** A tool in its place on the honeycomb. */
@@ -14,6 +14,21 @@ interface Cell extends Tool {
   y: number;
   core: boolean;
 }
+
+/** How strongly a cell feels the pointer (0 to 1), and the direction it leans in. */
+interface Lean {
+  near: number;
+  x: number;
+  y: number;
+}
+
+const REST: Lean = { near: 0, x: 0, y: 0 };
+
+/** How far the pointer is felt, in cell widths. */
+const REACH = 2.1;
+
+/** Width of the whole comb, in cell widths; matches .comb in the stylesheet. */
+const COMB_WIDTH = 6;
 
 /** Height of one honeycomb row, in cell widths. */
 const ROW = Math.sqrt(3) / 2;
@@ -29,40 +44,65 @@ const OUTER_RING = [
 @Component({
   selector: 'app-home',
   standalone: true,
+  imports: [SpotlightDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
 export class HomeComponent {
   /** The core of a full stack role, on the ring that touches the portrait. */
   private readonly core: Tool[] = [
-    { name: 'TypeScript', icon: 'typescript', usedIn: 'All three products' },
-    { name: 'React', icon: 'react', usedIn: 'Climate Support, Filming It All' },
-    { name: 'Next.js', icon: 'nextdotjs', usedIn: 'Climate Support, Filming It All' },
-    { name: 'Node.js', icon: 'nodedotjs', usedIn: 'REST API with Express' },
-    { name: 'PostgreSQL', icon: 'postgresql', usedIn: 'Bambi, Climate Support' },
-    { name: 'Angular', icon: 'angular', usedIn: 'This site' }
+    { name: 'TypeScript', icon: 'typescript' },
+    { name: 'React', icon: 'react' },
+    { name: 'Next.js', icon: 'nextdotjs' },
+    { name: 'Node.js', icon: 'nodedotjs' },
+    { name: 'PostgreSQL', icon: 'postgresql' },
+    { name: 'Angular', icon: 'angular' }
   ];
 
   /** Everything around it. */
   private readonly wider: Tool[] = [
-    { name: 'Supabase', icon: 'supabase', usedIn: 'Bambi, Climate Support' },
-    { name: 'Firebase', icon: 'firebase', usedIn: 'Bambi' },
-    { name: 'Tailwind CSS', icon: 'tailwindcss', usedIn: 'Climate Support, Filming It All' },
-    { name: 'Flutter', icon: 'flutter', usedIn: 'Bambi' },
-    { name: 'Git', icon: 'git', usedIn: 'Every project' },
-    { name: 'GitHub Actions', icon: 'githubactions', usedIn: 'Bambi, Climate Support' },
-    { name: 'Vitest', icon: 'vitest', usedIn: 'Climate Support' },
-    { name: 'Claude Code', icon: 'claude', usedIn: 'Daily workflow' },
-    { name: 'AWS', icon: 'aws', usedIn: 'Cloud infrastructure' },
-    { name: 'Python', icon: 'python', usedIn: 'Networks project' },
-    { name: 'Java', icon: 'openjdk', usedIn: 'Viking Chess' },
-    { name: 'C++', icon: 'cplusplus', usedIn: 'Operating systems project' }
+    { name: 'Supabase', icon: 'supabase' },
+    { name: 'Firebase', icon: 'firebase' },
+    { name: 'Tailwind CSS', icon: 'tailwindcss' },
+    { name: 'Flutter', icon: 'flutter' },
+    { name: 'Git', icon: 'git' },
+    { name: 'GitHub Actions', icon: 'githubactions' },
+    { name: 'Vitest', icon: 'vitest' },
+    { name: 'Claude Code', icon: 'claude' },
+    { name: 'AWS', icon: 'aws' },
+    { name: 'Python', icon: 'python' },
+    { name: 'Java', icon: 'openjdk' },
+    { name: 'C++', icon: 'cplusplus' }
   ];
 
   readonly cells: Cell[] = [
     ...place(this.core, INNER_RING, true),
     ...place(this.wider, OUTER_RING, false)
   ];
+
+  /** How the comb answers the pointer: the few cells around it brighten and lean away from it. */
+  lean: Lean[] = this.cells.map(() => REST);
+
+  followPointer(event: MouseEvent): void {
+    if (!window.matchMedia('(hover: hover)').matches) {
+      return;
+    }
+    const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    const cell = box.width / COMB_WIDTH;
+    const x = (event.clientX - box.left - box.width / 2) / cell;
+    const y = (event.clientY - box.top - box.height / 2) / cell;
+    this.lean = this.cells.map(c => {
+      const dx = c.x - x;
+      const dy = c.y - y;
+      const t = Math.max(0, 1 - Math.hypot(dx, dy) / REACH);
+      const near = t * t * (3 - 2 * t);
+      return near ? { near, x: dx * near, y: dy * near } : REST;
+    });
+  }
+
+  settle(): void {
+    this.lean = this.cells.map(() => REST);
+  }
 }
 
 function place(tools: Tool[], ring: number[][], core: boolean): Cell[] {

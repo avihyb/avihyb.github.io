@@ -71,7 +71,7 @@
   }
 
   /* Intro splash: each word is painted by its background, white with a solid gold disc.
-     The disc is centered on the signature dot at the end of line two, starts large enough to
+     The disc is centered on the signature dot (.dot in styles.scss) at the end of line two, starts large enough to
      cover every letter, and shrinks to nothing, so the gold drains into the dot. The dot keeps
      its own color and is all that stays gold. Both words are full-width blocks, so the same
      right-edge offset lands on the dot for both lines. */
@@ -84,29 +84,37 @@
     color: transparent;
     --s: 14em;
     background-color: var(--text);
-    background-image: radial-gradient(circle closest-side, var(--accent) 0 99.5%, transparent 100%);
+    /* two layers: the lens under the pointer, and the splash disc */
+    background-image:
+      radial-gradient(circle at var(--mx, 0) calc(var(--my, 0px) - var(--top)),
+        var(--accent) calc(var(--lens) - 1px), transparent var(--lens)),
+      radial-gradient(circle closest-side, var(--accent) 0 99.5%, transparent 100%);
     background-repeat: no-repeat;
-    background-size: var(--s) var(--s);
-    background-position: calc(100% - 0.11em + var(--s) / 2) calc(0% + var(--cy) - var(--s) / 2);
+    background-size: 100% 100%, var(--s) var(--s);
+    background-position: 0 0, calc(100% - 0.084em + var(--s) / 2) calc(0% + var(--cy) - var(--s) / 2);
+    transition: --lens 0.35s var(--ease-out);
     -webkit-background-clip: text;
     background-clip: text;
     /* longhands on purpose: in the production build Angular scopes only the first keyframe
        name inside an "animation" shorthand list, which left "splash" pointing at nothing.
        It waits for the face to be most of the way open, and holds the gold until then. */
     animation-name: splash;
-    animation-duration: 1.5s;
+    animation-duration: 1.25s;
     animation-timing-function: var(--ease-out);
-    animation-delay: 0.95s;
+    animation-delay: 0.7s;
     animation-fill-mode: both;
   }
 
-  /* dot center: about 0.76em below the top of line two; line one adds its own height */
-  .line:nth-child(1) .word { --cy: 1.7em; }
+  /* dot center: about 0.744em below the top of line two; line one adds its own height */
+  .line:nth-child(1) .word { --cy: 1.684em; --top: 0em; }
 
-  .line:nth-child(2) .word { --cy: 0.76em; }
+  .line:nth-child(2) .word { --cy: 0.744em; --top: 0.94em; }
 
-  .dot {
-    color: var(--accent);
+  /* A large gold disc follows the pointer, seen only through the letters. Its position is measured
+     from the top of the name (appSpotlight); --top takes each line back to its own box, so the
+     two lines show parts of the same disc. */
+  @media (hover: hover) {
+    &:hover .word { --lens: 0.85em; }
   }
 }
 
@@ -132,9 +140,8 @@
    The portrait hexagon in the middle, tools tiled around it in the same shape. */
 .comb {
   position: relative;
-  /* comes after the name in the markup, sits before it on screen; its notes open over the name */
+  /* comes after the name in the markup, sits before it on screen */
   order: -1;
-  z-index: 3;
   flex: none;
   width: calc(var(--cell) * 6);
   height: calc(var(--cell) * 6.35);
@@ -221,26 +228,36 @@
   translate: -50% -50%;
   display: grid;
   place-items: center;
-  cursor: default;
-  /* once the portrait has opened, the cells close in around it, the inner ring first */
-  animation: cellIn 0.6s var(--ease-out) both;
-  animation-delay: calc(1s + var(--i) * 0.035s);
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-    background: var(--face);
-    transition: background 0.25s var(--ease-out);
-  }
+  /* decoration only: nothing to hover or press */
+  pointer-events: none;
+  /* The wave: gold light rolls across the comb from the left as the portrait opens. Each cell
+     arrives lit when the front reaches it, then cools. The front leaves the right edge just as
+     the gold starts to drain across the name, so the two read as one wave. */
+  --front: calc(0.25s + (var(--x) + var(--y) * 0.5 + 2.95) * 0.07s);
+  animation: cellIn 0.35s var(--ease-out) var(--front) backwards;
+  /* near the pointer the surface bulges: each cell tips away from it, more the closer it is */
+  transform: perspective(420px) translateZ(calc(var(--near) * 14px))
+    rotateX(calc(var(--ly) * -26deg)) rotateY(calc(var(--lx) * 26deg));
+  transition: transform 0.3s var(--ease-out);
 
   &.core { --face: #22304f; --ink: var(--text); }
 }
 
 @keyframes cellIn {
   from { opacity: 0; transform: scale(0.7); }
-  to { opacity: 1; transform: none; }
+}
+
+/* The hexagon and the logo on it hold still colors. Every change of light is an opacity change on
+   a layer above them, which the GPU blends without repainting: ::before is the light near the
+   pointer, ::after the light of the wave. */
+.cell-face {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background: var(--face);
+  --lit: #6f8ad0;
+  --lit-by: 0.6;
+  --wave: var(--accent);
 }
 
 .cell-logo {
@@ -250,45 +267,50 @@
   background: var(--ink);
   -webkit-mask: var(--logo) center / contain no-repeat;
   mask: var(--logo) center / contain no-repeat;
-  transition: background 0.25s var(--ease-out);
+  --lit: #fff;
+  --lit-by: 1;
+  --wave: var(--bg);
 }
 
-/* What the tool is and where it was used. It leans toward the middle of the comb, so the notes
-   on the outer cells stay on a phone screen. */
-.cell-note {
+.cell-face,
+.cell-logo {
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  &::before {
+    background: var(--lit);
+    opacity: calc(var(--near) * var(--lit-by));
+    transition: opacity 0.3s var(--ease-out);
+  }
+
+  /* gold when the cell arrives, cooling to its own colors */
+  &::after {
+    background: var(--wave);
+    animation: cool 0.55s ease-in-out var(--front) backwards;
+  }
+}
+
+@keyframes cool {
+  0%, 30% { opacity: 1; }
+}
+
+/* The name of the tool, for screen readers only. */
+.cell-name {
   position: absolute;
-  top: calc(100% + 4px);
-  left: 50%;
-  width: max-content;
-  max-width: 210px;
-  text-wrap: balance;
-  translate: calc(-50% - var(--x) * 11%) 0;
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: #1a2238;
-  box-shadow: 0 6px 18px rgba(3, 6, 18, 0.5);
-  text-align: center;
-  line-height: 1.4;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s var(--ease-out);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.cell-name,
-.cell-used { display: block; }
-
-.cell-name { font-size: 12px; font-weight: 600; color: var(--text); }
-.cell-used { font-size: 11px; color: var(--text-dim); }
-
-/* :focus as well as :focus-visible, so a tap opens the note on a phone */
-.cell:hover,
-.cell:focus {
-  --face: var(--accent);
-  --ink: var(--bg);
-  z-index: 4;
-  outline: none; /* the whole hexagon turns gold instead */
-
-  .cell-note { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .cell { transform: none; }
 }
 
 /* ───────────────── Responsive ─────────────────
@@ -313,5 +335,4 @@
   .fold { flex-direction: column; }
   .statement { text-align: center; }
   .role { margin-left: 0; }
-  .cell-note { max-width: 150px; }
 }

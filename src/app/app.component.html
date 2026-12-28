@@ -2,10 +2,8 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" [class.scrolled]="scrolled">
-    <a class="brand" href="/home" (click)="onBrandClick($event)" aria-label="Avihay Ben David, home">Avihay<span class="brand-dot">.</span></a>
+    <a class="brand" href="/home" (click)="onBrandClick($event)" aria-label="Avihay Ben David, home">Avihay<span class="dot">.</span></a>
     <nav class="site-nav" aria-label="Primary">
-      <a class="nav-link" routerLink="/home" routerLinkActive="active">Home</a>
-
       <div class="nav-item" [class.dismissed]="menuDismissed" (mouseleave)="menuDismissed = false" (click)="menuDismissed = true">
         <a class="nav-link" routerLink="/projects" routerLinkActive="active" aria-haspopup="true">Projects</a>
         @if (firstLanding) { <app-work-note [class.away]="scrolled" /> }
@@ -21,7 +19,7 @@
           }
           <span class="menu-rule" aria-hidden="true"></span>
           <a class="menu-more" routerLink="/projects" [queryParams]="{tab: 'academic'}">
-            <span>Coursework</span>
+            <span>Academic coursework</span>
             <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </a>
         </div>

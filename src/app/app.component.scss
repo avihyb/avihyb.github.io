@@ -1,6 +1,6 @@
 .main-layout {
   min-height: 100vh;
-  padding-top: 96px; /* clears the fixed header */
+  padding-top: 104px; /* clears the fixed header */
   position: relative;
   display: flex;
   flex-direction: column;
@@ -65,7 +65,7 @@
   right: 0;
   z-index: 1000;
   view-transition-name: site-header; /* stays put while the page under it changes */
-  height: 64px;
+  height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -80,17 +80,13 @@
 }
 
 .brand {
-  font-size: 18px;
+  font-size: 28px; /* the way home, so it is the largest thing in the bar */
   font-weight: 800;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.04em;
   color: var(--text);
   line-height: 1;
-  padding: 8px 0;
+  padding: 10px 0;
   transition: color 0.2s var(--ease-out);
-
-  .brand-dot {
-    color: var(--accent);
-  }
 
   &:hover {
     color: var(--accent);
@@ -106,14 +102,10 @@
     position: relative;
     display: inline-flex;
     align-items: center;
-    height: 40px;
-    padding: 0 14px;
-    font-family: 'Galiver Sans', 'Inter', sans-serif;
-    font-size: 12.5px;
-    font-weight: 400; /* the face ships in one weight; no synthetic bold */
-    font-synthesis: none;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    height: 44px;
+    padding: 0 15px;
+    font-size: 18px;
+    font-weight: 500;
     color: rgba(241, 245, 249, 0.82);
     border-radius: 8px;
     transition: color 0.2s var(--ease-out);
@@ -130,8 +122,8 @@
   /* GitHub and LinkedIn close the row. They read as two more items in the line rather than buttons. */
   .nav-rule {
     width: 1px;
-    height: 13px;
-    margin: 0 7px;
+    height: 18px;
+    margin: 0 8px;
     background: var(--glass-border);
   }
 
@@ -139,9 +131,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: 40px;
-    padding: 0 7px;
-    font-size: 15px;
+    height: 44px;
+    padding: 0 9px;
+    font-size: 20px;
     line-height: 1;
     color: rgba(241, 245, 249, 0.82);
     border-radius: 8px;
@@ -195,7 +187,7 @@ app-work-note.away,
   position: absolute;
   top: calc(100% + 8px);
   right: -6px;
-  width: 348px; /* wide enough that the longest tagline runs unbroken */
+  width: 420px; /* wide enough that the longest tagline runs unbroken */
   padding: 8px;
   display: flex;
   flex-direction: column;
@@ -253,9 +245,8 @@ app-work-note.away,
   }
 
   .menu-title {
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
-    letter-spacing: 0.01em;
     color: var(--text-dim);
     transition: color 0.18s var(--ease-out);
   }
@@ -263,7 +254,7 @@ app-work-note.away,
   /* one line, from the project's own tagline; it is cut rather than wrapped so every row
      keeps the same height and the menu never changes shape */
   .menu-tagline {
-    font-size: 11.5px;
+    font-size: 13px;
     line-height: 1.25;
     color: var(--text-dim);
     white-space: nowrap;
@@ -290,12 +281,8 @@ app-work-note.away,
   height: 34px;
   padding: 0 10px;
   border-radius: 9px;
-  font-family: 'Galiver Sans', 'Inter', sans-serif;
-  font-size: 12px;
-  font-weight: 400; /* the face ships in one weight; no synthetic bold */
-  font-synthesis: none;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 500;
   color: var(--text-dim);
   transition: color 0.18s var(--ease-out), background 0.18s var(--ease-out);
 
@@ -342,22 +329,22 @@ app-work-note.away,
   }
 
   .site-header {
-    height: 56px;
+    height: 60px;
     padding: 0 16px;
   }
 
+  .brand { font-size: clamp(21px, 6.4vw, 25px); }
 
   .site-nav {
     gap: 0;
 
     .nav-link {
-      padding: 0 7px;
-      font-size: 11px;
-      letter-spacing: 0.03em;
+      padding: 0 clamp(5px, 2.2vw, 10px);
+      font-size: clamp(15px, 4.4vw, 17px);
     }
 
-    .nav-rule { margin: 0 4px; }
-    .nav-icon { padding: 0 5px; }
+    .nav-rule { margin: 0 3px; }
+    .nav-icon { padding: 0 clamp(4px, 1.6vw, 7px); font-size: 18px; }
   }
 
   .menu { display: none; }

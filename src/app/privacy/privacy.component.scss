@@ -33,12 +33,9 @@
     width: fit-content;
     margin-top: 0.05em;
     color: var(--accent);
-    font-family: 'Galiver Sans', 'Inter', sans-serif;
-    font-weight: 400;
-    font-synthesis: none;
-    font-size: min(1.9em, 14vw);
+    font-size: min(1.6em, 14vw);
     line-height: 1;
-    letter-spacing: 0;
+    letter-spacing: -0.04em;
     white-space: nowrap;
   }
 }

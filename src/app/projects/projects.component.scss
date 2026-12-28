@@ -1,4 +1,4 @@
-/* Projects: an index of three products side by side, a text list of coursework, and a product page
+/* Projects: an index of three products side by side, a grid of coursework, and a product page
    that keeps the other products one press away. */
 .projects-page {
   max-width: 1120px;
@@ -26,31 +26,50 @@ ul {
 /* ─── Title ─── */
 .page-head { view-transition-name: projects-head; /* holds still while the list under it changes */ }
 
-/* the page's name, for screen readers and search: on screen the two groups say it */
+/* the page's name, for screen readers and search: on screen the two tabs say it */
 .unseen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 
 .groups {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5em;
-  font-size: clamp(24px, 7.4vw, 52px);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+
+  /* one gold bar for both tabs: it slides to the list you are in */
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 50%;
+    height: 3px;
+    background: var(--accent);
+    transition: transform 0.45s var(--ease-out);
+  }
+
+  &.second::after { transform: translateX(100%); }
 
   a {
-    padding: 0.1em 0;
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1.15;
-    white-space: nowrap;
-    color: #667288; /* 4:1 on the page, enough at this size */
-    transition: color 0.25s var(--ease-out);
+    padding: 14px 24px 20px;
+    border-radius: 12px 12px 0 0;
+    color: var(--text-dim);
+    transition: color 0.25s ease, background 0.25s ease;
 
-    /* the gold full stop from the site's name; it keeps its place when off, so nothing shifts */
-    &::after { content: '.' / ''; color: transparent; transition: color 0.25s var(--ease-out); }
-
-    &:hover { color: var(--text-dim); }
-    &.active { color: var(--text); &::after { color: var(--accent); } }
+    &:hover { color: var(--text); background: rgba(255, 255, 255, 0.03); }
+    &.active { color: var(--text); background: #131a2e; }
   }
 }
+
+.group-name, .group-count { display: block; }
+
+.group-name {
+  font-size: clamp(17px, 3.4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.group-count { margin-top: 4px; font-size: 15px; color: var(--text-dim); }
 
 /* ─── The products ─── */
 .works {
@@ -116,44 +135,79 @@ ul {
 
 @keyframes rowIn { from { opacity: 0; transform: translateY(14px); } }
 
-/* ─── Coursework ─── */
+/* ─── Coursework ───
+   Each project is a card of its own: the drawing, what it was, its name, a line about it, and the
+   way in. Four to a row, so all eight are seen as a set. */
 .studies {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px 64px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
   padding-top: 40px;
+
+  li { display: grid; }
 }
 
 .study {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #131a2e;
+  transition: background 0.4s ease;
 
-  .study-title, .study-desc, .study-tags { display: block; }
-
-  .study-title {
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.35;
-    color: var(--text);
-    transition: color 0.2s var(--ease-out);
+  &:hover, &:focus-visible {
+    background: #182139;
+    .study-go { color: var(--accent); }
+    .study-go i { transform: translateX(3px); }
   }
+}
 
-  .study-desc {
-    margin-top: 6px;
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--text-dim);
-    text-wrap: pretty;
-  }
+.study-art { display: block; width: 100%; height: auto; }
 
-  .study-tags {
-    margin-top: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-dim);
-  }
+.study-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 18px 16px;
+}
 
-  &:hover .study-title, &:focus-visible .study-title { color: var(--accent); }
+.study-kind { font-size: 13px; line-height: 1.4; color: var(--text-dim); }
+
+.study-title {
+  margin: 4px 0 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.study-desc {
+  margin: 8px 0 18px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-dim);
+  text-wrap: pretty;
+}
+
+.study-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: auto; /* the last line sits level across a row */
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.study-go {
+  color: var(--text);
+  white-space: nowrap;
+  transition: color 0.3s ease;
+
+  i { margin-left: 6px; font-size: 10px; transition: transform 0.4s var(--ease-out); }
 }
 
 /* ─── One product ─── */
@@ -369,11 +423,14 @@ ul {
 }
 
 /* ─── Responsive ─── */
+@media (max-width: 1040px) {
+  .studies { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 860px) {
   .works { gap: 24px; }
   .work-name { font-size: 19px; gap: 10px; }
   .work-tagline { font-size: 16px; }
-  .studies { gap: 32px 40px; }
   .product-head { grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; margin-top: 36px; }
   .facts { display: grid; grid-template-columns: 1fr 1fr; }
 
@@ -383,6 +440,9 @@ ul {
 
 @media (max-width: 640px) {
   .projects-page { padding: 20px 16px 64px; }
+  .groups a { padding: 12px 12px 14px; }
+  .group-name { width: min-content; font-size: clamp(17px, 5vw, 24px); } /* both names on two lines */
+  .group-count { margin-top: 2px; font-size: 13px; }
 
   /* the illustration shrinks to a thumbnail, so the three products still share one screen */
   .works { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
@@ -398,7 +458,14 @@ ul {
   .work-tagline { margin-top: 4px; font-size: 15px; line-height: 1.45; }
   .work-stack { margin-top: 4px; font-size: 13px; }
 
-  .studies { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
+  .studies { grid-template-columns: 1fr; gap: 14px; padding-top: 28px; }
+  .study {
+    flex-direction: row;
+    .study-art { width: 116px; object-fit: contain; background: #1b2744; }
+    .study-body { min-width: 0; padding: 14px 14px 12px; }
+    .study-title { font-size: 17px; }
+    .study-desc { margin: 4px 0 10px; font-size: 14px; }
+  }
 
   .switcher {
     flex-direction: column;

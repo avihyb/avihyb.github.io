@@ -1,6 +1,10 @@
 export interface Project {
+  /** What was made, not which course it was for. */
   title: string;
+  /** What sort of work it is, and the course when there was one. */
+  kind: string;
   description: string;
+  /** Drawn by scripts/coursework_art.py. */
   image: string;
   url: string;
   languages: string[];

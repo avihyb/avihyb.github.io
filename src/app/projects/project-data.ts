@@ -2,60 +2,68 @@ import { Project, PersonalProject } from './project.model';
 
 export const PROJECTS: Project[] = [
     {
-        title: 'Radio Programming Final Project',
-        description: 'A study of the Meshtastic LoRa device and its routing algorithms, followed by a controlled range experiment.',
-        image: 'images/lora.png',
+        title: 'Meshtastic Range Study',
+        kind: 'Final project, Radio Programming',
+        description: 'How Meshtastic LoRa radios route messages, tested in a controlled range experiment.',
+        image: 'images/coursework/lora.svg',
         url: 'https://github.com/avihyb/meshstatic-project',
-        languages: ['Research', 'Experiment']
+        languages: ['Research']
     },
     {
-        title: 'Subspace Clustering in High Dimensional Data',
-        description: 'Seminar on the challenges of high-dimensional data, subspace clustering algorithms, and a PCA demonstration.',
-        image: 'images/subspace-clustering.svg',
-        url: 'https://www.linkedin.com/posts/avihyb_subspace-clustering-of-high-dimensional-data-activity-7286773604476706817-drVh?utm_source=share&utm_medium=member_desktop&rcm=ACoAADFRtMUBDLQSWGE8lekGoSxijuVHfGko5mk',
-        languages: ['Python', 'Research']
-    },
-    {
-        title: 'Operating Systems Final Project',
-        description: 'Minimum spanning tree algorithms served over a socket, built with the Factory, Strategy, Pipeline (Active Object), Thread Pool, and Leader-Follower patterns.',
-        image: 'images/mst.png',
+        title: 'Spanning Tree Server',
+        kind: 'Final project, Operating Systems',
+        description: 'Minimum spanning tree algorithms served over a socket, built on thread pool and pipeline patterns.',
+        image: 'images/coursework/spanning-tree.svg',
         url: 'https://github.com/avihyb/OS_Final_Project',
         languages: ['C++']
     },
     {
-        title: 'Personal Website & Portfolio',
-        description: 'This site. An Angular app with routed pages, data-driven project and timeline content, and a hand-built design system, deployed to GitHub Pages.',
-        image: 'images/portfolio.webp',
-        url: 'https://github.com/avihyb/avihyb.github.io',
-        languages: ['Angular', 'TypeScript', 'HTML', 'CSS']
-    },
-    {
-        title: 'Communication Networks Final Project',
-        description: 'A Python implementation of QUIC-style stream multiplexing over UDP.',
-        image: 'images/network.jpeg',
+        title: 'Stream Multiplexing over UDP',
+        kind: 'Final project, Networks',
+        description: 'Many QUIC-style streams sharing a single UDP connection.',
+        image: 'images/coursework/streams.svg',
         url: 'https://github.com/avihyb/final-project-network',
         languages: ['Python']
     },
     {
-        title: 'Viking Chess Game',
-        description: 'Hnefatafl, also known as Viking Chess, for two players on an 11x11 board. The attackers win by capturing the king, and the defenders win by getting the king to a corner.',
-        image: 'images/viking.png',
-        url: 'https://github.com/avihyb/VikingChess',
-        languages: ['Java', 'JavaFX', 'Game']
+        title: 'Subspace Clustering',
+        kind: 'Seminar',
+        description: 'Finding groups in high-dimensional data, with a PCA demonstration.',
+        image: 'images/coursework/clusters.svg',
+        url: 'https://www.linkedin.com/posts/avihyb_subspace-clustering-of-high-dimensional-data-activity-7286773604476706817-drVh?utm_source=share&utm_medium=member_desktop&rcm=ACoAADFRtMUBDLQSWGE8lekGoSxijuVHfGko5mk',
+        languages: ['Python', 'Research']
     },
     {
-        title: 'Geometric Shapes Simulator',
-        description: 'Draw circles, rectangles, triangles, segments and polygons with the mouse, then move, rotate or scale them, and sort them by area or perimeter.',
-        image: 'images/geo.png',
+        title: 'Viking Chess',
+        kind: 'Game',
+        description: 'Hnefatafl for two players on an 11x11 board. Capture the king, or get him to a corner.',
+        image: 'images/coursework/viking.svg',
+        url: 'https://github.com/avihyb/VikingChess',
+        languages: ['Java', 'JavaFX']
+    },
+    {
+        title: 'Geometric Shapes',
+        kind: 'Simulator',
+        description: 'Draw shapes with the mouse, then move, rotate, scale and sort them.',
+        image: 'images/coursework/shapes.svg',
         url: 'https://github.com/avihyb/GeoShapes-Java-Project',
         languages: ['Java']
     },
     {
-        title: 'Trees Simulator',
-        description: 'Tree data structures in C++ with custom iterators and a graphical view.',
-        image: 'images/trees.png',
+        title: 'Trees',
+        kind: 'Simulator',
+        description: 'Tree data structures with custom iterators and a graphical view.',
+        image: 'images/coursework/trees.svg',
         url: 'https://github.com/avihyb/CPP-EX4',
         languages: ['C++']
+    },
+    {
+        title: 'This Website',
+        kind: 'Portfolio',
+        description: 'An Angular app with a hand-built design system, deployed to GitHub Pages.',
+        image: 'images/coursework/website.svg',
+        url: 'https://github.com/avihyb/avihyb.github.io',
+        languages: ['Angular', 'TypeScript']
     }
 ];
 

@@ -34,6 +34,7 @@ describe('ProjectsComponent', () => {
   it('lists the coursework on its own tab', () => {
     go({ tab: 'academic' });
     expect(page.querySelectorAll('.study').length).toBe(8);
+    page.querySelectorAll('.study-title, .study-kind').forEach(text => expect(text.textContent?.trim()).toBeTruthy());
     expect(page.querySelector('.work')).toBeNull();
   });
 

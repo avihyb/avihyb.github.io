@@ -6,14 +6,14 @@
          them. On landing they swing open from edge-on into one flat plane. -->
     <div class="fold">
       <div class="statement">
-        <h1 class="name">
+        <h1 class="name" appSpotlight>
           <span class="line"><span class="word">Avihay</span></span>
           <span class="line"><span class="word">Ben David<span class="dot">.</span></span></span>
         </h1>
         <p class="role">Full Stack Developer</p>
       </div>
 
-      <div class="comb">
+      <div class="comb" (mousemove)="followPointer($event)" (mouseleave)="settle()">
         <!-- Portrait: the subject stands in front of the gold hexagon and rises past its top,
              so the mark reads as something he steps out of rather than a window he sits behind. -->
         <div class="portrait">
@@ -23,16 +23,17 @@
           </div>
         </div>
 
-        <!-- The tools, in hexagons of the same shape as the portrait. Each one says where it was used. -->
+        <!-- The tools, in hexagons of the same shape as the portrait.
+             They are a picture, not controls: a wave of light crosses them once on landing, and
+             the cells near the pointer brighten and tilt a little. -->
         <ul class="cells" aria-label="Stack and tools">
           @for (cell of cells; track cell.icon) {
-            <li class="cell" [class.core]="cell.core" tabindex="0"
-              [style.--x]="cell.x" [style.--y]="cell.y" [style.--i]="$index">
+            <li class="cell" [class.core]="cell.core"
+              [style.--x]="cell.x" [style.--y]="cell.y"
+              [style.--near]="lean[$index].near" [style.--lx]="lean[$index].x" [style.--ly]="lean[$index].y">
+              <span class="cell-face" aria-hidden="true"></span>
               <span class="cell-logo" [style.--logo]="'url(images/tools/' + cell.icon + '.svg)'" aria-hidden="true"></span>
-              <span class="cell-note">
-                <span class="cell-name">{{ cell.name }}</span>
-                <span class="cell-used">{{ cell.usedIn }}</span>
-              </span>
+              <span class="cell-name">{{ cell.name }}</span>
             </li>
           }
         </ul>

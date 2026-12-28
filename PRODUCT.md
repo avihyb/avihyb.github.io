@@ -23,21 +23,21 @@ A developer who ships whole products, not tickets: a booking marketplace (Bambi,
 ## Operating Context
 
 - Angular 18 single-page app deployed to GitHub Pages from `docs/`; a `404.html` fallback makes deep links work.
-- Routes: Home, Projects (Personal and Academic tabs, project id in the query string), Contact (email, GitHub, LinkedIn; no form).
+- Routes: Home, Projects (Personal projects and Academic coursework tabs, project id in the query string), Contact (email, GitHub, LinkedIn; no form).
 - All content is data-driven in `src/app/projects/project-data.ts` and the tool sets in `src/app/home/home.component.ts`.
 
 ## Capabilities and Constraints
 
 - Static hosting only: no server, no forms, no analytics beyond what GitHub Pages provides.
-- Icons from FontAwesome 5 and Devicon via CDN; Inter from Google Fonts.
+- Icons from FontAwesome 5 and Devicon via CDN; Geist, self-hosted.
 - Images live in `public/images`; product screenshots are WebP, logos are PNG.
 - No image generation in the build pipeline; every visual is authored code or an existing asset.
 
 ## Brand Commitments
 
-- Dark navy surface (#0b1020) with one gold accent (#ffd700), Inter throughout, glass panels with 1px borders. Established in code and confirmed by the user through several rounds.
+- Dark navy surface (#0b1020) with one gold accent (#ffd700), Geist throughout (one typeface, chosen by the user 2026-12-28), glass panels with 1px borders. Established in code and confirmed by the user through several rounds.
 - The hexagon portrait is the signature mark of the home page.
-- Header: "Avihay." wordmark top-left, four plain text links right, no icons, no underline. User-directed 2026-09-06.
+- Header: "Avihay." wordmark top-left, Projects and Contact as plain text links right, then GitHub and LinkedIn icons. The wordmark is the way home; there is no Home link. User-directed 2026-12-28.
 - Quiet motion: one authored intro moment, no ambient loops, no marquee, reduced-motion respected. User chose "calm it down" on 2026-09-06.
 - Nothing fabricated: no invented traction, testimonials, or placeholder projects. Locked "NDA" cards were removed at the user's direction.
 

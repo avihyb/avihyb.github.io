@@ -8,11 +8,13 @@
     <feComposite in="line" in2="grain" operator="in" />
   </filter>
   <g filter="url(#pencil)">
-    @for (word of words; track $index) {
-      <path class="word" [attr.d]="word" [style.--i]="$index" />
-    }
-    @for (line of arrow; track $index) {
-      <path class="arrow" pathLength="1" [attr.d]="line" [style.--i]="$index" />
-    }
+    <g class="words">
+      @for (word of words; track $index) {
+        <path class="word" [attr.d]="word" [style.--i]="$index" />
+      }
+    </g>
+    <path class="shaft near" pathLength="1" [attr.d]="nearShaft" />
+    <path class="shaft far" pathLength="1" [attr.d]="farShaft" />
+    <path class="head" pathLength="1" [attr.d]="head" />
   </g>
 </svg>

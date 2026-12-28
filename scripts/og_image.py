@@ -20,7 +20,7 @@ d = ImageDraw.Draw(img)
 
 
 def font(size, bold=True):
-    # Helvetica Neue ships with macOS; Inter (the site face) is woff2 only, which Pillow can't read.
+    # Helvetica Neue ships with macOS; Geist (the site face) is woff2 only, which Pillow can't read.
     return ImageFont.truetype("/System/Library/Fonts/HelveticaNeue.ttc", size * S, index=1 if bold else 0)
 
 
