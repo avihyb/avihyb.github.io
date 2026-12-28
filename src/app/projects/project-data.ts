@@ -64,7 +64,7 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
         id: 'bambi-marketplace',
         title: 'Bambi',
         tagline: 'Book the right hair and beauty pro, anywhere.',
-        logo: 'images/bambi.png',
+        logo: 'images/bambi.svg',
         art: 'bambi',
         links: [
             { label: 'studiobambiapp.com', url: 'https://studiobambiapp.com', text: 'Company site' },
