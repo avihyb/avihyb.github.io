@@ -1,5 +1,5 @@
 /* Every piece rests in its finished state: without motion (or with it turned off) you see the pro
-   found and the slot booked, the shot at midday, the fruit labelled. The keyframes only describe getting there. */
+   found and the slot booked, the reels made, the scan answered. The keyframes only describe getting there. */
 :host { display: block; width: 100%; height: 100%; }
 
 .art { display: block; width: 100%; height: 100%; }
@@ -77,38 +77,139 @@
   92%, 100% { transform: translate(606px, 372px); }
 }
 
-/* ─── Filming It All ─── one 16s day; everything shares the clock so the loop is seamless */
-.sun-x { transform: translateX(320px); animation: sunX 16s linear infinite; }
-.sun-y { transform: translateY(116px); animation: sunY 8s cubic-bezier(0.33, 0, 0.67, 1) infinite alternate-reverse; }
-.sun { animation: spin 16s linear infinite; }
-.far { animation: pan 48s linear infinite; }
-.near { animation: pan 24s linear infinite; }
-.poles { animation: pan 8s linear infinite; }
-.van { animation: road 0.9s ease-in-out infinite alternate; }
-.night { opacity: 0; animation: night 16s linear infinite; }
-.playhead { transform: translateX(280px); animation: play 16s linear infinite; }
+/* ─── Filming It All ─── one 16s clock: pour in 0-24%, press 31%, sort 35-56%, choose 60%, reels 68-95%.
+   Each clip runs up to 2s behind the clock, which is what makes them a stream. */
+.f-folder, .f-clip, .f-time, .f-all, .f-days, .f-button, .f-press, .f-cursor, .f-pick, .f-reel, .f-shot, .f-progress {
+  animation-duration: 16s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.f-folder { opacity: 0; transform-origin: 320px 280px; animation-name: fFolder; }
+.f-clip { transform: var(--slot); animation-name: fClip; animation-delay: calc(var(--d) - 16s); }
+.f-time { opacity: 0; animation-name: fTime; animation-delay: calc(var(--d) - 16s); }
+.f-all { opacity: 0.14; animation-name: fAll; }
+.f-days { opacity: 0; animation-name: fDays; }
+.f-button { opacity: 0; transform-origin: 320px 338px; animation-name: fButton; }
+.f-press { transform-origin: 320px 338px; animation-name: fPress; }
+.f-cursor { opacity: 0; transform: translate(338px, 342px); animation-name: fCursor; }
+.f-pick { opacity: 0; transform: var(--slot); animation-name: fPick; }
+.f-reel { animation-name: fReel; }
+.f-shot { animation-timing-function: step-end; }
+.f-shot-1 { opacity: 0; animation-name: fShotTwo; }
+.f-shot-2 { opacity: 0; animation-name: fShotThree; }
+.f-progress { stroke-dasharray: 1; animation-name: fProgress; animation-timing-function: linear; }
 
-@keyframes sunX { from { transform: translateX(20px); } to { transform: translateX(620px); } }
-@keyframes sunY { from { transform: translateY(112px); } to { transform: translateY(300px); } }
-@keyframes spin { to { transform: rotate(180deg); } }
-@keyframes pan { to { transform: translateX(-600px); } }
-@keyframes road { to { transform: translateY(-2.5px); } }
-@keyframes night { 0%, 100% { opacity: 0.78; } 22%, 78% { opacity: 0; } }
-@keyframes play { from { transform: translateX(0); } to { transform: translateX(560px); } }
+@keyframes fFolder { 0%, 43% { opacity: 1; transform: none; } 49%, 95% { opacity: 0; transform: scale(0.8); } 100% { opacity: 1; transform: none; } }
+@keyframes fClip {
+  0% { opacity: 1; transform: var(--from); animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.6); }
+  8% { opacity: 1; transform: translate(320px, 128px) scale(1.1); animation-timing-function: ease-in; }
+  11%, 34% { opacity: 1; transform: translate(320px, 226px) scale(0.9); }
+  43%, 84% { opacity: 1; transform: var(--slot); }
+  85% { opacity: 0; transform: var(--slot); }
+  86% { opacity: 0; transform: var(--from); }
+  100% { opacity: 1; transform: var(--from); }
+}
+@keyframes fTime { 0%, 11% { opacity: 1; } 12%, 86% { opacity: 0; } 87%, 100% { opacity: 1; } }
+@keyframes fAll { 0%, 62% { opacity: 1; } 68%, 94% { opacity: 0.14; } 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+@keyframes fDays { 0%, 44% { opacity: 0; } 51%, 62% { opacity: 1; } 67%, 100% { opacity: 0; } }
+@keyframes fButton { 0%, 22% { opacity: 0; transform: translateY(16px); } 26%, 36% { opacity: 1; transform: none; } 40%, 100% { opacity: 0; transform: scale(0.8); } }
+@keyframes fPress { 0%, 30% { transform: none; } 31.5% { transform: scale(0.88); } 34%, 100% { transform: none; } }
+@keyframes fCursor {
+  0%, 22% { opacity: 0; transform: translate(520px, 420px); }
+  24% { opacity: 1; transform: translate(520px, 420px); animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  30% { opacity: 1; transform: translate(338px, 342px); }
+  31.5% { opacity: 1; transform: translate(338px, 342px) scale(0.86); }
+  34%, 36% { opacity: 1; transform: translate(338px, 342px); }
+  39%, 100% { opacity: 0; transform: translate(360px, 380px); }
+}
+@keyframes fPick {
+  0%, 57% { opacity: 0; transform: var(--slot); }
+  59%, 63% { opacity: 1; transform: var(--slot) scale(1.12); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  70% { opacity: 1; transform: var(--reel) scale(1.3); }
+  72%, 100% { opacity: 0; transform: var(--reel) scale(1.3); }
+}
+@keyframes fReel { 0%, 67.5% { opacity: 0; transform: scale(0.5); } 73%, 94% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes fShotTwo { 0% { opacity: 0; } 80% { opacity: 1; } 87%, 100% { opacity: 0; } }
+@keyframes fShotThree { 0% { opacity: 0; } 87%, 100% { opacity: 1; } }
+@keyframes fProgress { 0%, 73% { stroke-dashoffset: 1; } 94%, 100% { stroke-dashoffset: 0; } }
 
-/* ─── Climate Support ─── */
-.dial, .scan, .thread, .label, .cell, .seal { animation-duration: 9s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-.dial, .thread { stroke-dasharray: 1; }
-.dial { animation-name: dial; animation-timing-function: linear; }
-.scan { transform: translateY(-200px); animation-name: scan; animation-timing-function: ease-in-out; }
-.thread { animation-name: thread; }
-.label { animation-name: label; }
-.cell { transform-box: fill-box; transform-origin: center; animation-name: cell; }
-.seal { animation-name: seal; }
+/* ─── Climate Support ─── one 15s clock: farm 0-14%, lab 21-42%, box 49-63%, scan 68-76%, result to 95% */
+.c-world, .c-fruit, .c-stem, .c-cut, .c-beam, .c-dial, .c-bubble, .c-front, .c-label, .c-cell, .c-aim, .c-read, .c-phone, .c-row {
+  animation-duration: 15s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.c-world { transform: translateX(-1280px); animation-name: cWorld; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+.c-fruit { opacity: 0; animation-name: cFruit; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+.c-stem { animation-name: cStem; }
+.c-cut { opacity: 0; animation-name: cCut; }
+.c-beam { transform: translateY(-200px); animation-name: cBeam; animation-timing-function: ease-in-out; }
+.c-dial { opacity: 0; stroke-dasharray: 1; animation-name: cDial; animation-timing-function: linear; }
+.c-bubble { opacity: 0; animation-name: cBubble; animation-duration: 1.5s; animation-timing-function: ease-in; }
+.c-late { animation-delay: -0.7s; }
+.c-front { animation-name: cFront; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+.c-label { transform-box: fill-box; transform-origin: center; animation-name: cLabel; }
+.c-cell { transform-box: fill-box; transform-origin: center; animation-name: cCell; }
+.c-aim { opacity: 0; transform-origin: 200px 273px; animation-name: cAim; }
+.c-read { animation-name: cRead; animation-timing-function: ease-in-out; }
+.c-phone { animation-name: cPhone; }
+.c-row { animation-name: cRow; animation-delay: calc(var(--n) * 0.18s); }
 
-@keyframes scan { 0%, 4% { transform: translateY(-130px); } 18% { transform: translateY(180px); } 19% { transform: translateY(180px); } 33%, 100% { transform: translateY(-130px); } }
-@keyframes dial { 0%, 4% { stroke-dashoffset: 1; opacity: 1; } 34%, 92% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes thread { 0%, 33% { stroke-dashoffset: 1; opacity: 0; } 34% { opacity: 1; } 40%, 92% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes label { 0%, 36% { opacity: 0; transform: translateX(18px); } 43%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
-@keyframes cell { 0%, 43% { opacity: 0; transform: scale(0); } 47%, 100% { opacity: 1; transform: none; } }
-@keyframes seal { 0%, 57% { opacity: 0; transform: scale(1.7) rotate(-14deg); } 62%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes cWorld { 0%, 14% { opacity: 1; transform: none; } 21%, 42% { opacity: 1; transform: translateX(-640px); } 49%, 95% { opacity: 1; transform: translateX(-1280px); } 97% { opacity: 0; transform: translateX(-1280px); } 97.1% { opacity: 0; transform: none; } 100% { opacity: 1; transform: none; } }
+@keyframes cFruit {
+  0%, 6% { opacity: 1; transform: translate(386px, 214px) scale(0.26); }
+  7.5% { opacity: 1; transform: translate(386px, 222px) scale(0.27) rotate(5deg); }
+  13% { opacity: 1; transform: translate(320px, 236px) scale(0.5); }
+  21%, 41% { opacity: 1; transform: translate(320px, 186px) scale(0.98); }
+  46% { opacity: 1; transform: translate(200px, 92px) scale(0.44); }
+  49% { opacity: 1; transform: translate(200px, 92px) scale(0.42); animation-timing-function: ease-in; }
+  53%, 95% { opacity: 1; transform: translate(200px, 162px) scale(0.42); }
+  97% { opacity: 0; transform: translate(200px, 162px) scale(0.42); }
+  97.1% { opacity: 0; transform: translate(386px, 214px) scale(0.26); }
+  100% { opacity: 1; transform: translate(386px, 214px) scale(0.26); }
+}
+@keyframes cStem { 0%, 7.5% { opacity: 1; } 8.5%, 97% { opacity: 0; } 97.1%, 100% { opacity: 1; } }
+@keyframes cCut { 0%, 21% { opacity: 0; } 24%, 41% { opacity: 1; } 44%, 100% { opacity: 0; } }
+@keyframes cBeam { 0%, 24% { transform: translateY(-130px); } 31% { transform: translateY(190px); } 32% { transform: translateY(190px); } 39%, 100% { transform: translateY(-130px); } }
+@keyframes cDial { 0%, 23.9% { stroke-dashoffset: 1; opacity: 0; } 24% { stroke-dashoffset: 1; opacity: 1; } 39%, 40% { stroke-dashoffset: 0; opacity: 1; } 42%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes cBubble { 0% { opacity: 0; transform: none; } 25% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-38px); } }
+@keyframes cFront { 0%, 42% { opacity: 1; transform: translateX(640px); } 49%, 95% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes cLabel { 0%, 53% { opacity: 0; transform: scale(1.5) rotate(-8deg); } 57%, 100% { opacity: 1; transform: none; } }
+@keyframes cCell { 0%, 56% { opacity: 0; transform: scale(0); } 59%, 100% { opacity: 1; transform: none; } }
+@keyframes cPhone { 0%, 61% { opacity: 1; transform: translateY(400px); } 67%, 95% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes cAim { 0%, 66% { opacity: 0; transform: scale(1.25); } 69%, 75% { opacity: 1; transform: none; } 78%, 100% { opacity: 0; transform: none; } }
+@keyframes cRead { 0%, 69% { transform: none; } 72% { transform: translateY(122px); } 75%, 100% { transform: none; } }
+@keyframes cRow { 0%, 75% { opacity: 0; transform: translateY(12px); } 79%, 100% { opacity: 1; transform: none; } }
+
+/* ─── Quadnty ─── one 11s clock: build 0-42%, take off 46-56%, hover to 93% */
+.q-part, .q-battery, .q-drone, .q-shadow, .q-spin, .q-disc, .q-loads, .q-load {
+  animation-duration: 11s;
+  animation-iteration-count: infinite;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.q-part { transform-box: fill-box; transform-origin: center; }
+.q-frame { animation-name: qFrame; }
+.q-motor { animation-name: qMotor; }
+.q-prop { animation-name: qProp; }
+.q-camera { animation-name: qCamera; }
+.q-battery { animation-name: qBattery; }
+.q-balance { animation-name: qBalance; }
+.q-drone { transform: scale(1.12); animation-name: qDrone; animation-timing-function: ease-in-out; }
+.q-shadow { opacity: 0.2; transform: translate(26px, 34px); animation-name: qShadow; animation-timing-function: ease-in-out; }
+.q-spin { animation-name: qSpin; animation-timing-function: linear; }
+.q-disc { opacity: 0.4; animation-name: qDisc; }
+.q-loads { animation-name: qLoads; }
+.q-load { transform-box: fill-box; transform-origin: bottom; animation-name: qLoad; }
+
+@keyframes qFrame { 0%, 1% { opacity: 0; transform: scale(0.8); } 7%, 100% { opacity: 1; transform: none; } }
+@keyframes qMotor { 0%, 8% { opacity: 0; transform: scale(2); } 14%, 100% { opacity: 1; transform: none; } }
+@keyframes qProp { 0%, 15% { opacity: 0; transform: scale(1.5) rotate(-60deg); } 22%, 100% { opacity: 1; transform: none; } }
+@keyframes qCamera { 0%, 22% { opacity: 0; transform: translateY(-40px); } 28%, 100% { opacity: 1; transform: none; } }
+@keyframes qBattery { 0%, 28% { opacity: 0; transform: translateX(130px); } 30% { opacity: 1; } 37%, 100% { opacity: 1; transform: none; } }
+@keyframes qBalance { 0%, 37% { opacity: 0; transform: scale(0); } 42%, 100% { opacity: 1; transform: none; } }
+@keyframes qDrone { 0%, 47% { opacity: 1; transform: none; } 57%, 93% { opacity: 1; transform: scale(1.12); } 98%, 99% { opacity: 0; transform: scale(1.12); } 100% { opacity: 0; transform: none; } }
+@keyframes qShadow { 0%, 47% { opacity: 0; transform: none; } 57%, 93% { opacity: 0.2; transform: translate(26px, 34px); } 98%, 100% { opacity: 0; transform: translate(26px, 34px); } }
+@keyframes qSpin { 0%, 43% { transform: none; } 48% { transform: rotate(360deg); } 100% { transform: rotate(7200deg); } }
+@keyframes qDisc { 0%, 43% { opacity: 0; } 50%, 100% { opacity: 0.4; } }
+@keyframes qLoads { 0%, 40% { opacity: 0; transform: translateX(24px); } 45%, 93% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
+@keyframes qLoad { 0%, 45% { transform: scaleY(0); } 56%, 100% { transform: none; } }

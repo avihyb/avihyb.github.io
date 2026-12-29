@@ -27,7 +27,7 @@ describe('ProjectsComponent', () => {
   const go = (to: Record<string, string>) => { params.next(to); fixture.detectChanges(); };
 
   it('lists every product with its stack', () => {
-    expect(page.querySelectorAll('.work').length).toBe(3);
+    expect(page.querySelectorAll('.work').length).toBe(4);
     page.querySelectorAll('.work-stack').forEach(stack => expect(stack.textContent?.trim()).toBeTruthy());
   });
 
@@ -40,7 +40,7 @@ describe('ProjectsComponent', () => {
 
   it('links every product from an open one', () => {
     go({ tab: 'personal', project: 'filmingitall' });
-    expect(page.querySelectorAll('.switcher .tabs a').length).toBe(3);
+    expect(page.querySelectorAll('.switcher .tabs a').length).toBe(4);
     expect(page.querySelector('.switcher [aria-current]')?.textContent).toContain('Filming It All');
   });
 
@@ -53,6 +53,17 @@ describe('ProjectsComponent', () => {
 
     go({ tab: 'personal', project: 'climate-support' });
     expect(page.querySelector('.chapter.open')?.id).toBe('chapter-idea');
+  });
+
+  it('locks the button of a product that is not public yet', () => {
+    go({ tab: 'personal', project: 'quadnty' });
+    expect(page.querySelector('.btn-visit.locked')?.textContent).toContain('Soon');
+    expect(page.querySelector('.product-links a')).toBeNull();
+    expect(page.querySelector('.follow')).toBeNull();
+
+    go({ tab: 'personal', project: 'filmingitall' });
+    expect(page.querySelector('.btn-visit.locked')).toBeNull();
+    expect(page.querySelector('a.btn-visit')?.getAttribute('href')).toContain('filmingitall.com');
   });
 
   it('walks the chapters with the arrow keys', () => {

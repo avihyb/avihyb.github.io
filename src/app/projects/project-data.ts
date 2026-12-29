@@ -142,41 +142,46 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
             {
                 id: 'idea',
                 heading: 'The idea',
-                lead: 'Filming It All turns a folder of footage into short films you would actually watch.',
+                lead: 'Filming It All turns a folder of trip footage into a short reel you would actually watch.',
                 body: [
-                    'Most footage is filmed once and never opened again. You give it a trip. It watches everything, picks the moments, and hands back finished edits with a reason for every shot.',
-                    'It only uses what you filmed.'
+                    'Most footage is filmed once and never opened again. Give it a trip and it sorts the clips into days and events. Pick an event, and it proposes a short vertical reel with a reason for every shot. Nothing is cut until you approve the plan.',
+                    'Every shot is one you filmed.'
                 ],
                 items: [
-                    { title: 'The whole trip', text: 'Start to finish, fast.' },
-                    { title: 'One day', text: 'A single day, in depth.' },
-                    { title: 'One moment', text: 'The event you keep talking about.' }
+                    { title: 'The trip', text: 'Days and events on a timeline, and on a map when clips carry a place.' },
+                    { title: 'The plan', text: 'Which shots, in what order, and why. Approve it, or ask again with a note.' },
+                    { title: 'The reel', text: 'Vertical, 8 to 60 seconds, cut to music.' }
                 ]
             },
             {
                 id: 'build',
                 heading: 'How it\'s built',
-                lead: 'A React app, an Express API and a worker for the heavy work.',
+                lead: 'A type-safe TypeScript monorepo: a React app, a REST API and an asynchronous worker, with a multi-model AI pipeline between them.',
                 body: [
-                    'The browser scans the folder itself, so the originals stay on your computer. Only small frames and the chosen seconds are uploaded.',
-                    'One Claude model describes each moment. A second plans the edit and returns it as structured data, which is checked against a schema before anything renders. FFmpeg cuts the result in a background queue, and progress streams back to the page.',
-                    'Each edit is scored against a baseline that uses no AI, to check that the AI earns its cost.'
+                    'The browser decodes the video itself with WebCodecs, so the originals stay on your computer. Only small frames and the chosen seconds are uploaded.',
+                    'Claude Haiku describes each moment with computer vision. Claude Opus plans the edit and returns it as structured output. Code then validates the plan: every shot must be a real moment from that event, and the lengths must fit the music. A plan that breaks a rule goes back to the model to correct itself.',
+                    'FFmpeg renders the approved shots from a BullMQ job queue on Redis, and progress streams back to the page in real time over server-sent events. Each AI request is priced before it is sent, and refused if it would pass the budget.'
                 ],
                 facts: [
-                    { label: 'Stack', text: 'React, TypeScript, Node.js, Express, PostgreSQL' },
-                    { label: 'AI', text: 'Claude API: vision, structured output, tool use' },
-                    { label: 'Infrastructure', text: 'Redis, BullMQ, FFmpeg, S3, Docker, GitHub Actions' }
+                    { label: 'Stack', text: 'React 19, TypeScript, Node.js, Express 5, PostgreSQL, Redis' },
+                    { label: 'Frontend', text: 'Vite, TanStack Query, React Router, React Hook Form, Zod, Leaflet' },
+                    { label: 'Backend', text: 'REST API, BullMQ job queue, server-sent events, Kysely, Pino' },
+                    { label: 'AI', text: 'Claude API, multi-model pipeline, computer vision, prompt engineering, structured outputs, cost guardrails' },
+                    { label: 'Video', text: 'WebCodecs, Mediabunny, File System Access API, IndexedDB, FFmpeg' },
+                    { label: 'Cloud and CI/CD', text: 'AWS (Lightsail, S3), Docker Compose, Caddy, GitHub Actions, GitHub Container Registry' },
+                    { label: 'Testing', text: 'Vitest, Testing Library, Supertest, Playwright end-to-end, axe accessibility checks' },
+                    { label: 'Security', text: 'Argon2id, CSRF protection, Content Security Policy, rate limiting, revocable sessions' }
                 ]
             },
             {
                 id: 'next',
                 heading: 'What\'s next',
-                lead: 'Search across everything you ever filmed.',
+                lead: 'Longer reels first, then search across everything you ever filmed.',
                 body: [],
                 items: [
+                    { title: 'A whole trip or a whole day', text: 'Today a reel covers one event.' },
                     { title: 'Search by what happened', text: 'Find a shot by describing it.' },
-                    { title: 'Names that mean something', text: 'Files renamed by what is in them.' },
-                    { title: 'Music', text: 'Edits cut to a licensed track.' }
+                    { title: 'Names that mean something', text: 'Files renamed by what is in them.' }
                 ]
             }
         ]
@@ -185,7 +190,7 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
         id: 'climate-support',
         title: 'Climate Support',
         tagline: 'Lab-tested produce, with the result on the package.',
-        logo: 'images/climate-support.png',
+        logo: 'images/climate-support.svg',
         art: 'climate',
         links: [
             { label: 'climate-support.org', url: 'https://climate-support.org', text: 'Company site' },
@@ -234,6 +239,56 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
                     { title: 'Retail marketplace', text: 'Verified batches listed for shops.' },
                     { title: 'Impact numbers', text: 'Public totals of what has been verified.' },
                     { title: 'Export batches', text: 'Verified batches for buyers abroad.' }
+                ]
+            }
+        ]
+    },
+    {
+        id: 'quadnty',
+        title: 'Quadnty',
+        tagline: 'Build a drone from parts in your browser, then fly it to find out what you got wrong.',
+        logo: 'images/quadnty.svg',
+        art: 'quadnty',
+        links: [],
+        socials: [],
+        chapters: [
+            {
+                id: 'idea',
+                heading: 'The idea',
+                lead: 'Quadnty is a 3D browser game about building a drone and then having to fly it.',
+                body: [
+                    'You choose the parts and decide where the battery and camera sit. No part is marked good or bad. A bigger battery lasts longer and weighs more, and you find out in the air which of the two you noticed.',
+                    'The flight controller holds a lopsided build level, as a real one does, and makes the motors on the heavy side work harder to do it.'
+                ],
+                items: [
+                    { title: 'Workshop', text: 'Pick the parts, place them, and read the load on each motor.' },
+                    { title: 'Flying field', text: 'Fly from the ground or from the drone\'s own camera, in wind.' }
+                ]
+            },
+            {
+                id: 'build',
+                heading: 'How it\'s built',
+                lead: 'The flight physics is written for the game and tested by flying.',
+                body: [
+                    'The physics is its own TypeScript package with no dependencies: a rigid body with six degrees of freedom, plus motor, propeller, battery and air models. React draws the workshop and Three.js the drone.',
+                    'The numbers in the workshop and the behaviour in the air come from the same functions. Whole flights run as headless tests in Node, and the same seed and inputs reproduce the same flight.',
+                    'The code is a monorepo of eight packages, and lint rules enforce which of them may import which.'
+                ],
+                facts: [
+                    { label: 'Stack', text: 'TypeScript, React, Three.js, Vite' },
+                    { label: 'Physics', text: 'Six degrees of freedom, 1,000 steps a second' },
+                    { label: 'Testing', text: 'Vitest, deterministic headless flights' },
+                    { label: 'Status', text: 'In development, not public yet' }
+                ]
+            },
+            {
+                id: 'next',
+                heading: 'What\'s next',
+                lead: 'More ways to get a build wrong.',
+                body: [],
+                items: [
+                    { title: 'Weak and heavy parts', text: 'So a build can struggle to take off, or fail to.' },
+                    { title: 'Motors that burn out', text: 'Put the wrong battery on a motor and it overheats in flight.' }
                 ]
             }
         ]

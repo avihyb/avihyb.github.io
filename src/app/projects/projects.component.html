@@ -19,7 +19,7 @@
       </nav>
     </header>
 
-    <!-- The products side by side, so all three are in view at once. Each one is a single link. -->
+    <!-- The products side by side, two to a row. Each one is a single link. -->
     <ul class="works" *ngIf="activeTab === 'personal'" aria-label="Personal projects">
       <li *ngFor="let p of personalProjects; let i = index; trackBy: trackById" [style.--i]="i">
         <a class="work" routerLink="/projects" [queryParams]="{ tab: 'personal', project: p.id }">
@@ -65,7 +65,7 @@
         <a *ngFor="let other of personalProjects; trackBy: trackById" routerLink="/projects"
           [queryParams]="{ tab: 'personal', project: other.id }" [class.active]="other === p"
           [attr.aria-current]="other === p ? 'page' : null"><img [src]="other.logo" alt="" width="22" height="22"
-            [style.view-transition-name]="'logo-' + other.id">{{ other.title }}</a>
+            [style.view-transition-name]="'logo-' + other.id"><span class="tab-name"><span>{{ other.title }}</span></span></a>
       </div>
     </nav>
 
@@ -74,14 +74,15 @@
         <h1 class="product-name"><span [style.view-transition-name]="'name-' + p.id">{{ p.title }}</span></h1>
         <p class="product-tagline">{{ p.tagline }}</p>
         <div class="product-links">
-          <a [href]="p.links[0].url" target="_blank" rel="noopener" class="btn-visit">{{ p.links[0].text || 'Visit ' + p.links[0].label }}</a>
+          <a *ngIf="p.links[0] as live; else locked" [href]="live.url" target="_blank" rel="noopener" class="btn-visit">{{ live.text || 'Visit ' + live.label }}</a>
+          <ng-template #locked><span class="btn-visit locked"><i class="fas fa-lock" aria-hidden="true"></i>Soon</span></ng-template>
           <a *ngFor="let link of p.links.slice(1)" [href]="link.url" target="_blank" rel="noopener" class="side-link">{{ link.text || link.label }}</a>
         </div>
       </div>
       <div class="visual" [style.view-transition-name]="'cover-' + p.id"><app-product-art [art]="p.art" /></div>
     </header>
 
-    <dl class="facts">
+    <dl class="facts" [class.many]="factsOf(p).length > 4">
       <div *ngFor="let fact of factsOf(p)">
         <dt>{{ fact.label }}</dt>
         <dd>{{ fact.text }}</dd>
@@ -112,7 +113,7 @@
       </div>
     </div>
 
-    <p class="follow">
+    <p class="follow" *ngIf="p.socials.length">
       <span>Follow {{ p.title }}</span>
       <a *ngFor="let social of p.socials" [href]="social.url" target="_blank" rel="noopener"
         [attr.aria-label]="p.title + ' on ' + social.label"><i [class]="social.icon" aria-hidden="true"></i></a>

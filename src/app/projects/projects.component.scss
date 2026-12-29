@@ -1,4 +1,4 @@
-/* Projects: an index of three products side by side, a grid of coursework, and a product page
+/* Projects: an index of the products, two to a row, a grid of coursework, and a product page
    that keeps the other products one press away. */
 .projects-page {
   max-width: 1120px;
@@ -74,8 +74,8 @@ ul {
 /* ─── The products ─── */
 .works {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 40px;
   padding-top: 40px;
 }
 
@@ -237,6 +237,36 @@ ul {
   }
 }
 
+/* With a mouse the logos stand alone, and each name slides out from behind its own when pointed at
+   or reached by keyboard. A touch screen has no hover, so there the names stay in view. */
+@media (hover: hover) {
+  .switcher .tabs { gap: 22px; }
+
+  .switcher .tabs a {
+    gap: 0;
+    img { width: 30px; height: 30px; border-radius: 8px; }
+    &:hover, &:focus-visible {
+      img { opacity: 1; }
+      .tab-name { grid-template-columns: 1fr; opacity: 1; }
+      .tab-name span { padding-left: 10px; transform: none; }
+    }
+  }
+
+  .tab-name {
+    display: grid;
+    grid-template-columns: 0fr;
+    opacity: 0;
+    transition: grid-template-columns 0.35s var(--ease-out), opacity 0.25s var(--ease-out);
+
+    span {
+      min-width: 0;
+      overflow: hidden;
+      transform: translateX(-12px);
+      transition: transform 0.35s var(--ease-out), padding 0.35s var(--ease-out);
+    }
+  }
+}
+
 .back {
   display: inline-flex;
   align-items: center;
@@ -293,6 +323,17 @@ ul {
 
   &:hover { background: #ffe34d; }
   &:active { transform: scale(0.97); }
+
+  /* nothing to open yet */
+  &.locked {
+    gap: 10px;
+    background: none;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24);
+    color: var(--text);
+    transform: none;
+    cursor: default;
+    i { font-size: 13px; color: var(--accent); }
+  }
 }
 
 .side-link {
@@ -320,6 +361,14 @@ ul {
   div { min-width: 0; }
   dt { font-size: 14px; color: var(--text-dim); }
   dd { margin: 4px 0 0; font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--text); text-wrap: balance; }
+}
+
+/* A long list of tools sets in even columns instead. */
+.facts.many {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 32px;
+  dd { text-wrap: pretty; }
 }
 
 /* ─── The story ─── */
@@ -428,11 +477,12 @@ ul {
 }
 
 @media (max-width: 860px) {
-  .works { gap: 24px; }
+  .works { gap: 40px 24px; }
   .work-name { font-size: 19px; gap: 10px; }
   .work-tagline { font-size: 16px; }
   .product-head { grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; margin-top: 36px; }
-  .facts { display: grid; grid-template-columns: 1fr 1fr; }
+  .switcher { flex-wrap: wrap; gap: 0 32px; }
+  .facts, .facts.many { display: grid; grid-template-columns: 1fr 1fr; }
 
   .story { grid-template-columns: 1fr; gap: 24px; margin-top: 32px; }
   .chapter-list { flex-direction: row; gap: 24px; button { font-size: 17px; } }
@@ -444,7 +494,7 @@ ul {
   .group-name { width: min-content; font-size: clamp(17px, 5vw, 24px); } /* both names on two lines */
   .group-count { margin-top: 2px; font-size: 13px; }
 
-  /* the illustration shrinks to a thumbnail, so the three products still share one screen */
+  /* the illustration shrinks to a thumbnail, so the products still share one screen */
   .works { grid-template-columns: 1fr; gap: 28px; padding-top: 28px; }
   .work {
     display: grid;
@@ -472,8 +522,11 @@ ul {
     align-items: flex-start;
     gap: 0;
 
-    .tabs { gap: 24px; }
-    .tabs img { display: none; }
+    @media (hover: none) {
+      .tabs { flex-wrap: wrap; gap: 0 14px; } /* all four on one line at 375px */
+      .tabs a { font-size: 14px; }
+      .tabs img { display: none; }
+    }
   }
 
   .product-head { grid-template-columns: 1fr; gap: 28px; margin-top: 28px; }

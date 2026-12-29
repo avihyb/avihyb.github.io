@@ -66,72 +66,217 @@
       </g>
     }
 
-    <!-- Filming It All: one shot across three frames, from first light to dark, with the brand's
-         mark as the sun and a playhead running underneath. -->
+    <!-- Filming It All: hours of clips pour into a folder, one press, and they come out sorted into
+         days and events. The best of each day become reels, which play. -->
     @case ('filming') {
       <defs>
-        <clipPath id="frames"><path d="M40 62h180v246H40zM230 62h180v246H230zM420 62h180v246H420z" /></clipPath>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#27406b" /><stop offset=".5" stop-color="#b9654a" /><stop offset=".8" stop-color="#f0a04b" />
-        </linearGradient>
+        <clipPath id="f-thumb"><rect x="-36" y="-22.5" width="72" height="45" rx="4" /></clipPath>
+        <clipPath id="f-tall"><rect x="-52" y="-92" width="104" height="184" rx="10" /></clipPath>
+        <path id="f-mark" d="M29.3 0.0L29.2 -1.9L28.6 -3.7L27.8 -5.5L26.5 -7.1L24.9 -8.5L22.9 -9.6L20.4 -10.4L17.5 -10.8L14.3 -10.7L11.8 -10.7L10.1 -10.9L8.9 -11.4L7.9 -11.8L7.0 -12.3L6.1 -12.9L5.3 -13.4L4.5 -13.9L3.7 -14.4L3.0 -14.9L2.2 -15.4L1.4 -15.9L0.6 -16.3L-0.3 -16.8L-1.1 -17.3L-1.9 -17.8L-2.8 -18.4L-3.7 -19.0L-4.6 -19.8L-5.6 -20.9L-6.7 -22.3L-8.0 -24.0L-9.4 -25.9L-11.1 -27.6L-12.9 -28.9L-14.7 -29.8L-16.6 -30.4L-18.5 -30.6L-20.3 -30.5L-22.1 -30.1L-23.7 -29.4L-25.2 -28.5L-26.5 -27.3L-27.6 -25.8L-28.5 -24.2L-29.1 -22.4L-29.3 -20.4L-29.2 -18.2L-28.8 -16.0L-28.0 -13.8L-27.0 -11.7L-26.1 -9.9L-25.5 -8.4L-25.1 -7.1L-24.9 -5.9L-24.8 -4.9L-24.8 -3.8L-24.7 -2.9L-24.7 -1.9L-24.7 -0.9L-24.7 0.0L-24.7 0.9L-24.7 1.9L-24.7 2.9L-24.8 3.8L-24.8 4.9L-24.9 5.9L-25.1 7.1L-25.5 8.4L-26.1 9.9L-27.0 11.7L-28.0 13.8L-28.8 16.0L-29.2 18.2L-29.3 20.4L-29.1 22.4L-28.5 24.2L-27.6 25.8L-26.5 27.3L-25.2 28.5L-23.7 29.4L-22.1 30.1L-20.3 30.5L-18.5 30.6L-16.6 30.4L-14.7 29.8L-12.9 28.9L-11.1 27.6L-9.4 25.9L-8.0 24.0L-6.7 22.3L-5.6 20.9L-4.6 19.8L-3.7 19.0L-2.8 18.4L-1.9 17.8L-1.1 17.3L-0.3 16.8L0.6 16.3L1.4 15.9L2.2 15.4L3.0 14.9L3.7 14.4L4.5 13.9L5.3 13.4L6.1 12.9L7.0 12.3L7.9 11.8L8.9 11.4L10.1 10.9L11.8 10.7L14.3 10.7L17.5 10.8L20.4 10.4L22.9 9.6L24.9 8.5L26.5 7.1L27.8 5.5L28.6 3.7L29.2 1.9Z" />
+        <g id="f-sunset"><path d="M-36 -23H36V23H-36z" fill="#e0834a" /><circle cy="1" r="9" fill="#ffe6b0" /><path d="M-36 9Q-18 0 0 9T36 7V23H-36z" fill="#4b2a3c" /></g>
+        <g id="f-sea"><path d="M-36 -23H36V23H-36z" fill="#a5d3e2" /><path d="M-36 4H36V23H-36z" fill="#1f6f8f" /><path d="M-1 -14V5H-10zM1 -10V5H8z" fill="#fff" /><path d="M-11 7H10L6 12H-7z" fill="#22304a" /></g>
+        <g id="f-city"><path d="M-36 -23H36V23H-36z" fill="#1b2350" /><path d="M-36 23V2H-24V-8H-12V6H-8V-15H7V0H12V-10H24V5H36V23z" fill="#3b4b8c" /><path d="M-4 -10H-1V-7H-4zM1 -10H4V-7H1zM-4 -3H-1V0H-4zM1 4H4V7H1zM-21 -3H-18V0H-21zM16 -5H19V-2H16zM-4 11H-1V14H-4zM16 5H19V8H16z" fill="#ffd98a" /></g>
+        <g id="f-food"><path d="M-36 -23H36V23H-36z" fill="#c99462" /><circle r="16" fill="#fff" /><circle r="12" fill="#b8432a" /><circle cx="-3" cy="-3" r="5" fill="#ffd27a" /><path d="M2 5q4 -5 8 -1" stroke="#6fa04a" stroke-width="3" fill="none" /><path d="M8 -20L30 14M13 -21L34 11" stroke="#5a3420" stroke-width="2" /></g>
+        <g id="f-peak"><path d="M-36 -23H36V23H-36z" fill="#c6d8ea" /><path d="M-34 23L0 -15L34 23z" fill="#566a8a" /><path d="M0 -15L10 -4L4 -6L0 -1L-5 -6L-10 -4z" fill="#fff" /><path d="M-36 14Q0 6 36 15V23H-36z" fill="#3f6b4c" /></g>
+        <g id="f-street"><path d="M-36 -23H36V23H-36z" fill="#f0cdb8" /><path d="M-36 -23H-14V23H-36zM14 -23H36V23H14z" fill="#d98f7a" /><circle cy="-7" r="4.5" fill="#3a2430" /><path d="M-6 0Q0 -5 6 0L7 12H3V23H-3V12H-7z" fill="#a8325a" /></g>
       </defs>
-      <rect width="640" height="400" fill="#000" />
-      <g clip-path="url(#frames)">
-        <rect x="40" y="62" width="560" height="246" fill="url(#sky)" />
-        <g class="sun-x"><g class="sun-y">
-          <path d="M29.3 0.0L29.2 -1.9L28.6 -3.7L27.8 -5.5L26.5 -7.1L24.9 -8.5L22.9 -9.6L20.4 -10.4L17.5 -10.8L14.3 -10.7L11.8 -10.7L10.1 -10.9L8.9 -11.4L7.9 -11.8L7.0 -12.3L6.1 -12.9L5.3 -13.4L4.5 -13.9L3.7 -14.4L3.0 -14.9L2.2 -15.4L1.4 -15.9L0.6 -16.3L-0.3 -16.8L-1.1 -17.3L-1.9 -17.8L-2.8 -18.4L-3.7 -19.0L-4.6 -19.8L-5.6 -20.9L-6.7 -22.3L-8.0 -24.0L-9.4 -25.9L-11.1 -27.6L-12.9 -28.9L-14.7 -29.8L-16.6 -30.4L-18.5 -30.6L-20.3 -30.5L-22.1 -30.1L-23.7 -29.4L-25.2 -28.5L-26.5 -27.3L-27.6 -25.8L-28.5 -24.2L-29.1 -22.4L-29.3 -20.4L-29.2 -18.2L-28.8 -16.0L-28.0 -13.8L-27.0 -11.7L-26.1 -9.9L-25.5 -8.4L-25.1 -7.1L-24.9 -5.9L-24.8 -4.9L-24.8 -3.8L-24.7 -2.9L-24.7 -1.9L-24.7 -0.9L-24.7 0.0L-24.7 0.9L-24.7 1.9L-24.7 2.9L-24.8 3.8L-24.8 4.9L-24.9 5.9L-25.1 7.1L-25.5 8.4L-26.1 9.9L-27.0 11.7L-28.0 13.8L-28.8 16.0L-29.2 18.2L-29.3 20.4L-29.1 22.4L-28.5 24.2L-27.6 25.8L-26.5 27.3L-25.2 28.5L-23.7 29.4L-22.1 30.1L-20.3 30.5L-18.5 30.6L-16.6 30.4L-14.7 29.8L-12.9 28.9L-11.1 27.6L-9.4 25.9L-8.0 24.0L-6.7 22.3L-5.6 20.9L-4.6 19.8L-3.7 19.0L-2.8 18.4L-1.9 17.8L-1.1 17.3L-0.3 16.8L0.6 16.3L1.4 15.9L2.2 15.4L3.0 14.9L3.7 14.4L4.5 13.9L5.3 13.4L6.1 12.9L7.0 12.3L7.9 11.8L8.9 11.4L10.1 10.9L11.8 10.7L14.3 10.7L17.5 10.8L20.4 10.4L22.9 9.6L24.9 8.5L26.5 7.1L27.8 5.5L28.6 3.7L29.2 1.9Z" fill="#f6f7f9" />
-        </g></g>
-        <g class="hills far"><path id="far" d="M0 250C70 190 130 190 200 228S330 178 410 206 530 250 600 250V320H0z" fill="#6d3a45" /><use href="#far" x="600" /><use href="#far" x="1200" /></g>
-        <g class="hills near"><path id="near" d="M0 276C90 246 150 250 240 270S420 238 490 254 560 276 600 276V320H0z" fill="#2c1a2c" /><use href="#near" x="600" /><use href="#near" x="1200" /></g>
-        <rect x="40" y="288" width="560" height="22" fill="#120b14" />
-        <g class="poles"><path id="poles" d="M60 290V150M38 164H82M44 178H76M360 290V150M338 164H382M344 178H376" fill="none" stroke="#120b14" stroke-width="5" /><use href="#poles" x="600" /><use href="#poles" x="1200" /></g>
-        <g class="van">
-          <path d="M248 284V238q0-8 8-8h74q8 0 13 7l16 22h14q7 0 7 7v18z" fill="#f4efe6" />
-          <path d="M328 238h6q4 0 7 4l12 17h-25zM258 238h28v19h-28zM293 238h28v19h-28z" fill="#22304a" />
-          <path d="M248 264h132v7H248z" fill="#f6f7f9" />
-          <circle cx="278" cy="285" r="12" fill="#0b0b0b" /><circle cx="352" cy="285" r="12" fill="#0b0b0b" />
-          <circle cx="278" cy="285" r="5" fill="#8b8b8b" /><circle cx="352" cy="285" r="5" fill="#8b8b8b" />
-        </g>
-        <rect class="night" x="40" y="62" width="560" height="246" fill="#050a1c" />
+      <rect width="640" height="400" fill="#050506" />
+
+      <!-- 3. the days, and the events inside them -->
+      <g class="f-days">
+        @for (y of days; track y) {
+          <text x="30" [attr.y]="y + 5" fill="#c9cfd8" font-size="17" font-weight="600">Day {{ $index + 1 }}</text>
+          <path [attr.d]="'M112 ' + (y + 35) + 'H344M376 ' + (y + 35) + 'H608'" stroke="#4b505a" stroke-width="3" stroke-linecap="round" />
+        }
       </g>
-      <path d="M40 342H600" stroke="#3a3a3a" stroke-width="3" />
-      <g class="playhead"><path d="M40 330V354" stroke="#f6f7f9" stroke-width="5" stroke-linecap="round" /></g>
+
+      <!-- 1. the folder; the clips drop between its back and its front -->
+      <path class="f-folder" d="M222 142q0 -12 12 -12h54l16 18h102q12 0 12 12v112H222z" fill="#7d838e" />
+      <g class="f-all">
+        @for (c of clips; track $index) {
+          <g class="f-clip" [style.--d]="c.delay" [style.--from]="c.from" [style.--slot]="c.slot">
+            <g clip-path="url(#f-thumb)"><use [attr.href]="c.scene" /></g>
+            <g class="f-time"><rect x="-10" y="7" width="44" height="14" rx="3" fill="#050506" /><text x="12" y="18" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">{{ c.time }}</text></g>
+          </g>
+        }
+      </g>
+      <path class="f-folder" d="M212 184q-2 -12 10 -12h196q12 0 10 12l-12 92q-2 12 -14 12H238q-12 0 -14 -12z" fill="#c9cfd8" />
+
+      <!-- 2. one press -->
+      <g class="f-button"><g class="f-press">
+        <rect x="258" y="312" width="124" height="52" rx="26" fill="#fff" />
+        <use href="#f-mark" transform="translate(320 338) scale(.5)" fill="#050506" />
+      </g></g>
+      <path class="f-cursor" d="M0 0V27L7 21L12 32L17 30L12 19H21z" fill="#fff" stroke="#050506" stroke-width="2.5" stroke-linejoin="round" />
+
+      <!-- 4. the best shots of each day become a reel -->
+      @for (p of picks; track $index) {
+        <g class="f-pick" [style.--slot]="p.slot" [style.--reel]="p.reel">
+          <g clip-path="url(#f-thumb)"><use [attr.href]="p.scene" /></g>
+          <rect x="-37" y="-23.5" width="74" height="47" rx="5" fill="none" stroke="#fff" stroke-width="4" />
+        </g>
+      }
+      @for (r of reels; track r.at) {
+        <g [attr.transform]="r.at"><g class="f-reel">
+          <g clip-path="url(#f-tall)">
+            @for (scene of r.scenes; track $index) {
+              <g [attr.class]="'f-shot f-shot-' + $index"><use [attr.href]="scene" transform="scale(4.15)" /></g>
+            }
+          </g>
+          <rect x="-52" y="-92" width="104" height="184" rx="10" fill="none" stroke="#fff" stroke-width="4" />
+          <path d="M-38 78H38" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round" />
+          <path class="f-progress" pathLength="1" d="M-38 78H38" stroke="#fff" stroke-width="4" stroke-linecap="round" />
+        </g></g>
+      }
     }
 
-    <!-- Climate Support: the fruit is measured, and the result becomes the code on its label. -->
+    <!-- Climate Support: one avocado from the tree, through the lab, into a box with a QR code. A phone
+         scans the code and gets the result. The three places sit side by side and the view moves along. -->
     @case ('climate') {
       <defs>
         <path id="avocado" d="M0 -122C42 -122 54 -62 76 -12C104 56 62 116 0 116S-104 56 -76 -12C-54 -62 -42 -122 0 -122Z" />
         <clipPath id="fruit"><use href="#avocado" /></clipPath>
+        <g id="c-whole"><use href="#avocado" fill="#2f4724" /><path d="M-52 10C-44 -30 -30 -60 -18 -84" fill="none" stroke="#5c7a45" stroke-width="13" stroke-linecap="round" /></g>
+        <g id="c-hanging"><path d="M0 -160V-118" stroke="#6b4a2c" stroke-width="12" /><use href="#c-whole" /></g>
       </defs>
       <rect width="640" height="400" fill="#eceed6" />
-      <g fill="none" stroke="#c6cc93" stroke-width="13">
-        <path d="M-20 392C140 300 300 402 660 268M-20 426C150 334 320 436 660 302M-20 358C130 266 280 368 660 234" />
-      </g>
-      <g transform="translate(205 198)">
-        <circle r="152" fill="#eceed6" />
-        <circle r="152" fill="none" stroke="#c6cc93" stroke-width="5" />
-        <circle class="dial" r="152" pathLength="1" fill="none" stroke="#6f7f2c" stroke-width="5" stroke-linecap="round" transform="rotate(-90)" />
-        <use href="#avocado" fill="#2f4724" />
-        <use href="#avocado" fill="#b8c65c" transform="translate(0 -1) scale(.9)" />
-        <use href="#avocado" fill="#e6e69a" transform="translate(0 2) scale(.77)" />
-        <circle cy="40" r="39" fill="#7b4a28" /><path d="M-24 32a25 25 0 0 1 20 -17" fill="none" stroke="#b98257" stroke-width="7" stroke-linecap="round" />
-        <g clip-path="url(#fruit)"><g class="scan"><rect x="-120" y="-60" width="240" height="60" fill="#fff" opacity=".28" /><path d="M-120 0H120" stroke="#fff" stroke-width="4" /></g></g>
-      </g>
-      <path class="thread" pathLength="1" d="M357 198H420" fill="none" stroke="#6f7f2c" stroke-width="5" stroke-linecap="round" />
-      <g class="label">
-        <rect x="420" y="106" width="176" height="184" rx="14" fill="#fff" />
-        <g transform="translate(442 132)" fill="#26351c">
-          <path fill-rule="evenodd" d="M0 0h44v44H0zM8 8v28h28V8zM15 15h14v14H15zM88 0h44v44H88zM96 8v28h28V8zM103 15h14v14h-14zM0 88h44v44H0zM8 96v28h28V96zM15 103h14v14H15z" />
-          @for (cell of cells; track $index) {
-            <rect class="cell" [attr.x]="cell.x" [attr.y]="cell.y" width="12" height="12" [style.animation-delay]="cell.delay" />
-          }
+
+      <g class="c-world">
+        <!-- the farm -->
+        <circle cx="110" cy="92" r="42" fill="#f3d489" />
+        <path d="M-40 400V262Q120 196 320 250T680 232V400z" fill="#c6cc93" />
+        <path d="M-40 400V322Q180 262 400 314T680 300V400z" fill="#8c916c" />
+        <path d="M-20 400Q90 330 250 306M90 400Q170 342 300 308M210 400Q260 350 350 312" fill="none" stroke="#c6cc93" stroke-width="7" stroke-linecap="round" />
+        <path d="M428 340C444 270 440 220 434 160H470C466 220 468 270 486 340z" fill="#6b4a2c" />
+        <path d="M296 134C286 84 336 50 376 60C396 12 476 4 508 46C562 34 612 78 596 128C606 176 548 200 512 184C478 210 420 206 396 184C350 200 300 178 296 134z" fill="#55702f" />
+        <path d="M336 116q26 -34 60 -22M440 74q34 -26 66 0M498 142q30 -22 58 -4" fill="none" stroke="#7f9a47" stroke-width="9" stroke-linecap="round" />
+        <use href="#c-hanging" transform="translate(466 216) scale(.26)" />
+        <use href="#c-hanging" transform="translate(546 204) scale(.26)" />
+
+        <!-- the lab -->
+        <g transform="translate(640 0)">
+          <path d="M0 0H640V400H0z" fill="#bcdddc" />
+          <path d="M0 330H640V400H0z" fill="#3b98aa" /><path d="M0 330H640" stroke="#2b7787" stroke-width="6" />
+          <g transform="translate(74 178)">
+            <path d="M0 0H116V150H102V46H14V150H0z" fill="#fff" />
+            <g stroke="#fff" stroke-width="5"><path d="M22 -34V84a12 12 0 0 0 24 0V-34z" fill="#e4f1f0" /><path d="M70 -34V84a12 12 0 0 0 24 0V-34z" fill="#e4f1f0" /></g>
+            <path d="M25 40H43V84a9 9 0 0 1 -18 0z" fill="#c96148" /><path d="M73 22H91V84a9 9 0 0 1 -18 0z" fill="#b6af55" />
+            <path d="M0 0H116V12H0z" fill="#fff" />
+          </g>
+          <g transform="translate(486 150)">
+            <path d="M30 0H78V52L112 154Q116 178 92 178H16Q-8 178 -4 154L30 52z" fill="#e4f1f0" stroke="#fff" stroke-width="6" stroke-linejoin="round" />
+            <path d="M18 102H90L106 154Q108 172 92 172H16Q0 172 2 154z" fill="#dee2b0" /><path d="M22 0H86" stroke="#fff" stroke-width="10" stroke-linecap="round" />
+            <circle class="c-bubble" cx="40" cy="146" r="7" fill="#fff" /><circle class="c-bubble c-late" cx="66" cy="152" r="5" fill="#fff" />
+          </g>
+          <path d="M240 330q80 -22 160 0z" fill="#fff" />
+        </g>
+
+        <!-- the box -->
+        <g transform="translate(1280 0)">
+          <path d="M0 0H680V400H0z" fill="#eceed6" />
+          <path d="M0 330H680V400H0z" fill="#c6cc93" />
+          <g transform="translate(200 0)">
+            <path d="M-134 150H134V210H-134z" fill="#8a5a31" />
+            <use href="#c-whole" transform="translate(-86 156) rotate(-14) scale(.4)" />
+            <use href="#c-whole" transform="translate(84 154) rotate(16) scale(.4)" />
+          </g>
         </g>
       </g>
-      <g transform="translate(592 290)"><g class="seal">
-        <circle r="27" fill="#6f7f2c" stroke="#eceed6" stroke-width="6" />
-        <path d="M-11 1l8 8 14-17" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
-      </g></g>
+
+      <!-- the avocado -->
+      <g class="c-fruit">
+        <g class="c-stem"><path d="M0 -160V-118" stroke="#6b4a2c" stroke-width="12" /></g>
+        <use href="#c-whole" />
+        <g class="c-cut">
+          <use href="#avocado" fill="#2f4724" />
+          <use href="#avocado" fill="#b8c65c" transform="translate(0 -1) scale(.9)" />
+          <use href="#avocado" fill="#e6e69a" transform="translate(0 2) scale(.77)" />
+          <circle cy="40" r="39" fill="#7b4a28" /><path d="M-24 32a25 25 0 0 1 20 -17" fill="none" stroke="#b98257" stroke-width="7" stroke-linecap="round" />
+        </g>
+        <g clip-path="url(#fruit)"><g class="c-beam"><rect x="-120" y="-60" width="240" height="60" fill="#fff" opacity=".35" /><path d="M-120 0H120" stroke="#fff" stroke-width="5" /></g></g>
+      </g>
+      <circle class="c-dial" r="152" pathLength="1" fill="none" stroke="#ab412b" stroke-width="7" stroke-linecap="round" transform="translate(320 186) rotate(-90)" />
+
+      <!-- the front of the box, so the avocado drops in behind it; then its label -->
+      <g class="c-front">
+        <path d="M62 184H338L326 352H74z" fill="#b98257" /><path d="M54 176H346V200H54z" fill="#cf9b6d" />
+        <g class="c-label">
+          <rect x="139" y="212" width="122" height="122" rx="8" fill="#fff" />
+          <g transform="translate(153 226) scale(.713)" fill="#1e1e1e">
+            <path fill-rule="evenodd" d="M0 0h44v44H0zM8 8v28h28V8zM15 15h14v14H15zM88 0h44v44H88zM96 8v28h28V8zM103 15h14v14h-14zM0 88h44v44H0zM8 96v28h28V96zM15 103h14v14H15z" />
+            @for (cell of cells; track $index) {
+              <rect class="c-cell" [attr.x]="cell.x" [attr.y]="cell.y" width="12" height="12" [style.animation-delay]="cell.delay" />
+            }
+          </g>
+        </g>
+        <g class="c-aim">
+          <path d="M127 230V200H157M243 200H273V230M273 316V346H243M157 346H127V316" fill="none" stroke="#ab412b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="c-read" d="M135 212H265" stroke="#ab412b" stroke-width="5" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <!-- what the scan brings back -->
+      <g class="c-phone">
+        <rect x="382" y="22" width="224" height="362" rx="28" fill="#1e1e1e" /><rect x="392" y="32" width="204" height="342" rx="19" fill="#f4f4ec" />
+        <rect x="466" y="42" width="56" height="9" rx="4.5" fill="#1e1e1e" />
+        <g class="c-row" style="--n: 0">
+          <text x="408" y="92" fill="#1e1e1e" font-size="25" font-weight="700">Avocado</text>
+          <circle cx="419" cy="122" r="11" fill="#6f7f2c" /><path d="M414 122l4 4 7 -8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="438" y="127" fill="#4d5a1f" font-size="15" font-weight="600">Lab verified</text>
+        </g>
+        @for (name of nutrients; track name) {
+          <g class="c-row" [style.--n]="$index + 1">
+            <path [attr.d]="'M408 ' + (148 + $index * 37) + 'H580'" stroke="#c4cac3" stroke-width="2" />
+            <text x="408" [attr.y]="172 + $index * 37" fill="#1e1e1e" font-size="17" font-weight="600">{{ name }}</text>
+            <path [attr.d]="'M562 ' + (166 + $index * 37) + 'l5 5 9 -10'" fill="none" stroke="#6f7f2c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+        }
+      </g>
+    }
+
+    <!-- Quadnty: a drone goes together on the bench with its battery centred on the frame, and
+         takes off. The bars are the load on each motor, shared evenly. -->
+    @case ('quadnty') {
+      <defs>
+        <path id="q-frame" d="M-96 -88L96 88M96 -88L-96 88" fill="none" stroke-width="17" stroke-linecap="round" />
+        <path id="q-blades" d="M-5 0C-12 -18 -10 -42 2 -50C10 -38 9 -14 5 0C12 18 10 42 -2 50C-10 38 -9 14 -5 0Z" />
+      </defs>
+      <rect width="640" height="400" fill="#b4bbb4" />
+      <path d="M0 40H640M0 120H640M0 200H640M0 280H640M0 360H640M55 0V400M135 0V400M215 0V400M295 0V400M375 0V400M455 0V400M535 0V400M615 0V400" stroke="#7e8881" stroke-width="1.5" opacity=".45" />
+
+      <g transform="translate(215 200)">
+        <g class="q-shadow" fill="#161b1b" stroke="#161b1b">
+          <use href="#q-frame" /><rect x="-34" y="-58" width="68" height="116" rx="8" />
+          @for (m of motors; track m.at) { <circle [attr.transform]="m.at" r="46" stroke="none" opacity=".5" /> }
+        </g>
+        <g class="q-drone">
+          <g class="q-part q-frame"><use href="#q-frame" stroke="#161b1b" /><rect x="-34" y="-58" width="68" height="116" rx="8" fill="#3e4844" /></g>
+          @for (m of motors; track m.at) {
+            <g [attr.transform]="m.at">
+              <circle class="q-part q-motor" r="19" fill="#161b1b" />
+              <g class="q-part q-prop">
+                <circle class="q-disc" r="51" fill="#dde3dc" />
+                <g [attr.transform]="'rotate(' + m.turn + ')'"><use class="q-spin" href="#q-blades" fill="#dde3dc" stroke="#161b1b" stroke-width="3" /></g>
+                <circle r="6" fill="#161b1b" />
+              </g>
+            </g>
+          }
+          <g class="q-part q-camera"><rect x="-15" y="-80" width="30" height="26" rx="4" fill="#161b1b" /><circle cy="-70" r="7" fill="#dde3dc" /></g>
+          <g class="q-battery"><rect x="-23" y="-42" width="46" height="84" rx="5" fill="#dde3dc" stroke="#161b1b" stroke-width="5" /><path d="M-23 -14H23M-23 14H23" stroke="#161b1b" stroke-width="5" /></g>
+          <!-- the balance point -->
+          <g class="q-part q-balance"><circle r="12" fill="#161b1b" stroke="#f3b335" stroke-width="4" /><path d="M0 0V-12A12 12 0 0 1 12 0ZM0 0V12A12 12 0 0 1 -12 0Z" fill="#f3b335" /></g>
+        </g>
+      </g>
+
+      <g class="q-loads">
+        <rect x="430" y="76" width="160" height="248" fill="#161b1b" />
+        @for (m of motors; track m.at) {
+          <g [attr.transform]="m.bar">
+            <rect width="40" height="92" fill="#3e4844" />
+            <rect class="q-load" [attr.y]="92 - m.load" width="40" [attr.height]="m.load" fill="#dde3dc" />
+          </g>
+        }
+      </g>
     }
   }
 </svg>
