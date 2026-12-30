@@ -10,7 +10,7 @@
         <div class="menu" role="group" aria-label="Projects">
           @for (p of projectMenu; track p.title; let i = $index) {
             <a class="menu-project" [style.--i]="i" routerLink="/projects" [queryParams]="p.params">
-              <img [src]="p.logo" alt="" width="34" height="34" loading="lazy">
+              <img [src]="p.logo" alt="" width="24" height="24" loading="lazy">
               <span class="menu-text">
                 <span class="menu-title">{{ p.title }}</span>
                 <span class="menu-tagline">{{ p.tagline }}</span>

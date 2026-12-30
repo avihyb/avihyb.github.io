@@ -228,13 +228,10 @@ app-work-note.away,
 
   img {
     flex: none;
-    width: 34px;
-    height: 34px;
-    padding: 5px;
-    border-radius: 9px;
-    background: rgba(255, 255, 255, 0.05);
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
     object-fit: contain;
-    transition: background 0.18s var(--ease-out);
   }
 
   .menu-text {
@@ -266,7 +263,6 @@ app-work-note.away,
   &:focus-visible {
     background: rgba(255, 255, 255, 0.055);
 
-    img { background: rgba(255, 215, 0, 0.12); }
     .menu-title { color: var(--text); }
   }
 }
@@ -318,7 +314,10 @@ app-work-note.away,
 .nav-item:has(:focus-visible) .menu-more {
   opacity: 1;
   transform: translateY(0);
-  transition-delay: calc(60ms + var(--i, 3) * 45ms);
+  /* the stagger is for the entrance alone (opacity, transform); the highlight (background, color)
+     answers the pointer at once */
+  --enter: calc(60ms + var(--i, 3) * 45ms);
+  transition-delay: var(--enter), var(--enter), 0s, 0s;
 }
 
 @media (max-width: 640px) {
