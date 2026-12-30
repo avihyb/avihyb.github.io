@@ -249,7 +249,7 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
         tagline: 'Build a drone from parts in your browser, then fly it to find out what you got wrong.',
         logo: 'images/quadnty.svg',
         art: 'quadnty',
-        links: [],
+        links: [{ label: 'quadnty.com', url: 'https://quadnty.com' }],
         socials: [],
         chapters: [
             {

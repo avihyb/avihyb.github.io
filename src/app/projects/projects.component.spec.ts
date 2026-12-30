@@ -55,14 +55,14 @@ describe('ProjectsComponent', () => {
     expect(page.querySelector('.chapter.open')?.id).toBe('chapter-idea');
   });
 
-  it('locks the button of a product that is not public yet', () => {
+  it('links each product to its live site', () => {
     go({ tab: 'personal', project: 'quadnty' });
-    expect(page.querySelector('.btn-visit.locked')?.textContent).toContain('Soon');
-    expect(page.querySelector('.product-links a')).toBeNull();
+    expect(page.querySelector('.btn-visit.locked')).toBeNull();
+    expect(page.querySelector('a.btn-visit')?.getAttribute('href')).toBe('https://quadnty.com');
+    expect(page.querySelector('a.btn-visit')?.textContent).toContain('Visit quadnty.com');
     expect(page.querySelector('.follow')).toBeNull();
 
     go({ tab: 'personal', project: 'filmingitall' });
-    expect(page.querySelector('.btn-visit.locked')).toBeNull();
     expect(page.querySelector('a.btn-visit')?.getAttribute('href')).toContain('filmingitall.com');
   });
 
