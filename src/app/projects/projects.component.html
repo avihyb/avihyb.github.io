@@ -37,7 +37,7 @@
     <!-- Coursework: one card to a project, with a drawing of what it does. -->
     <ul class="studies" *ngIf="activeTab === 'academic'" aria-label="Academic coursework">
       <li *ngFor="let project of projects; let i = index; trackBy: trackByTitle" [style.--i]="i">
-        <a class="study" [href]="project.url" target="_blank" rel="noopener">
+        <a class="study" [attr.data-count]="'coursework: ' + project.title" [href]="project.url" target="_blank" rel="noopener">
           <img class="study-art" [src]="project.image" alt="" width="320" height="200">
           <div class="study-body">
             <span class="study-kind">{{ project.kind }}</span>
@@ -74,9 +74,9 @@
         <h1 class="product-name"><span [style.view-transition-name]="'name-' + p.id">{{ p.title }}</span></h1>
         <p class="product-tagline">{{ p.tagline }}</p>
         <div class="product-links">
-          <a *ngIf="p.links[0] as live; else locked" [href]="live.url" target="_blank" rel="noopener" class="btn-visit">{{ live.text || 'Visit ' + live.label }}</a>
+          <a *ngIf="p.links[0] as live; else locked" [attr.data-count]="'visit-' + live.label" [href]="live.url" target="_blank" rel="noopener" class="btn-visit">{{ live.text || 'Visit ' + live.label }}</a>
           <ng-template #locked><span class="btn-visit locked"><i class="fas fa-lock" aria-hidden="true"></i>Soon</span></ng-template>
-          <a *ngFor="let link of p.links.slice(1)" [href]="link.url" target="_blank" rel="noopener" class="side-link">{{ link.text || link.label }}</a>
+          <a *ngFor="let link of p.links.slice(1)" [attr.data-count]="'visit-' + link.label" [href]="link.url" target="_blank" rel="noopener" class="side-link">{{ link.text || link.label }}</a>
         </div>
       </div>
       <div class="visual" [style.view-transition-name]="'cover-' + p.id"><app-product-art [art]="p.art" /></div>

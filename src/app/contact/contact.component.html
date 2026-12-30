@@ -4,7 +4,7 @@
     <p class="lead">Write to me about a role, a project or an idea. I’m based in Israel, and Hebrew or English both work.</p>
 
     <!-- The address in plain sight. Pressing it copies it; the gold hexagon opens the mail client. -->
-    <button type="button" class="address" (click)="copyEmail()" [class.done]="copied">
+    <button type="button" class="address" data-count="copy-email" (click)="copyEmail()" [class.done]="copied">
       <span class="address-text">{{ email }}</span>
       <span class="address-action">
         <i class="fas" [class.fa-copy]="!copied" [class.fa-check]="copied" aria-hidden="true"></i>
@@ -15,15 +15,15 @@
 
   <!-- Three cells of the home page honeycomb, grown large enough to press. -->
   <nav class="ways" aria-label="Ways to reach me">
-    <a class="way primary" appSpotlight [href]="'mailto:' + email">
+    <a class="way primary" appSpotlight data-count="send-email" [href]="'mailto:' + email">
       <i class="fas fa-envelope" aria-hidden="true"></i>
       <span>Email me</span>
     </a>
-    <a class="way" appSpotlight href="https://www.linkedin.com/in/avihyb" target="_blank" rel="noopener">
+    <a class="way" appSpotlight data-count="linkedin" href="https://www.linkedin.com/in/avihyb" target="_blank" rel="noopener">
       <i class="fab fa-linkedin-in" aria-hidden="true"></i>
       <span>LinkedIn</span>
     </a>
-    <a class="way" appSpotlight href="https://github.com/avihyb" target="_blank" rel="noopener">
+    <a class="way" appSpotlight data-count="github" href="https://github.com/avihyb" target="_blank" rel="noopener">
       <i class="fab fa-github" aria-hidden="true"></i>
       <span>GitHub</span>
     </a>

@@ -28,7 +28,7 @@ A developer who ships whole products, not tickets: a booking marketplace (Bambi,
 
 ## Capabilities and Constraints
 
-- Static hosting only: no server, no forms, no analytics beyond what GitHub Pages provides.
+- Static hosting only: no server, no forms. Visits and marked link clicks (`data-count`) are counted with GoatCounter, without cookies (`src/app/shared/visit-counter.service.ts`).
 - Icons from FontAwesome 5 and Devicon via CDN; Geist, self-hosted.
 - Images live in `public/images`; product screenshots are WebP, logos are PNG.
 - No image generation in the build pipeline; every visual is authored code or an existing asset.

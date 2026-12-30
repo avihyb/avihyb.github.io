@@ -2,6 +2,7 @@ import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { ActivationEnd, NavigationEnd, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { ReloadRouteReuseStrategy } from './shared/reload-route-reuse.strategy';
+import { VisitCounterService } from './shared/visit-counter.service';
 import { PERSONAL_PROJECTS } from './projects/project-data';
 
 @Component({
@@ -34,9 +35,11 @@ export class AppComponent implements OnInit, OnDestroy {
 
   private routerSub?: Subscription;
 
-  constructor(private router: Router, private reuse: ReloadRouteReuseStrategy) {}
+  constructor(private router: Router, private reuse: ReloadRouteReuseStrategy, private counter: VisitCounterService) {}
 
   ngOnInit(): void {
+    this.counter.start();
+
     // Each new view starts at the top. This runs while the page transition is swapping views, so
     // the incoming page is already in place when it is drawn and nothing jumps halfway through.
     this.routerSub = this.router.events.subscribe(event => {

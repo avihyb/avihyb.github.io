@@ -11,5 +11,5 @@ import { RevealDirective } from '../shared/reveal.directive';
 })
 export class PrivacyComponent {
   /** Shown as the notice's revision date; bump it whenever the text changes. */
-  readonly updated = '11 September 2026';
+  readonly updated = '30 December 2026';
 }

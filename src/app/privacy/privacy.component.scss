@@ -73,6 +73,10 @@
     color: var(--text-dim);
   }
 
+  p + p {
+    margin-top: 14px;
+  }
+
   ul {
     margin: 0;
     padding-left: 22px;
