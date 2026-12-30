@@ -246,7 +246,7 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
     {
         id: 'quadnty',
         title: 'Quadnty',
-        tagline: 'Build a drone from parts in your browser, then fly it to find out what you got wrong.',
+        tagline: 'Simulator for people who want to build their first drone.',
         logo: 'images/quadnty.svg',
         art: 'quadnty',
         links: [{ label: 'quadnty.com', url: 'https://quadnty.com' }],
@@ -257,12 +257,13 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
                 heading: 'The idea',
                 lead: 'Quadnty is a 3D browser game about building a drone and then having to fly it.',
                 body: [
+                    'I took a drone course and wanted to build one myself. The goal is a simulator where you make the mistakes first, and learn which parts and tools you need before you buy a kit.',
                     'You choose the parts and decide where the battery and camera sit. No part is marked good or bad. A bigger battery lasts longer and weighs more, and you find out in the air which of the two you noticed.',
                     'The flight controller holds a lopsided build level, as a real one does, and makes the motors on the heavy side work harder to do it.'
                 ],
                 items: [
-                    { title: 'Workshop', text: 'Pick the parts, place them, and read the load on each motor.' },
-                    { title: 'Flying field', text: 'Fly from the ground or from the drone\'s own camera, in wind.' }
+                    { title: 'Workshop', text: 'Pick the parts, place them, and read the load on each motor. Some builds are too heavy to take off.' },
+                    { title: 'Flying field', text: 'Fly from the ground or from the drone\'s own camera, in wind. The wrong battery can burn out a motor.' }
                 ]
             },
             {
@@ -284,11 +285,11 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
             {
                 id: 'next',
                 heading: 'What\'s next',
-                lead: 'More ways to get a build wrong.',
+                lead: 'From choosing parts to building the whole drone.',
                 body: [],
                 items: [
-                    { title: 'Weak and heavy parts', text: 'So a build can struggle to take off, or fail to.' },
-                    { title: 'Motors that burn out', text: 'Put the wrong battery on a motor and it overheats in flight.' }
+                    { title: 'A real kit', text: 'One five-inch kit you can buy, with every figure linked to its source.' },
+                    { title: 'The full build', text: 'Screws, wiring, soldering and setup, where a mistake shows up in the tests or in the air.' }
                 ]
             }
         ]
