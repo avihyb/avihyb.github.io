@@ -21,12 +21,12 @@ const ROUTES = [
     // Same page as "/", so point search engines at the root rather than count it twice.
     canonical: `${SITE}/`,
     title: 'Avihay Ben David | Full Stack Developer',
-    description: 'Full stack developer. Building Bambi, a booking marketplace for hair and beauty, plus Filming It All, Climate Support and Quadnty. Projects, story, and contact.',
+    description: 'Full stack developer. Building Bamitz, a booking marketplace for hair and beauty, plus Filming It All, Climate Support and Quadnty. Projects, story, and contact.',
   },
   {
     path: 'projects',
     title: 'Projects | Avihay Ben David',
-    description: 'Four products, Bambi, Filming It All, Climate Support and Quadnty, plus academic work in C++, Python and Java.',
+    description: 'Four products, Bamitz, Filming It All, Climate Support and Quadnty, plus academic work in C++, Python and Java.',
   },
   {
     path: 'contact',

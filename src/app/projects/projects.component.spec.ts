@@ -45,7 +45,7 @@ describe('ProjectsComponent', () => {
   });
 
   it('shows one chapter at a time, and starts over on the next product', () => {
-    go({ tab: 'personal', project: 'bambi-marketplace' });
+    go({ tab: 'personal', project: 'bamitz' });
     page.querySelectorAll<HTMLElement>('[role="tab"]')[1].click();
     fixture.detectChanges();
     expect(page.querySelectorAll('.chapter.open').length).toBe(1);
@@ -60,14 +60,20 @@ describe('ProjectsComponent', () => {
     expect(page.querySelector('.btn-visit.locked')).toBeNull();
     expect(page.querySelector('a.btn-visit')?.getAttribute('href')).toBe('https://quadnty.com');
     expect(page.querySelector('a.btn-visit')?.textContent).toContain('Visit quadnty.com');
-    expect(page.querySelector('.follow')).toBeNull();
+    expect(page.querySelector('.follow a')?.getAttribute('href')).toBe('https://www.instagram.com/quadnty/');
 
     go({ tab: 'personal', project: 'filmingitall' });
     expect(page.querySelector('a.btn-visit')?.getAttribute('href')).toContain('filmingitall.com');
   });
 
-  it('walks the chapters with the arrow keys', () => {
+  it('opens Bamitz from links shared under its old name', () => {
     go({ tab: 'personal', project: 'bambi-marketplace' });
+    expect(page.querySelector('.product-name')?.textContent).toBe('Bamitz');
+    expect(page.querySelector('a.btn-visit')?.getAttribute('href')).toBe('https://bamitz.com');
+  });
+
+  it('walks the chapters with the arrow keys', () => {
+    go({ tab: 'personal', project: 'bamitz' });
     page.querySelector('[role="tablist"]')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp' }));
     fixture.detectChanges();
     expect(page.querySelector('.chapter.open')?.id).toBe('chapter-next');

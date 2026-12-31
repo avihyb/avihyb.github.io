@@ -69,14 +69,14 @@ export const PROJECTS: Project[] = [
 
 export const PERSONAL_PROJECTS: PersonalProject[] = [
     {
-        id: 'bambi-marketplace',
-        title: 'Bambi',
+        id: 'bamitz',
+        title: 'Bamitz',
         tagline: 'Book the right hair and beauty pro, anywhere.',
         logo: 'images/bambi.svg',
         art: 'bambi',
         links: [
-            { label: 'studiobambiapp.com', url: 'https://studiobambiapp.com', text: 'Company site' },
-            { label: 'app.studiobambiapp.com', url: 'https://app.studiobambiapp.com', text: 'Open the web app' }
+            { label: 'bamitz.com', url: 'https://bamitz.com', text: 'Company site' },
+            { label: 'app.bamitz.com', url: 'https://app.bamitz.com', text: 'Open the web app' }
         ],
         socials: [
             { label: 'Instagram', url: 'https://www.instagram.com/studiobambi', icon: 'fab fa-instagram' },
@@ -87,7 +87,7 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
             {
                 id: 'idea',
                 heading: 'The idea',
-                lead: 'Hair and beauty are loyal, appointment-driven trades that still run on DMs and paper books. Bambi gives them one marketplace.',
+                lead: 'Hair and beauty are loyal, appointment-driven trades that still run on DMs and paper books. Bamitz gives them one marketplace.',
                 body: [
                     'Clients, pros and shop owners all use the same app. It launched with barbers in Israel, and the other beauty categories open next, one at a time.'
                 ],
@@ -250,7 +250,7 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
         logo: 'images/quadnty.svg',
         art: 'quadnty',
         links: [{ label: 'quadnty.com', url: 'https://quadnty.com' }],
-        socials: [],
+        socials: [{ label: 'Instagram', url: 'https://www.instagram.com/quadnty/', icon: 'fab fa-instagram' }],
         chapters: [
             {
                 id: 'idea',
@@ -295,3 +295,11 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
         ]
     }
 ];
+
+/** Ids that products had before a rename, so links already shared keep opening them. */
+const FORMER_IDS: Record<string, string> = { 'bambi-marketplace': 'bamitz' };
+
+export function findProduct(id: string | null | undefined): PersonalProject | null {
+    const current = FORMER_IDS[id ?? ''] ?? id;
+    return PERSONAL_PROJECTS.find(p => p.id === current) ?? null;
+}

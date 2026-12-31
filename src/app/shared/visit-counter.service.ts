@@ -1,7 +1,7 @@
 import { Injectable, InjectionToken, OnDestroy, inject } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { PERSONAL_PROJECTS } from '../projects/project-data';
+import { findProduct } from '../projects/project-data';
 
 interface VisitCounterConfig {
   /** GoatCounter's address for this site: https://CODE.goatcounter.com/count. Empty means counting is off. */
@@ -40,7 +40,7 @@ export function pageFor(url: string): Page {
       if (searchParams.get('tab') === 'academic') {
         return { path: '/projects/coursework', title: 'Academic coursework' };
       }
-      const product = PERSONAL_PROJECTS.find(p => p.id === searchParams.get('project'));
+      const product = findProduct(searchParams.get('project'));
       return product
         ? { path: `/projects/${product.id}`, title: product.title }
         : { path: '/projects', title: 'Projects' };

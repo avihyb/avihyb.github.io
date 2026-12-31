@@ -14,11 +14,11 @@ web
 
 ## Product Purpose
 
-Personal portfolio of Avihay Ben David, a software developer. Its job is to get a visitor to open one of the three live products (Bambi, Filming It All, Climate Support) and then to make contact by email, GitHub, or LinkedIn.
+Personal portfolio of Avihay Ben David, a software developer. Its job is to get a visitor to open one of the three live products (Bamitz, Filming It All, Climate Support) and then to make contact by email, GitHub, or LinkedIn.
 
 ## Positioning
 
-A developer who ships whole products, not tickets: a booking marketplace (Bambi, Flutter), a cinematic studio storefront (Filming It All, Next.js), and a food-tech landing site plus partner platform (Climate Support, Next.js). The work is the proof; the portfolio should let the work lead.
+A developer who ships whole products, not tickets: a booking marketplace (Bamitz, Flutter), a cinematic studio storefront (Filming It All, Next.js), and a food-tech landing site plus partner platform (Climate Support, Next.js). The work is the proof; the portfolio should let the work lead.
 
 ## Operating Context
 

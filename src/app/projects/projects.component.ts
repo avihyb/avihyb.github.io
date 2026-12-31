@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { PROJECTS, PERSONAL_PROJECTS } from './project-data';
+import { PROJECTS, PERSONAL_PROJECTS, findProduct } from './project-data';
 import { Chapter, Project, PersonalProject } from './project.model';
 
 @Component({
@@ -27,7 +27,7 @@ export class ProjectsComponent implements OnInit, OnDestroy {
     this.paramsSub = this.route.queryParams.subscribe(params => {
       this.activeTab = params['tab'] === 'academic' ? 'academic' : 'personal';
       this.selectedPersonalProject = this.activeTab === 'personal'
-        ? this.personalProjects.find(p => p.id === params['project']) ?? null
+        ? findProduct(params['project'])
         : null;
       this.openChapter = 0;
     });
