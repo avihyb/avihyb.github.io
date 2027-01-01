@@ -22,7 +22,7 @@ describe('HomeComponent', () => {
   });
 
   it('gives every tool its own place, one cell apart from its neighbours', () => {
-    expect(component.cells.length).toBe(18);
+    expect(component.cells.length).toBe(22);
     component.cells.forEach((a, i) =>
       component.cells.slice(i + 1).forEach(b =>
         expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(0.999)));
@@ -54,7 +54,7 @@ describe('HomeComponent', () => {
 
   it('names each tool without making it interactive', () => {
     const names = fixture.nativeElement.querySelectorAll('.cell-name');
-    expect(names.length).toBe(18);
+    expect(names.length).toBe(22);
     names.forEach((name: HTMLElement) => expect(name.textContent?.trim()).toBeTruthy());
     expect(fixture.nativeElement.querySelectorAll('.cell[tabindex]').length).toBe(0);
   });

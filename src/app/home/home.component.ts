@@ -40,6 +40,8 @@ const OUTER_RING = [
   [-0.5, -3], [0.5, -3], [2, -2], [2.5, -1], [2.5, 1], [2, 2],
   [0.5, 3], [-0.5, 3], [-2, 2], [-2.5, 1], [-2.5, -1], [-2, -2]
 ];
+/** The four corners, where the top and bottom rows still have room inside the comb's width. */
+const CORNERS = [[-1.5, -3], [1.5, -3], [1.5, 3], [-1.5, 3]];
 
 @Component({
   selector: 'app-home',
@@ -75,9 +77,17 @@ export class HomeComponent {
     { name: 'C++', icon: 'cplusplus' }
   ];
 
+  private readonly corners: Tool[] = [
+    { name: 'Three.js', icon: 'threedotjs' },
+    { name: 'Vite', icon: 'vite' },
+    { name: 'Docker', icon: 'docker' },
+    { name: 'Cloudflare', icon: 'cloudflare' }
+  ];
+
   readonly cells: Cell[] = [
     ...place(this.core, INNER_RING, true),
-    ...place(this.wider, OUTER_RING, false)
+    ...place(this.wider, OUTER_RING, false),
+    ...place(this.corners, CORNERS, false)
   ];
 
   /** How the comb answers the pointer: the few cells around it brighten and lean away from it. */

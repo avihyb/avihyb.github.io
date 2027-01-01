@@ -108,6 +108,9 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
                 facts: [
                     { label: 'Stack', text: 'Flutter, Supabase, PostgreSQL' },
                     { label: 'Platforms', text: 'iOS, Android, web' },
+                    { label: 'App', text: 'Riverpod, GoRouter, Firebase Cloud Messaging, Sentry' },
+                    { label: 'Website', text: 'React, TypeScript, Vite, Tailwind CSS, Motion, Spline' },
+                    { label: 'Cloud and CI/CD', text: 'Firebase Hosting, GitHub Actions' },
                     { label: 'Status', text: 'Live for barbers in Israel, beauty opening next' },
                     { label: 'Stage', text: 'Pre-seed, built by one founder' }
                 ]
@@ -224,7 +227,10 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
                     'Scanning the QR code on a package fetches the stored record at that moment, so a label can\'t claim a result the record doesn\'t hold. The public site and the partner platform deploy separately against the same backend.'
                 ],
                 facts: [
-                    { label: 'Stack', text: 'Next.js, TypeScript, Supabase, PostgreSQL' },
+                    { label: 'Stack', text: 'Next.js, React, TypeScript, Supabase, PostgreSQL' },
+                    { label: 'Frontend', text: 'Tailwind CSS, shadcn/ui, Base UI, D3' },
+                    { label: 'Email', text: 'Resend, Nodemailer' },
+                    { label: 'Testing and CI', text: 'Vitest, GitHub Actions' },
                     { label: 'Roles', text: 'Farmer, lab, packager, retailer' },
                     { label: 'Status', text: 'Both applications live' }
                 ]
@@ -263,7 +269,8 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
                 ],
                 items: [
                     { title: 'Workshop', text: 'Pick the parts, place them, and read the load on each motor. Some builds are too heavy to take off.' },
-                    { title: 'Flying field', text: 'Fly from the ground or from the drone\'s own camera, in wind. The wrong battery can burn out a motor.' }
+                    { title: 'Flying field', text: 'Fly among houses and trees, in wind. Watch from the ground, from behind the drone or through its own camera. The wrong battery can burn out a motor.' },
+                    { title: 'Controls', text: 'The keyboard, one finger on the trackpad as a stick, or both hands in front of the laptop\'s camera: pinch thumb and finger to hold a stick.' }
                 ]
             },
             {
@@ -272,11 +279,14 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
                 lead: 'The flight physics is written for the game and tested by flying.',
                 body: [
                     'The physics is its own TypeScript package with no dependencies: a rigid body with six degrees of freedom, plus motor, propeller, battery and air models. React draws the workshop and Three.js the drone.',
+                    'The whole drone touches the world: it can slide on a slope, tip over or be pushed off a wall. MediaPipe finds the pilot\'s hands in the browser, and the camera picture never leaves the computer.',
                     'The numbers in the workshop and the behaviour in the air come from the same functions. Whole flights run as headless tests in Node, and the same seed and inputs reproduce the same flight.',
-                    'The code is a monorepo of eight packages, and lint rules enforce which of them may import which.'
+                    'The code is a monorepo of twelve packages, and lint rules enforce which of them may import which.'
                 ],
                 facts: [
-                    { label: 'Stack', text: 'TypeScript, React, Three.js, Vite' },
+                    { label: 'Stack', text: 'TypeScript, React, Three.js, Vite, Zod' },
+                    { label: 'Hand tracking', text: 'MediaPipe' },
+                    { label: 'Website', text: 'Cloudflare Workers, D1, Turnstile, Resend, Umami' },
                     { label: 'Physics', text: 'Six degrees of freedom, 1,000 steps a second' },
                     { label: 'Testing', text: 'Vitest, deterministic headless flights' },
                     { label: 'Status', text: 'In development, not public yet' }
