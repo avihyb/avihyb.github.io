@@ -79,8 +79,8 @@ export const PERSONAL_PROJECTS: PersonalProject[] = [
             { label: 'app.bamitz.com', url: 'https://app.bamitz.com', text: 'Open the web app' }
         ],
         socials: [
-            { label: 'Instagram', url: 'https://www.instagram.com/studiobambi', icon: 'fab fa-instagram' },
-            { label: 'LinkedIn', url: 'https://www.linkedin.com/company/bambi-studio/', icon: 'fab fa-linkedin-in' },
+            { label: 'Instagram', url: 'https://www.instagram.com/bamitzapp', icon: 'fab fa-instagram' },
+            { label: 'LinkedIn', url: 'https://www.linkedin.com/company/bamitzapp/', icon: 'fab fa-linkedin-in' },
             { label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61581589817963', icon: 'fab fa-facebook-f' }
         ],
         chapters: [
